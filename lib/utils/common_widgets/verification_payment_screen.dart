@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:propertify/core/app_theme.dart';
 import 'package:propertify/core/content_type.dart';
 import 'package:propertify/core/services/razorpay_service.dart';
+import 'package:propertify/features/company/bloc/company_bloc.dart';
 import 'package:propertify/features/profile/bloc/profile_bloc.dart';
 import 'package:propertify/utils/common_widgets/payment_failed_screen.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -373,6 +374,42 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
               ),
             ),
           ],
+
+          // 🧪 Developer Testing Buttons
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _simulatePayment(success: false),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red,
+                    side: const BorderSide(color: Colors.red),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text('🧪 Test Fail'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _simulatePayment(success: true),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.green,
+                    side: const BorderSide(color: Colors.green),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text('🧪 Test Success'),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -470,7 +507,8 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
       // Payment verified! Navigate to success screen
       // For verification, we want to go back to profile with refresh
       if (mounted) {
-        context.go('/profile?refresh=true');
+        context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
+        context.pop();
       }
     } else {
       // Payment confirmation failed
@@ -482,6 +520,55 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
     setState(() {
       _isProcessingPayment = false;
     });
+  }
+
+  void _simulatePayment({required bool success}) async {
+    if (_isProcessingPayment) return;
+
+    setState(() {
+      _isProcessingPayment = true;
+    });
+
+    final amount = _getVerificationPrice();
+    final contentType = widget.verificationType == VerificationType.GST
+        ? ContentType.GST_VERIFICATION
+        : ContentType.SERVICE_VERIFICATION;
+
+    // Create order first so we have a valid order ID for backend confirmation
+    final orderResponse = await _razorpayService.createOrder(
+      amount: amount,
+      paymentFor: contentType.value.toUpperCase(),
+      entityId: widget.entityId ?? '',
+      durationDays: 0,
+    );
+
+    if (orderResponse == null) {
+      setState(() {
+        _isProcessingPayment = false;
+      });
+      _handlePaymentFailure(
+        PaymentFailureResponse(-1, 'Failed to create order', null),
+      );
+      return;
+    }
+
+    _currentOrderId = orderResponse.id;
+    _currentAmount = amount;
+
+    if (success) {
+      _handlePaymentSuccess(
+        PaymentSuccessResponse(
+          'pay_simulated_${DateTime.now().millisecondsSinceEpoch}',
+          orderResponse.id,
+          'sig_simulated_signature',
+          null,
+        ),
+      );
+    } else {
+      _handlePaymentFailure(
+        PaymentFailureResponse(0, 'Simulated payment failure by user', null),
+      );
+    }
   }
 
   void _handlePaymentFailure(PaymentFailureResponse response) {

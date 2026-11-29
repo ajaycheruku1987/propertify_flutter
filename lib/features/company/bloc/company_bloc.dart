@@ -263,8 +263,8 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
         (right) => emit(
           state.copyWith(
             isLoading: false,
-            myCompany: right,
-            userCompany: right,
+            myCompany: right.copyWith(gstVerificationStatus: 'pending'),
+            userCompany: right.copyWith(gstVerificationStatus: 'pending'),
             isSuccess: true,
             errorMessage: null,
           ),

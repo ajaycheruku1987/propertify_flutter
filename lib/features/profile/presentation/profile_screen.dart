@@ -473,7 +473,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Verification in progress',
+                                      'GST Verification in progress',
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
@@ -710,11 +710,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                     // Admin / Role Dashboard Menu Item
                     if (homeState.showAddButton) ...[
-                      ProfileMenuItem(
-                        icon: Icons.dashboard_outlined,
-                        title: l10n.myDashboard,
-                        onTap: () => context.push(MyDashboardScreen.routeName),
-                      ),
+                      // ProfileMenuItem(
+                      //   icon: Icons.dashboard_outlined,
+                      //   title: l10n.myDashboard,
+                      //   onTap: () => context.push(MyDashboardScreen.routeName),
+                      // ),
                       () {
                         final role =
                             profileState.userProfile?.role?.toLowerCase() ??

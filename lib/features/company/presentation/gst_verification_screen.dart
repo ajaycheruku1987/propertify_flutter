@@ -95,7 +95,11 @@ class _GstVerificationScreenState extends State<GstVerificationScreen> {
                 msg: 'GST updated successfully, sent for approval',
               );
               context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
-              context.go('/profile?refresh=true');
+              Future.delayed(const Duration(milliseconds: 400), () {
+                if (mounted) {
+                  context.go('/profile');
+                }
+              });
             }
           },
           builder: (context, state) {
