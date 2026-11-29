@@ -27,6 +27,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
   void initState() {
     super.initState();
     _loadSales();
+    context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
   }
 
   void _loadSales() {
@@ -110,6 +111,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
         radiusKm: radiusKm,
       ),
     );
+    context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
 
     await Future.any([
       completer.future,

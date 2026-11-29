@@ -52,6 +52,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     checkAccessToken();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
+  }
+
   void checkAccessToken() {
     context.read<ProfileBloc>().add(const ProfileEvent.loadProfile());
     context.read<HomeBloc>().add(HomeEvent.checkToken());
