@@ -90,12 +90,12 @@ class _GstVerificationScreenState extends State<GstVerificationScreen> {
           listener: (context, state) {
             if (state.errorMessage != null) {
               CustomToast.showErrorToast(msg: state.errorMessage!);
-            } else if (state.isSuccess && isUpdate) {
+            } else if (state.isSuccess) {
               CustomToast.showSuccessToast(
                 msg: 'GST updated successfully, sent for approval',
               );
               context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
-              Future.delayed(const Duration(milliseconds: 400), () {
+              Future.delayed(const Duration(milliseconds: 300), () {
                 if (!mounted) return;
                 context.pop();
               });
