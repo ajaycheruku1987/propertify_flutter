@@ -522,12 +522,12 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
             children: [
               _buildTabItem(l10n.overview),
               const SizedBox(width: 12),
-              _buildTabItem(l10n.location),
-              const SizedBox(width: 12),
               _buildTabItem(
                 'Available ${_getUnitsLabel(sale.propertyType)}',
                 '${l10n.available} ${_getUnitsLabel(sale.propertyType).translate(context)} ($unitsCount)',
               ),
+              const SizedBox(width: 12),
+              _buildTabItem(l10n.location),
               const SizedBox(width: 12),
               _buildTabItem(l10n.specifications),
               const SizedBox(width: 12),
@@ -576,11 +576,11 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
     final l10n = AppLocalizations.of(context)!;
     if (_selectedSection == l10n.overview) {
       return _buildOverviewContent(sale);
-    } else if (_selectedSection == l10n.location) {
-      return _buildLocationContent(sale);
     } else if (_selectedSection ==
         'Available ${_getUnitsLabel(sale.propertyType)}') {
       return _buildAvailableFlatsContent(sale, state);
+    } else if (_selectedSection == l10n.location) {
+      return _buildLocationContent(sale);
     } else if (_selectedSection == l10n.specifications) {
       return _buildSpecificationContent(sale);
     } else if (_selectedSection == l10n.publicFacilities) {
@@ -1533,12 +1533,14 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
 
   String _getUnitsLabel(String? propertyType) {
     final type = propertyType?.toLowerCase().trim() ?? '';
-    if (type.contains('apartment')) {
+    if (type.contains('apartments')) {
       return 'Flats';
-    } else if (type.contains('villa')) {
+    } else if (type.contains('villas')) {
       return 'Villas';
-    } else if (type.contains('plot')) {
+    } else if (type.contains('open plots')) {
       return 'Plots';
+    } else if (type.contains('commercial')) {
+      return 'Units';
     }
     return 'Units';
   }

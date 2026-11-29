@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../utils/common_widgets/common_dropdown.dart';
 import '../../../../utils/common_widgets/common_custom_button.dart';
@@ -197,6 +198,9 @@ class _AddEditUnitBottomSheetState extends State<AddEditUnitBottomSheet> {
                 controller: _areaController,
                 isRequired: true,
                 keyboardType: TextInputType.number,
+                textInputFormatter: [
+                  FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
+                ],
                 validator: (val) =>
                     val == null || val.isEmpty ? 'Required' : null,
               ),
@@ -218,6 +222,9 @@ class _AddEditUnitBottomSheetState extends State<AddEditUnitBottomSheet> {
                 controller: _priceController,
                 isRequired: true,
                 keyboardType: TextInputType.number,
+                textInputFormatter: [
+                  FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
+                ],
                 validator: (val) =>
                     val == null || val.isEmpty ? 'Required' : null,
               ),
