@@ -64,7 +64,7 @@ class PaymentSuccessScreen extends StatelessWidget {
 
                         // Title
                         Text(
-                          '${contentType.displayName} Promoted Successfully!',
+                          _getSuccessTitle(),
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
@@ -78,7 +78,7 @@ class PaymentSuccessScreen extends StatelessWidget {
 
                         // Description
                         Text(
-                          'Your ${contentType.displayName} has been promoted successfully.\nYour content will now reach more people!',
+                          _getSuccessDescription(),
                           style: TextStyle(
                             fontSize: 16,
                             color: isDark
@@ -168,5 +168,30 @@ class PaymentSuccessScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _getSuccessTitle() {
+    switch (contentType) {
+      case ContentType.SUBSCRIPTION:
+        return 'Subscription Activated Successfully!';
+      case ContentType.GST_VERIFICATION:
+      case ContentType.SERVICE_VERIFICATION:
+        return 'Verification Fee Paid!';
+      default:
+        return '${contentType.displayName} Promoted Successfully!';
+    }
+  }
+
+  String _getSuccessDescription() {
+    switch (contentType) {
+      case ContentType.SUBSCRIPTION:
+        return 'Your company subscription is now active!\nAll buyer lead phone numbers and contact details are unlocked across all your sales projects.';
+      case ContentType.GST_VERIFICATION:
+        return 'Your GST verification payment was received successfully.\nOur team will review your document shortly.';
+      case ContentType.SERVICE_VERIFICATION:
+        return 'Your service verification payment was received successfully.';
+      default:
+        return 'Your ${contentType.displayName} has been promoted successfully.\nYour content will now reach more people!';
+    }
   }
 }
