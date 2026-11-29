@@ -154,8 +154,8 @@ class _SaleCallbackRequestsScreenState
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final cb = state.projectCallbacks[index];
-                // 1st lead (index 0) is free to view. Subsequent leads (index > 0) are locked unless unlocked by backend.
-                final bool isLocked = index > 0;
+                // Check is_locked flag returned from backend. If null, fallback to index > 0 (1st lead free).
+                final bool isLocked = cb.isLocked ?? (index > 0);
 
                 String formattedDate = '';
                 if (cb.createdAt != null) {
@@ -391,10 +391,17 @@ class _SaleCallbackRequestsScreenState
                                 SizedBox(
                                   width: double.infinity,
                                   child: ElevatedButton.icon(
-                                    onPressed: () {
-                                      context.push(
+                                    onPressed: () async {
+                                      await context.push(
                                         '${SelectPlanScreen.routeName}?contentType=${ContentType.SUBSCRIPTION.value}&contentId=${widget.projectId}',
                                       );
+                                      if (mounted) {
+                                        context.read<SalesBloc>().add(
+                                          SalesEvent.getProjectCallbacks(
+                                            projectId: widget.projectId,
+                                          ),
+                                        );
+                                      }
                                     },
                                     icon: const Icon(
                                       Icons.star_rounded,

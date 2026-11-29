@@ -27,6 +27,7 @@ class CallbackRequestModel with _$CallbackRequestModel {
     @JsonKey(name: "message") String? message,
     @JsonKey(name: "status") String? status,
     @JsonKey(name: "project_name") String? projectName,
+    @JsonKey(name: "is_locked") bool? isLocked,
     @JsonKey(name: "created_at") String? createdAt,
     @JsonKey(name: "updated_at") String? updatedAt,
   }) = _CallbackRequestModel;

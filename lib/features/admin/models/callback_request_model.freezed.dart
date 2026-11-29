@@ -40,6 +40,8 @@ mixin _$CallbackRequestModel {
   String? get status => throw _privateConstructorUsedError;
   @JsonKey(name: "project_name")
   String? get projectName => throw _privateConstructorUsedError;
+  @JsonKey(name: "is_locked")
+  bool? get isLocked => throw _privateConstructorUsedError;
   @JsonKey(name: "created_at")
   String? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: "updated_at")
@@ -68,6 +70,7 @@ abstract class $CallbackRequestModelCopyWith<$Res> {
       @JsonKey(name: "message") String? message,
       @JsonKey(name: "status") String? status,
       @JsonKey(name: "project_name") String? projectName,
+      @JsonKey(name: "is_locked") bool? isLocked,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt});
 }
@@ -96,6 +99,7 @@ class _$CallbackRequestModelCopyWithImpl<$Res,
     Object? message = freezed,
     Object? status = freezed,
     Object? projectName = freezed,
+    Object? isLocked = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -140,6 +144,10 @@ class _$CallbackRequestModelCopyWithImpl<$Res,
           ? _value.projectName
           : projectName // ignore: cast_nullable_to_non_nullable
               as String?,
+      isLocked: freezed == isLocked
+          ? _value.isLocked
+          : isLocked // ignore: cast_nullable_to_non_nullable
+              as bool?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -171,6 +179,7 @@ abstract class _$$CallbackRequestModelImplCopyWith<$Res>
       @JsonKey(name: "message") String? message,
       @JsonKey(name: "status") String? status,
       @JsonKey(name: "project_name") String? projectName,
+      @JsonKey(name: "is_locked") bool? isLocked,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt});
 }
@@ -196,6 +205,7 @@ class __$$CallbackRequestModelImplCopyWithImpl<$Res>
     Object? message = freezed,
     Object? status = freezed,
     Object? projectName = freezed,
+    Object? isLocked = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -240,6 +250,10 @@ class __$$CallbackRequestModelImplCopyWithImpl<$Res>
           ? _value.projectName
           : projectName // ignore: cast_nullable_to_non_nullable
               as String?,
+      isLocked: freezed == isLocked
+          ? _value.isLocked
+          : isLocked // ignore: cast_nullable_to_non_nullable
+              as bool?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -266,6 +280,7 @@ class _$CallbackRequestModelImpl implements _CallbackRequestModel {
       @JsonKey(name: "message") this.message,
       @JsonKey(name: "status") this.status,
       @JsonKey(name: "project_name") this.projectName,
+      @JsonKey(name: "is_locked") this.isLocked,
       @JsonKey(name: "created_at") this.createdAt,
       @JsonKey(name: "updated_at") this.updatedAt});
 
@@ -302,6 +317,9 @@ class _$CallbackRequestModelImpl implements _CallbackRequestModel {
   @override
   @JsonKey(name: "project_name")
   final String? projectName;
+  @override
+  @JsonKey(name: "is_locked")
+  final bool? isLocked;
   @override
   @JsonKey(name: "created_at")
   final String? createdAt;
@@ -385,6 +403,7 @@ abstract class _CallbackRequestModel implements CallbackRequestModel {
       @JsonKey(name: "message") final String? message,
       @JsonKey(name: "status") final String? status,
       @JsonKey(name: "project_name") final String? projectName,
+      @JsonKey(name: "is_locked") final bool? isLocked,
       @JsonKey(name: "created_at") final String? createdAt,
       @JsonKey(name: "updated_at")
       final String? updatedAt}) = _$CallbackRequestModelImpl;
@@ -422,6 +441,9 @@ abstract class _CallbackRequestModel implements CallbackRequestModel {
   @override
   @JsonKey(name: "project_name")
   String? get projectName;
+  @override
+  @JsonKey(name: "is_locked")
+  bool? get isLocked;
   @override
   @JsonKey(name: "created_at")
   String? get createdAt;

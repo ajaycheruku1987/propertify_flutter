@@ -375,8 +375,8 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
             ),
           ],
 
-          // 🧪 Developer Testing Buttons
-          const SizedBox(height: 16),
+          // 🧪 Developer Testing Buttons (Commented out for production)
+          // const SizedBox(height: 16),
           // Row(
           //   children: [
           //     Expanded(
@@ -398,6 +398,18 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
           //       child: OutlinedButton(
           //         onPressed: () => _simulatePayment(success: true),
           //         style: OutlinedButton.styleFrom(
+          //           foregroundColor: Colors.green,
+          //           side: const BorderSide(color: Colors.green),
+          //           padding: const EdgeInsets.symmetric(vertical: 12),
+          //           shape: RoundedRectangleBorder(
+          //             borderRadius: BorderRadius.circular(12),
+          //           ),
+          //         ),
+          //         child: const Text('🧪 Test Success'),
+          //       ),
+          //     ),
+          //   ],
+          // ),
           //           foregroundColor: Colors.green,
           //           side: const BorderSide(color: Colors.green),
           //           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -522,54 +534,55 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
     });
   }
 
-  void _simulatePayment({required bool success}) async {
-    if (_isProcessingPayment) return;
-
-    setState(() {
-      _isProcessingPayment = true;
-    });
-
-    final amount = _getVerificationPrice();
-    final contentType = widget.verificationType == VerificationType.GST
-        ? ContentType.GST_VERIFICATION
-        : ContentType.SERVICE_VERIFICATION;
-
-    // Create order first so we have a valid order ID for backend confirmation
-    final orderResponse = await _razorpayService.createOrder(
-      amount: amount,
-      paymentFor: contentType.value.toUpperCase(),
-      entityId: widget.entityId ?? '',
-      durationDays: 0,
-    );
-
-    if (orderResponse == null) {
-      setState(() {
-        _isProcessingPayment = false;
-      });
-      _handlePaymentFailure(
-        PaymentFailureResponse(-1, 'Failed to create order', null),
-      );
-      return;
-    }
-
-    _currentOrderId = orderResponse.id;
-    _currentAmount = amount;
-
-    if (success) {
-      _handlePaymentSuccess(
-        PaymentSuccessResponse(
-          'pay_simulated_${DateTime.now().millisecondsSinceEpoch}',
-          orderResponse.id,
-          'sig_simulated_signature',
-          null,
-        ),
-      );
-    } else {
-      _handlePaymentFailure(
-        PaymentFailureResponse(0, 'Simulated payment failure by user', null),
-      );
-    }
-  }
+  // void _simulatePayment({required bool success}) async {
+  //   if (_isProcessingPayment) return;
+  //
+  //   setState(() {
+  //     _isProcessingPayment = true;
+  //   });
+  //
+  //   final amount = _getVerificationPrice();
+  //   final contentType = widget.verificationType == VerificationType.GST
+  //       ? ContentType.GST_VERIFICATION
+  //       : ContentType.SERVICE_VERIFICATION;
+  //
+  //   // Create order first so we have a valid order ID for backend confirmation
+  //   final orderResponse = await _razorpayService.createOrder(
+  //     amount: amount,
+  //     paymentFor: contentType.value.toUpperCase(),
+  //     entityId: widget.entityId ?? '',
+  //     durationDays: 0,
+  //   );
+  //
+  //   if (orderResponse == null) {
+  //     setState(() {
+  //       _isProcessingPayment = false;
+  //     });
+  //     _handlePaymentFailure(
+  //       PaymentFailureResponse(-1, 'Failed to create order', null),
+  //     );
+  //     return;
+  //   }
+  //
+  //   _currentOrderId = orderResponse.id;
+  //   _currentAmount = amount;
+  //
+  //   if (success) {
+  //     _handlePaymentSuccess(
+  //       PaymentSuccessResponse(
+  //         'pay_simulated_${DateTime.now().millisecondsSinceEpoch}',
+  //         orderResponse.id,
+  //         'sig_simulated_signature',
+  //         null,
+  //       ),
+  //     );
+  //   } else {
+  //     _handlePaymentFailure(
+  //     _handlePaymentFailure(
+  //       PaymentFailureResponse(0, 'Simulated payment failure by user', null),
+  //     );
+  //   }
+  // }
 
   void _handlePaymentFailure(PaymentFailureResponse response) {
     setState(() {

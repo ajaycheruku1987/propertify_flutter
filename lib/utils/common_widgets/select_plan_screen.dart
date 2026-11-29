@@ -45,6 +45,9 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
     super.initState();
     _razorpayService = RazorpayService();
     _plans = _getPlansForContentType(widget.contentType);
+    if (_plans.isNotEmpty && !_plans.any((p) => p['id'] == _selectedPlan)) {
+      _selectedPlan = _plans.first['id'];
+    }
   }
 
   /// Get pricing plans based on content type
@@ -76,7 +79,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
         // Feed, Reels, and Service/Experts have the same pricing
         return [
           {'id': '15_days', 'title': '15 Days', 'days': '15', 'price': '149'},
-          {'id': '30_days', 'title': '30 Days', 'days': '299'},
+          {'id': '30_days', 'title': '30 Days', 'days': '30', 'price': '299'},
         ];
       case ContentType.SALES:
         // Sales pricing (currently same as others, can be changed later)
@@ -466,6 +469,42 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
               ),
             ),
           ),
+
+          // 🧪 Developer Testing Buttons (Commented out for production)
+          // const SizedBox(height: 16),
+          // Row(
+          //   children: [
+          //     Expanded(
+          //       child: OutlinedButton(
+          //         onPressed: () => _simulatePayment(success: false),
+          //         style: OutlinedButton.styleFrom(
+          //           foregroundColor: Colors.red,
+          //           side: const BorderSide(color: Colors.red),
+          //           padding: const EdgeInsets.symmetric(vertical: 12),
+          //           shape: RoundedRectangleBorder(
+          //             borderRadius: BorderRadius.circular(12),
+          //           ),
+          //         ),
+          //         child: const Text('🧪 Test Fail'),
+          //       ),
+          //     ),
+          //     const SizedBox(width: 12),
+          //     Expanded(
+          //       child: OutlinedButton(
+          //         onPressed: () => _simulatePayment(success: true),
+          //         style: OutlinedButton.styleFrom(
+          //           foregroundColor: Colors.green,
+          //           side: const BorderSide(color: Colors.green),
+          //           padding: const EdgeInsets.symmetric(vertical: 12),
+          //           shape: RoundedRectangleBorder(
+          //             borderRadius: BorderRadius.circular(12),
+          //           ),
+          //         ),
+          //         child: const Text('🧪 Test Success'),
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );
@@ -478,7 +517,10 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
       _isProcessingPayment = true;
     });
 
-    final selectedPlan = _plans.firstWhere((p) => p['id'] == _selectedPlan);
+    final selectedPlan = _plans.firstWhere(
+      (p) => p['id'] == _selectedPlan,
+      orElse: () => _plans.first,
+    );
     final amount = double.parse(selectedPlan['price']);
     final planTitle = selectedPlan['title'];
     final days = int.parse(
@@ -562,7 +604,10 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
     // Check if payment was confirmed successfully
     if (confirmResponse != null && confirmResponse.status == 'SUCCESS') {
       // Payment verified! Navigate to success screen
-      final selectedPlan = _plans.firstWhere((p) => p['id'] == _selectedPlan);
+      final selectedPlan = _plans.firstWhere(
+        (p) => p['id'] == _selectedPlan,
+        orElse: () => _plans.first,
+      );
 
       context.pushReplacement(
         '${PaymentSuccessScreen.routeName}?contentType=${widget.contentType.value}&planTitle=${selectedPlan['title']}',
@@ -589,4 +634,5 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
       '${PaymentFailedScreen.routeName}?errorMessage=${Uri.encodeComponent(response.message ?? 'Payment was not completed. Please try again.')}',
     );
   }
+
 }

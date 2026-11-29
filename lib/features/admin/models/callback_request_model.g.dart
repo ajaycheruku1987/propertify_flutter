@@ -19,6 +19,7 @@ _$CallbackRequestModelImpl _$$CallbackRequestModelImplFromJson(
       message: json['message'] as String?,
       status: json['status'] as String?,
       projectName: json['project_name'] as String?,
+      isLocked: json['is_locked'] as bool?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -36,6 +37,7 @@ Map<String, dynamic> _$$CallbackRequestModelImplToJson(
       'message': instance.message,
       'status': instance.status,
       'project_name': instance.projectName,
+      'is_locked': instance.isLocked,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };
