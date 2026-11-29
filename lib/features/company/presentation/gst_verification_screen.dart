@@ -86,6 +86,7 @@ class _GstVerificationScreenState extends State<GstVerificationScreen> {
         centerTitle: true,
       ),
       body: SafeArea(
+        top: false,
         child: BlocConsumer<CompanyBloc, CompanyState>(
           listener: (context, state) {
             if (state.errorMessage != null) {
@@ -93,9 +94,10 @@ class _GstVerificationScreenState extends State<GstVerificationScreen> {
             } else if (state.isSuccess) {
               CustomToast.showSuccessToast(
                 msg: 'GST updated successfully, sent for approval',
+                duration: const Duration(seconds: 2),
               );
               context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
-              Future.delayed(const Duration(milliseconds: 300), () {
+              Future.delayed(const Duration(seconds: 2), () {
                 if (!mounted) return;
                 context.pop();
               });
