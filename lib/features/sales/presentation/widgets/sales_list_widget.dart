@@ -7,6 +7,7 @@ import 'package:propertify/features/company/bloc/company_bloc.dart';
 import 'package:propertify/features/company/presentation/gst_verification_screen.dart';
 import 'package:propertify/features/home/bloc/home_bloc.dart';
 import 'package:propertify/features/sales/presentation/sale_view_screen.dart';
+import 'package:propertify/features/sales/presentation/create_sales.dart';
 import 'package:propertify/features/home/presentation/widgets/home_loan_widget.dart';
 import '../../bloc/sales_bloc.dart';
 import '../../models/sales_model.dart';
@@ -32,8 +33,8 @@ class _SalesListWidgetState extends State<SalesListWidget> {
 
   void _loadSales() {
     context.read<SalesBloc>().add(
-      SalesEvent.getSalesEvent(offset: 0, limit: 10),
-    );
+          SalesEvent.getSalesEvent(offset: 0, limit: 10),
+        );
   }
 
   @override
@@ -61,11 +62,11 @@ class _SalesListWidgetState extends State<SalesListWidget> {
       final state = context.read<SalesBloc>().state;
       if (!state.isLoading && state.hasMoreData) {
         context.read<SalesBloc>().add(
-          SalesEvent.getSalesEvent(
-            offset: state.currentOffset,
-            limit: 10,
-          ),
-        );
+              SalesEvent.getSalesEvent(
+                offset: state.currentOffset,
+                limit: 10,
+              ),
+            );
       }
     }
   }
@@ -145,7 +146,8 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                       delegate: _StickyChipHeaderDelegate(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                          child: _buildActiveFilterChips(context, homeState, l10n),
+                          child:
+                              _buildActiveFilterChips(context, homeState, l10n),
                         ),
                         height: 52.0,
                       ),
@@ -171,7 +173,8 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                       delegate: _StickyChipHeaderDelegate(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                          child: _buildActiveFilterChips(context, homeState, l10n),
+                          child:
+                              _buildActiveFilterChips(context, homeState, l10n),
                         ),
                         height: 52.0,
                       ),
@@ -200,7 +203,8 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                       delegate: _StickyChipHeaderDelegate(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                          child: _buildActiveFilterChips(context, homeState, l10n),
+                          child:
+                              _buildActiveFilterChips(context, homeState, l10n),
                         ),
                         height: 52.0,
                       ),
@@ -357,7 +361,8 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                                 companyState.myCompany?.gstVerificationStatus ==
                                     null)) ...[
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
                             child: GestureDetector(
                               onTap: () {
                                 context.push(
@@ -450,13 +455,34 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                                 'assets/images/create_company_banner.svg',
                           ),
                         ],
+
+                        if (companyState.myCompany != null &&
+                            (state.salesList?.salerecords ?? []).isEmpty) ...[
+                          Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: AdSliderWidget(
+                              title: 'Add your Project!',
+                              caption: 'List your projects for sales',
+                              onCreateRequest: () {
+                                context.push(CreateSalesScreen.routeName);
+                              },
+                              createButtonText: 'Create Project',
+                              showExploreDetailsButton: false,
+                              backgroundImagePath:
+                                  'assets/images/create_company_banner.svg',
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
                   if ((state.salesList?.salerecords ?? []).isEmpty)
-                    SliverFillRemaining(
-                      child: Center(child: Text(l10n.noSalesAvailable)),
-                    )
+                    if (companyState.myCompany == null)
+                      SliverFillRemaining(
+                        child: Center(child: Text(l10n.noSalesAvailable)),
+                      )
+                    else
+                      const SliverToBoxAdapter(child: SizedBox.shrink())
                   else
                     SliverPadding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -477,10 +503,13 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                               },
                             ),
                           );
-                        }, childCount: (state.salesList?.salerecords ?? []).length),
+                        },
+                            childCount:
+                                (state.salesList?.salerecords ?? []).length),
                       ),
                     ),
-                  if (state.isLoading && (state.salesList?.salerecords ?? []).isNotEmpty)
+                  if (state.isLoading &&
+                      (state.salesList?.salerecords ?? []).isNotEmpty)
                     const SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.all(16.0),
@@ -500,12 +529,12 @@ class _SalesListWidgetState extends State<SalesListWidget> {
     );
   }
 
-  void _applySalesFilter(BuildContext context, Map<String, dynamic> filterData) {
+  void _applySalesFilter(
+      BuildContext context, Map<String, dynamic> filterData) {
     final propertyTypes = filterData['propertyTypes'] as List?;
     final isLocationCustom = filterData['isLocationCustom'] == true;
 
-    final isDefault =
-        (propertyTypes == null ||
+    final isDefault = (propertyTypes == null ||
             propertyTypes.isEmpty ||
             propertyTypes.contains('All')) &&
         !isLocationCustom;
@@ -516,8 +545,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
     } else {
       context.read<HomeBloc>().add(HomeEvent.updateSalesFilter(filterData));
 
-      final List<String>? types =
-          propertyTypes != null &&
+      final List<String>? types = propertyTypes != null &&
               propertyTypes.isNotEmpty &&
               !propertyTypes.contains('All')
           ? List<String>.from(propertyTypes)
@@ -531,17 +559,18 @@ class _SalesListWidgetState extends State<SalesListWidget> {
           : context.read<HomeBloc>().state.currentLng;
 
       context.read<SalesBloc>().add(
-        SalesEvent.getSalesEvent(
-          propertyTypes: types,
-          latitude: latitude,
-          longitude: longitude,
-          radiusKm: 15,
-        ),
-      );
+            SalesEvent.getSalesEvent(
+              propertyTypes: types,
+              latitude: latitude,
+              longitude: longitude,
+              radiusKm: 15,
+            ),
+          );
     }
   }
 
-  Widget _buildActiveFilterChips(BuildContext context, HomeState state, AppLocalizations l10n) {
+  Widget _buildActiveFilterChips(
+      BuildContext context, HomeState state, AppLocalizations l10n) {
     if (state.activeSalesFilter == null) return const SizedBox.shrink();
 
     final filter = state.activeSalesFilter!;
@@ -646,7 +675,8 @@ class _StickyChipHeaderDelegate extends SliverPersistentHeaderDelegate {
   _StickyChipHeaderDelegate({required this.child, this.height = 52.0});
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
       color: Colors.white,
       alignment: Alignment.center,

@@ -196,7 +196,12 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
   Widget _buildFloatingActionButton() {
     return GestureDetector(
       onTap: () async {
-        await CreateOrAddBottomSheet.show(context);
+        final state = context.read<HomeBloc>().state;
+        await CreateOrAddBottomSheet.show(
+          context,
+          activeTab: state.homeIndex,
+          bottomNavIndex: state.bottomNavIndex,
+        );
       },
       child: Container(
         padding: const EdgeInsets.all(4.0),
@@ -297,7 +302,10 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
   Widget _buildAddListingButton() {
     return GestureDetector(
       onTap: () async {
-        await CreateOrAddBottomSheet.show(context);
+        await CreateOrAddBottomSheet.show(
+          context,
+          initialShowAll: true,
+        );
       },
       child: Container(
         height: 42,
