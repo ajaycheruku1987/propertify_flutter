@@ -9,6 +9,7 @@ import 'package:propertify/features/profile/bloc/profile_bloc.dart';
 import 'package:propertify/features/sales/bloc/sales_bloc.dart';
 import 'package:propertify/features/sales/models/sales_model.dart';
 import 'package:propertify/features/sales/presentation/sale_view_screen.dart';
+import 'package:propertify/features/sales/presentation/sale_callback_requests_screen.dart';
 import 'package:propertify/utils/common_widgets/common_custom_button.dart';
 import 'package:propertify/core/service_locator.dart';
 import 'package:propertify/core/app_cache_service.dart';
@@ -223,11 +224,17 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                 _buildCompanyHeader(company),
                 const SizedBox(height: 24),
 
-                // Action Buttons
+                // Action Buttons & Call Requests Card
                 if (isMyCompany) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _buildActionButtons(),
+                    child: Column(
+                      children: [
+                        _buildActionButtons(),
+                        const SizedBox(height: 12),
+                        _buildCallRequestsCard(),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 24),
                 ],
@@ -989,6 +996,165 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildCallRequestsCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F4FE),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.15),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.phone_callback_rounded,
+              color: Theme.of(context).primaryColor,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Buyer Call Requests',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Check leads & unlocked buyer phone numbers',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[700],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () => _showCompanyProjectsForCallbacks(),
+            icon: Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 16,
+              color: Theme.of(context).primaryColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showCompanyProjectsForCallbacks() {
+    final salesState = context.read<SalesBloc>().state;
+    final projects = salesState.userSalesProjects?.salerecords ?? [];
+
+    if (projects.isEmpty) {
+      CustomToast.showErrorToast(
+        msg: 'No projects available to view callbacks.',
+      );
+      return;
+    }
+
+    if (projects.length == 1) {
+      final proj = projects.first;
+      if (proj.id != null) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => SaleCallbackRequestsScreen(
+              projectId: proj.id!,
+              projectName: proj.projectName ?? 'Project',
+            ),
+          ),
+        );
+      }
+      return;
+    }
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Select Project',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Choose a project to view its buyer call requests:',
+              style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 16),
+            Flexible(
+              child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: projects.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 8),
+                itemBuilder: (context, index) {
+                  final proj = projects[index];
+                  return ListTile(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      side: BorderSide(color: Colors.grey[200]!),
+                    ),
+                    title: Text(
+                      proj.projectName ?? 'Untitled Project',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      proj.city ?? '',
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    ),
+                    trailing: Icon(
+                      Icons.arrow_forward_ios,
+                      size: 14,
+                      color: Theme.of(context).primaryColor,
+                    ),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      if (proj.id != null) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SaleCallbackRequestsScreen(
+                              projectId: proj.id!,
+                              projectName: proj.projectName ?? 'Project',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

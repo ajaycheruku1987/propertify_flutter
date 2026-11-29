@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:propertify/core/app_theme.dart';
 import 'package:propertify/core/content_type.dart';
 import 'package:propertify/features/sales/bloc/sales_bloc.dart';
+import 'package:propertify/features/admin/models/callback_request_model.dart';
 import 'package:propertify/utils/common_widgets/select_plan_screen.dart';
 
 class SaleCallbackRequestsScreen extends StatefulWidget {
@@ -26,7 +27,7 @@ class SaleCallbackRequestsScreen extends StatefulWidget {
 
 class _SaleCallbackRequestsScreenState
     extends State<SaleCallbackRequestsScreen> {
-  final Map<String, String> _localStatuses = {};
+  static final Map<String, String> _globalStatuses = {};
 
   @override
   void initState() {
@@ -158,8 +159,9 @@ class _SaleCallbackRequestsScreenState
                 final cb = state.projectCallbacks[index];
                 // Check is_locked flag returned from backend. If null, fallback to index > 0 (1st lead free).
                 final bool isLocked = cb.isLocked ?? (index > 0);
+                final uniqueKey = _getUniqueKey(cb, index);
                 final currentStatus =
-                    _localStatuses[cb.id] ?? cb.status ?? 'pending';
+                    _globalStatuses[uniqueKey] ?? cb.status ?? 'pending';
 
                 String formattedDate = '';
                 if (cb.createdAt != null) {
@@ -304,10 +306,7 @@ class _SaleCallbackRequestsScreenState
                               ),
                             if (cb.status?.isNotEmpty == true)
                               GestureDetector(
-                                onTap: () => _showChangeStatusDialog(
-                                  cb.id ?? '',
-                                  currentStatus,
-                                ),
+                                onTap: () => _showChangeStatusDialog(cb, index),
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 10,
@@ -498,10 +497,20 @@ class _SaleCallbackRequestsScreenState
     return '***** *****';
   }
 
+  String _getUniqueKey(CallbackRequestModel cb, int index) {
+    if (cb.id != null && cb.id!.isNotEmpty) {
+      return cb.id!;
+    }
+    return '${widget.projectId}_$index';
+  }
+
   Future<void> _showChangeStatusDialog(
-    String callbackId,
-    String currentStatus,
+    CallbackRequestModel cb,
+    int index,
   ) async {
+    final uniqueKey = _getUniqueKey(cb, index);
+    final currentStatus = _globalStatuses[uniqueKey] ?? cb.status ?? 'pending';
+
     final statuses = ['pending', 'completed', 'resolved', 'cancelled'];
     final selected = await showModalBottomSheet<String>(
       context: context,
@@ -541,9 +550,7 @@ class _SaleCallbackRequestsScreenState
 
     if (selected != null && mounted) {
       setState(() {
-        if (callbackId.isNotEmpty) {
-          _localStatuses[callbackId] = selected;
-        }
+        _globalStatuses[uniqueKey] = selected;
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
