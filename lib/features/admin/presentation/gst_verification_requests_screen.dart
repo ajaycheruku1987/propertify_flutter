@@ -56,10 +56,14 @@ class _GstVerificationRequestsScreenState
       final isLoading = state.isLoading;
       final hasMore = widget.status == 'approved'
           ? state.hasMoreGstVerified
-          : state.hasMoreGstPending;
+          : widget.status == 'rejected'
+              ? state.hasMoreGstRejected
+              : state.hasMoreGstPending;
       final currentPage = widget.status == 'approved'
           ? state.currentGstVerifiedPage
-          : state.currentGstPendingPage;
+          : widget.status == 'rejected'
+              ? state.currentGstRejectedPage
+              : state.currentGstPendingPage;
 
       if (!isLoading && hasMore) {
         context.read<AdminBloc>().add(
@@ -88,7 +92,9 @@ class _GstVerificationRequestsScreenState
       builder: (context, state) {
         final companies = widget.status == 'approved'
             ? state.gstVerifiedCompanies
-            : state.gstPendingCompanies;
+            : widget.status == 'rejected'
+                ? state.gstRejectedCompanies
+                : state.gstPendingCompanies;
 
         return BlurryModalProgressHUD(
           inAsyncCall: state.isLoading && companies == null,

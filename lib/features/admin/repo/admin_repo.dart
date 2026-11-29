@@ -554,7 +554,9 @@ class AdminRepo {
     // We'll try common filter parameters used for verification.
     final endpoint = (status == 'approved')
         ? '/admin/companies$queryString&isverified=true&gst_verification_status=approved'
-        : '/admin/companies/gst-pending$queryString';
+        : (status == 'rejected')
+            ? '/admin/companies$queryString&gst_verification_status=rejected'
+            : '/admin/companies/gst-pending$queryString';
 
     final response = await ftPyroApiRequest.get(endpoint);
     final responseData = await response.getResponse();

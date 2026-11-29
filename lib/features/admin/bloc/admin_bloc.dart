@@ -1525,6 +1525,29 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
               notifyStatus: null,
             ),
           );
+        } else if (event.status == 'rejected') {
+          final rejectedCompanies =
+              companies
+                  .where(
+                    (c) => c.gstVerificationStatus == 'rejected',
+                  )
+                  .toList();
+
+          emit(
+            state.copyWith(
+              isLoading: false,
+              gstRejectedCompanies:
+                  event.page == 1
+                      ? rejectedCompanies
+                      : [
+                        ...(state.gstRejectedCompanies ?? []),
+                        ...rejectedCompanies,
+                      ],
+              currentGstRejectedPage: event.page,
+              hasMoreGstRejected: hasMore,
+              notifyStatus: null,
+            ),
+          );
         } else {
           emit(
             state.copyWith(

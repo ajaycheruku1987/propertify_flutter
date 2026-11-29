@@ -11,7 +11,7 @@ class CompaniesTabsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
@@ -36,6 +36,7 @@ class CompaniesTabsScreen extends StatelessWidget {
               Tab(text: 'All Companies'),
               Tab(text: 'Pending GST'),
               Tab(text: 'Verified GST'),
+              Tab(text: 'Rejected GST'),
             ],
           ),
         ),
@@ -44,6 +45,7 @@ class CompaniesTabsScreen extends StatelessWidget {
             AdminCompaniesScreen(hideAppBar: true),
             GstVerificationRequestsScreen(hideAppBar: true),
             GstVerificationRequestsScreen(hideAppBar: true, status: 'approved'),
+            GstVerificationRequestsScreen(hideAppBar: true, status: 'rejected'),
           ],
         ),
       ),

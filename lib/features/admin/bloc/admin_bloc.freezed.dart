@@ -16220,6 +16220,10 @@ mixin _$AdminState {
       throw _privateConstructorUsedError;
   int get currentGstVerifiedPage => throw _privateConstructorUsedError;
   bool get hasMoreGstVerified => throw _privateConstructorUsedError;
+  List<AdminCompanyModel>? get gstRejectedCompanies =>
+      throw _privateConstructorUsedError;
+  int get currentGstRejectedPage => throw _privateConstructorUsedError;
+  bool get hasMoreGstRejected => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $AdminStateCopyWith<AdminState> get copyWith =>
@@ -16282,7 +16286,10 @@ abstract class $AdminStateCopyWith<$Res> {
       bool hasMoreGstPending,
       List<AdminCompanyModel>? gstVerifiedCompanies,
       int currentGstVerifiedPage,
-      bool hasMoreGstVerified});
+      bool hasMoreGstVerified,
+      List<AdminCompanyModel>? gstRejectedCompanies,
+      int currentGstRejectedPage,
+      bool hasMoreGstRejected});
 }
 
 /// @nodoc
@@ -16348,6 +16355,9 @@ class _$AdminStateCopyWithImpl<$Res, $Val extends AdminState>
     Object? gstVerifiedCompanies = freezed,
     Object? currentGstVerifiedPage = null,
     Object? hasMoreGstVerified = null,
+    Object? gstRejectedCompanies = freezed,
+    Object? currentGstRejectedPage = null,
+    Object? hasMoreGstRejected = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
@@ -16550,6 +16560,18 @@ class _$AdminStateCopyWithImpl<$Res, $Val extends AdminState>
           ? _value.hasMoreGstVerified
           : hasMoreGstVerified // ignore: cast_nullable_to_non_nullable
               as bool,
+      gstRejectedCompanies: freezed == gstRejectedCompanies
+          ? _value.gstRejectedCompanies
+          : gstRejectedCompanies // ignore: cast_nullable_to_non_nullable
+              as List<AdminCompanyModel>?,
+      currentGstRejectedPage: null == currentGstRejectedPage
+          ? _value.currentGstRejectedPage
+          : currentGstRejectedPage // ignore: cast_nullable_to_non_nullable
+              as int,
+      hasMoreGstRejected: null == hasMoreGstRejected
+          ? _value.hasMoreGstRejected
+          : hasMoreGstRejected // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -16612,7 +16634,10 @@ abstract class _$$AdminStateImplCopyWith<$Res>
       bool hasMoreGstPending,
       List<AdminCompanyModel>? gstVerifiedCompanies,
       int currentGstVerifiedPage,
-      bool hasMoreGstVerified});
+      bool hasMoreGstVerified,
+      List<AdminCompanyModel>? gstRejectedCompanies,
+      int currentGstRejectedPage,
+      bool hasMoreGstRejected});
 }
 
 /// @nodoc
@@ -16676,6 +16701,9 @@ class __$$AdminStateImplCopyWithImpl<$Res>
     Object? gstVerifiedCompanies = freezed,
     Object? currentGstVerifiedPage = null,
     Object? hasMoreGstVerified = null,
+    Object? gstRejectedCompanies = freezed,
+    Object? currentGstRejectedPage = null,
+    Object? hasMoreGstRejected = null,
   }) {
     return _then(_$AdminStateImpl(
       isLoading: null == isLoading
@@ -16878,6 +16906,18 @@ class __$$AdminStateImplCopyWithImpl<$Res>
           ? _value.hasMoreGstVerified
           : hasMoreGstVerified // ignore: cast_nullable_to_non_nullable
               as bool,
+      gstRejectedCompanies: freezed == gstRejectedCompanies
+          ? _value._gstRejectedCompanies
+          : gstRejectedCompanies // ignore: cast_nullable_to_non_nullable
+              as List<AdminCompanyModel>?,
+      currentGstRejectedPage: null == currentGstRejectedPage
+          ? _value.currentGstRejectedPage
+          : currentGstRejectedPage // ignore: cast_nullable_to_non_nullable
+              as int,
+      hasMoreGstRejected: null == hasMoreGstRejected
+          ? _value.hasMoreGstRejected
+          : hasMoreGstRejected // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -16935,7 +16975,10 @@ class _$AdminStateImpl implements _AdminState {
       this.hasMoreGstPending = false,
       final List<AdminCompanyModel>? gstVerifiedCompanies,
       this.currentGstVerifiedPage = 1,
-      this.hasMoreGstVerified = false})
+      this.hasMoreGstVerified = false,
+      final List<AdminCompanyModel>? gstRejectedCompanies,
+      this.currentGstRejectedPage = 1,
+      this.hasMoreGstRejected = false})
       : _users = users,
         _postAds = postAds,
         _bannerAds = bannerAds,
@@ -16951,7 +16994,8 @@ class _$AdminStateImpl implements _AdminState {
         _companies = companies,
         _adminReels = adminReels,
         _gstPendingCompanies = gstPendingCompanies,
-        _gstVerifiedCompanies = gstVerifiedCompanies;
+        _gstVerifiedCompanies = gstVerifiedCompanies,
+        _gstRejectedCompanies = gstRejectedCompanies;
 
   @override
   @JsonKey()
@@ -17218,10 +17262,27 @@ class _$AdminStateImpl implements _AdminState {
   @override
   @JsonKey()
   final bool hasMoreGstVerified;
+  final List<AdminCompanyModel>? _gstRejectedCompanies;
+  @override
+  List<AdminCompanyModel>? get gstRejectedCompanies {
+    final value = _gstRejectedCompanies;
+    if (value == null) return null;
+    if (_gstRejectedCompanies is EqualUnmodifiableListView)
+      return _gstRejectedCompanies;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey()
+  final int currentGstRejectedPage;
+  @override
+  @JsonKey()
+  final bool hasMoreGstRejected;
 
   @override
   String toString() {
-    return 'AdminState(isLoading: $isLoading, users: $users, postAds: $postAds, bannerAds: $bannerAds, projects: $projects, callbackRequests: $callbackRequests, verificationRequests: $verificationRequests, homeLoans: $homeLoans, interiorDesigns: $interiorDesigns, requests: $requests, ads: $ads, services: $services, properties: $properties, companies: $companies, notifyStatus: $notifyStatus, currentPage: $currentPage, currentPostAdsPage: $currentPostAdsPage, currentBannerAdsPage: $currentBannerAdsPage, currentProjectsPage: $currentProjectsPage, currentCallbackRequestsPage: $currentCallbackRequestsPage, currentVerificationRequestsPage: $currentVerificationRequestsPage, currentHomeLoansPage: $currentHomeLoansPage, currentInteriorDesignsPage: $currentInteriorDesignsPage, currentRequestsPage: $currentRequestsPage, currentAdsPage: $currentAdsPage, currentServicesPage: $currentServicesPage, currentPropertiesPage: $currentPropertiesPage, currentCompaniesPage: $currentCompaniesPage, hasMore: $hasMore, hasMorePostAds: $hasMorePostAds, hasMoreBannerAds: $hasMoreBannerAds, hasMoreProjects: $hasMoreProjects, hasMoreCallbackRequests: $hasMoreCallbackRequests, hasMoreVerificationRequests: $hasMoreVerificationRequests, hasMoreHomeLoans: $hasMoreHomeLoans, hasMoreInteriorDesigns: $hasMoreInteriorDesigns, hasMoreRequests: $hasMoreRequests, hasMoreAds: $hasMoreAds, hasMoreServices: $hasMoreServices, hasMoreProperties: $hasMoreProperties, hasMoreCompanies: $hasMoreCompanies, adminReels: $adminReels, currentAdminReelsPage: $currentAdminReelsPage, hasMoreAdminReels: $hasMoreAdminReels, gstPendingCompanies: $gstPendingCompanies, currentGstPendingPage: $currentGstPendingPage, hasMoreGstPending: $hasMoreGstPending, gstVerifiedCompanies: $gstVerifiedCompanies, currentGstVerifiedPage: $currentGstVerifiedPage, hasMoreGstVerified: $hasMoreGstVerified)';
+    return 'AdminState(isLoading: $isLoading, users: $users, postAds: $postAds, bannerAds: $bannerAds, projects: $projects, callbackRequests: $callbackRequests, verificationRequests: $verificationRequests, homeLoans: $homeLoans, interiorDesigns: $interiorDesigns, requests: $requests, ads: $ads, services: $services, properties: $properties, companies: $companies, notifyStatus: $notifyStatus, currentPage: $currentPage, currentPostAdsPage: $currentPostAdsPage, currentBannerAdsPage: $currentBannerAdsPage, currentProjectsPage: $currentProjectsPage, currentCallbackRequestsPage: $currentCallbackRequestsPage, currentVerificationRequestsPage: $currentVerificationRequestsPage, currentHomeLoansPage: $currentHomeLoansPage, currentInteriorDesignsPage: $currentInteriorDesignsPage, currentRequestsPage: $currentRequestsPage, currentAdsPage: $currentAdsPage, currentServicesPage: $currentServicesPage, currentPropertiesPage: $currentPropertiesPage, currentCompaniesPage: $currentCompaniesPage, hasMore: $hasMore, hasMorePostAds: $hasMorePostAds, hasMoreBannerAds: $hasMoreBannerAds, hasMoreProjects: $hasMoreProjects, hasMoreCallbackRequests: $hasMoreCallbackRequests, hasMoreVerificationRequests: $hasMoreVerificationRequests, hasMoreHomeLoans: $hasMoreHomeLoans, hasMoreInteriorDesigns: $hasMoreInteriorDesigns, hasMoreRequests: $hasMoreRequests, hasMoreAds: $hasMoreAds, hasMoreServices: $hasMoreServices, hasMoreProperties: $hasMoreProperties, hasMoreCompanies: $hasMoreCompanies, adminReels: $adminReels, currentAdminReelsPage: $currentAdminReelsPage, hasMoreAdminReels: $hasMoreAdminReels, gstPendingCompanies: $gstPendingCompanies, currentGstPendingPage: $currentGstPendingPage, hasMoreGstPending: $hasMoreGstPending, gstVerifiedCompanies: $gstVerifiedCompanies, currentGstVerifiedPage: $currentGstVerifiedPage, hasMoreGstVerified: $hasMoreGstVerified, gstRejectedCompanies: $gstRejectedCompanies, currentGstRejectedPage: $currentGstRejectedPage, hasMoreGstRejected: $hasMoreGstRejected)';
   }
 
   @override
@@ -17311,7 +17372,10 @@ class _$AdminStateImpl implements _AdminState {
             (identical(other.hasMoreGstPending, hasMoreGstPending) || other.hasMoreGstPending == hasMoreGstPending) &&
             const DeepCollectionEquality().equals(other._gstVerifiedCompanies, _gstVerifiedCompanies) &&
             (identical(other.currentGstVerifiedPage, currentGstVerifiedPage) || other.currentGstVerifiedPage == currentGstVerifiedPage) &&
-            (identical(other.hasMoreGstVerified, hasMoreGstVerified) || other.hasMoreGstVerified == hasMoreGstVerified));
+            (identical(other.hasMoreGstVerified, hasMoreGstVerified) || other.hasMoreGstVerified == hasMoreGstVerified) &&
+            const DeepCollectionEquality().equals(other._gstRejectedCompanies, _gstRejectedCompanies) &&
+            (identical(other.currentGstRejectedPage, currentGstRejectedPage) || other.currentGstRejectedPage == currentGstRejectedPage) &&
+            (identical(other.hasMoreGstRejected, hasMoreGstRejected) || other.hasMoreGstRejected == hasMoreGstRejected));
   }
 
   @override
@@ -17366,7 +17430,10 @@ class _$AdminStateImpl implements _AdminState {
         hasMoreGstPending,
         const DeepCollectionEquality().hash(_gstVerifiedCompanies),
         currentGstVerifiedPage,
-        hasMoreGstVerified
+        hasMoreGstVerified,
+        const DeepCollectionEquality().hash(_gstRejectedCompanies),
+        currentGstRejectedPage,
+        hasMoreGstRejected
       ]);
 
   @JsonKey(ignore: true)
@@ -17427,7 +17494,10 @@ abstract class _AdminState implements AdminState {
       final bool hasMoreGstPending,
       final List<AdminCompanyModel>? gstVerifiedCompanies,
       final int currentGstVerifiedPage,
-      final bool hasMoreGstVerified}) = _$AdminStateImpl;
+      final bool hasMoreGstVerified,
+      final List<AdminCompanyModel>? gstRejectedCompanies,
+      final int currentGstRejectedPage,
+      final bool hasMoreGstRejected}) = _$AdminStateImpl;
 
   @override
   bool get isLoading;
@@ -17529,6 +17599,12 @@ abstract class _AdminState implements AdminState {
   int get currentGstVerifiedPage;
   @override
   bool get hasMoreGstVerified;
+  @override
+  List<AdminCompanyModel>? get gstRejectedCompanies;
+  @override
+  int get currentGstRejectedPage;
+  @override
+  bool get hasMoreGstRejected;
   @override
   @JsonKey(ignore: true)
   _$$AdminStateImplCopyWith<_$AdminStateImpl> get copyWith =>

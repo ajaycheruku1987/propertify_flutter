@@ -53,5 +53,8 @@ class AdminState with _$AdminState {
     List<AdminCompanyModel>? gstVerifiedCompanies,
     @Default(1) int currentGstVerifiedPage,
     @Default(false) bool hasMoreGstVerified,
+    List<AdminCompanyModel>? gstRejectedCompanies,
+    @Default(1) int currentGstRejectedPage,
+    @Default(false) bool hasMoreGstRejected,
   }) = _AdminState;
 }
