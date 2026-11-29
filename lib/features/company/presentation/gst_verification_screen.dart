@@ -96,9 +96,8 @@ class _GstVerificationScreenState extends State<GstVerificationScreen> {
               );
               context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
               Future.delayed(const Duration(milliseconds: 400), () {
-                if (mounted) {
-                  context.go('/profile');
-                }
+                if (!mounted) return;
+                context.pop();
               });
             }
           },
