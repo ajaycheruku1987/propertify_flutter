@@ -286,6 +286,12 @@ class _SaleCallbackRequestsScreenState
                           spacing: 12,
                           runSpacing: 8,
                           children: [
+                            if (widget.projectName.isNotEmpty)
+                              _infoChip(
+                                Icons.domain_outlined,
+                                widget.projectName,
+                                AppTheme.blueColor,
+                              ),
                             if (cb.email?.isNotEmpty == true && !isLocked)
                               _infoChip(
                                 Icons.email_outlined,
