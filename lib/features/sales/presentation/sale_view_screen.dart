@@ -697,7 +697,6 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
 
   Widget _buildAvailableFlatsContent(SaleRecord sale, SalesState state) {
     final l10n = AppLocalizations.of(context)!;
-    final String unitsLabel = _getUnitsLabel(sale.propertyType).translate(context);
     final bool isOwner =
         context.read<ProfileBloc>().state.userProfile?.id ==
         (sale.userId ?? sale.owner?.id);
