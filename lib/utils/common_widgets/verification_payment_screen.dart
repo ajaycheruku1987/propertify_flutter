@@ -377,39 +377,39 @@ class _VerificationPaymentScreenState extends State<VerificationPaymentScreen> {
 
           // 🧪 Developer Testing Buttons
           const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => _simulatePayment(success: false),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.red,
-                    side: const BorderSide(color: Colors.red),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text('🧪 Test Fail'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => _simulatePayment(success: true),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.green,
-                    side: const BorderSide(color: Colors.green),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text('🧪 Test Success'),
-                ),
-              ),
-            ],
-          ),
+          // Row(
+          //   children: [
+          //     Expanded(
+          //       child: OutlinedButton(
+          //         onPressed: () => _simulatePayment(success: false),
+          //         style: OutlinedButton.styleFrom(
+          //           foregroundColor: Colors.red,
+          //           side: const BorderSide(color: Colors.red),
+          //           padding: const EdgeInsets.symmetric(vertical: 12),
+          //           shape: RoundedRectangleBorder(
+          //             borderRadius: BorderRadius.circular(12),
+          //           ),
+          //         ),
+          //         child: const Text('🧪 Test Fail'),
+          //       ),
+          //     ),
+          //     const SizedBox(width: 12),
+          //     Expanded(
+          //       child: OutlinedButton(
+          //         onPressed: () => _simulatePayment(success: true),
+          //         style: OutlinedButton.styleFrom(
+          //           foregroundColor: Colors.green,
+          //           side: const BorderSide(color: Colors.green),
+          //           padding: const EdgeInsets.symmetric(vertical: 12),
+          //           shape: RoundedRectangleBorder(
+          //             borderRadius: BorderRadius.circular(12),
+          //           ),
+          //         ),
+          //         child: const Text('🧪 Test Success'),
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );
