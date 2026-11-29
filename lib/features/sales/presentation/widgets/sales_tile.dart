@@ -95,7 +95,7 @@ class SalesTile extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          (sale.projectName ?? '').translate(context),
+                          (sale.projectName ?? '').toTitleCase().translate(context),
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -136,7 +136,7 @@ class SalesTile extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            sale.saleSpecification?.translate(context) ?? '',
+                            (sale.saleSpecification?.translate(context) ?? '').capitalize(),
                             style: TextStyle(
                               fontSize: 12,
                               color: Theme.of(context).primaryColor,
@@ -187,6 +187,7 @@ class SalesTile extends StatelessWidget {
                   () {
                     final cleanCity = (sale.city ?? '')
                         .translate(context)
+                        .toTitleCase()
                         .replaceAll(RegExp(r'^[, |\s]+'), '')
                         .trim();
                     if (cleanCity.isEmpty) return const SizedBox.shrink();

@@ -1496,7 +1496,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                         }
                       },
                       icon: const Icon(Icons.phone, size: 20),
-                      label: Text(l10n.call),
+                      label: Text("Call Back Request"),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.blueColor,
                         foregroundColor: Colors.white,
