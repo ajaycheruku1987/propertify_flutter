@@ -26,6 +26,8 @@ class SaleCallbackRequestsScreen extends StatefulWidget {
 
 class _SaleCallbackRequestsScreenState
     extends State<SaleCallbackRequestsScreen> {
+  final Map<String, String> _localStatuses = {};
+
   @override
   void initState() {
     super.initState();
@@ -156,6 +158,8 @@ class _SaleCallbackRequestsScreenState
                 final cb = state.projectCallbacks[index];
                 // Check is_locked flag returned from backend. If null, fallback to index > 0 (1st lead free).
                 final bool isLocked = cb.isLocked ?? (index > 0);
+                final currentStatus =
+                    _localStatuses[cb.id] ?? cb.status ?? 'pending';
 
                 String formattedDate = '';
                 if (cb.createdAt != null) {
@@ -166,7 +170,7 @@ class _SaleCallbackRequestsScreenState
                   } catch (_) {}
                 }
 
-                final statusColor = _statusColor(cb.status);
+                final statusColor = _statusColor(currentStatus);
                 final phoneDisplay = isLocked
                     ? _maskPhoneNumber(cb.phoneNumber)
                     : (cb.phoneNumber ?? '');
@@ -299,24 +303,41 @@ class _SaleCallbackRequestsScreenState
                                 Colors.teal,
                               ),
                             if (cb.status?.isNotEmpty == true)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
+                              GestureDetector(
+                                onTap: () => _showChangeStatusDialog(
+                                  cb.id ?? '',
+                                  currentStatus,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: statusColor.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(
-                                    color: statusColor.withOpacity(0.4),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
                                   ),
-                                ),
-                                child: Text(
-                                  (cb.status ?? '').toUpperCase(),
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: statusColor,
+                                  decoration: BoxDecoration(
+                                    color: statusColor.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: statusColor.withOpacity(0.4),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        currentStatus.toUpperCase(),
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: statusColor,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 2),
+                                      Icon(
+                                        Icons.arrow_drop_down,
+                                        size: 14,
+                                        color: statusColor,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -475,5 +496,61 @@ class _SaleCallbackRequestsScreenState
       return '${trimmed.substring(0, 5)} *****';
     }
     return '***** *****';
+  }
+
+  Future<void> _showChangeStatusDialog(
+    String callbackId,
+    String currentStatus,
+  ) async {
+    final statuses = ['pending', 'completed', 'resolved', 'cancelled'];
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Change Lead Status',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            ...statuses.map(
+              (st) => ListTile(
+                leading: Icon(
+                  st.toLowerCase() == currentStatus.toLowerCase()
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_off,
+                  color: _statusColor(st),
+                ),
+                title: Text(
+                  st.toUpperCase(),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                onTap: () => Navigator.pop(ctx, st),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (selected != null && mounted) {
+      setState(() {
+        if (callbackId.isNotEmpty) {
+          _localStatuses[callbackId] = selected;
+        }
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Lead status updated to ${selected.toUpperCase()}'),
+          backgroundColor: _statusColor(selected),
+        ),
+      );
+    }
   }
 }
