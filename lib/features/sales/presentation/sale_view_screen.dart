@@ -523,8 +523,8 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
               _buildTabItem(l10n.overview),
               const SizedBox(width: 12),
               _buildTabItem(
-                'Available ${_getUnitsLabel(sale.propertyType)}',
-                '${l10n.available} ${_getUnitsLabel(sale.propertyType).translate(context)} ($unitsCount)',
+                'Available Units',
+                'Available Units ($unitsCount)',
               ),
               const SizedBox(width: 12),
               _buildTabItem(l10n.location),
@@ -576,8 +576,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
     final l10n = AppLocalizations.of(context)!;
     if (_selectedSection == l10n.overview) {
       return _buildOverviewContent(sale);
-    } else if (_selectedSection ==
-        'Available ${_getUnitsLabel(sale.propertyType)}') {
+    } else if (_selectedSection == 'Available Units') {
       return _buildAvailableFlatsContent(sale, state);
     } else if (_selectedSection == l10n.location) {
       return _buildLocationContent(sale);
@@ -714,7 +713,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${l10n.available} $unitsLabel (${units.length})',
+                  'Available Units (${units.length})',
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
