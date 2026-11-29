@@ -18,6 +18,7 @@ _$CallbackRequestResponseModelImpl _$$CallbackRequestResponseModelImplFromJson(
       preferredTime: json['preferred_time'] as String?,
       message: json['message'] as String?,
       status: json['status'] as String?,
+      isLocked: json['is_locked'] as bool?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -34,6 +35,7 @@ Map<String, dynamic> _$$CallbackRequestResponseModelImplToJson(
       'preferred_time': instance.preferredTime,
       'message': instance.message,
       'status': instance.status,
+      'is_locked': instance.isLocked,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };

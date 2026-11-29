@@ -39,6 +39,8 @@ mixin _$CallbackRequestResponseModel {
   String? get message => throw _privateConstructorUsedError;
   @JsonKey(name: "status")
   String? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: "is_locked")
+  bool? get isLocked => throw _privateConstructorUsedError;
   @JsonKey(name: "created_at")
   String? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: "updated_at")
@@ -68,6 +70,7 @@ abstract class $CallbackRequestResponseModelCopyWith<$Res> {
       @JsonKey(name: "preferred_time") String? preferredTime,
       @JsonKey(name: "message") String? message,
       @JsonKey(name: "status") String? status,
+      @JsonKey(name: "is_locked") bool? isLocked,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt});
 }
@@ -95,6 +98,7 @@ class _$CallbackRequestResponseModelCopyWithImpl<$Res,
     Object? preferredTime = freezed,
     Object? message = freezed,
     Object? status = freezed,
+    Object? isLocked = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -135,6 +139,10 @@ class _$CallbackRequestResponseModelCopyWithImpl<$Res,
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
               as String?,
+      isLocked: freezed == isLocked
+          ? _value.isLocked
+          : isLocked // ignore: cast_nullable_to_non_nullable
+              as bool?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -166,6 +174,7 @@ abstract class _$$CallbackRequestResponseModelImplCopyWith<$Res>
       @JsonKey(name: "preferred_time") String? preferredTime,
       @JsonKey(name: "message") String? message,
       @JsonKey(name: "status") String? status,
+      @JsonKey(name: "is_locked") bool? isLocked,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt});
 }
@@ -192,6 +201,7 @@ class __$$CallbackRequestResponseModelImplCopyWithImpl<$Res>
     Object? preferredTime = freezed,
     Object? message = freezed,
     Object? status = freezed,
+    Object? isLocked = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -232,6 +242,10 @@ class __$$CallbackRequestResponseModelImplCopyWithImpl<$Res>
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
               as String?,
+      isLocked: freezed == isLocked
+          ? _value.isLocked
+          : isLocked // ignore: cast_nullable_to_non_nullable
+              as bool?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -258,6 +272,7 @@ class _$CallbackRequestResponseModelImpl
       @JsonKey(name: "preferred_time") this.preferredTime,
       @JsonKey(name: "message") this.message,
       @JsonKey(name: "status") this.status,
+      @JsonKey(name: "is_locked") this.isLocked,
       @JsonKey(name: "created_at") this.createdAt,
       @JsonKey(name: "updated_at") this.updatedAt});
 
@@ -292,6 +307,9 @@ class _$CallbackRequestResponseModelImpl
   @override
   @JsonKey(name: "status")
   final String? status;
+  @override
+  @JsonKey(name: "is_locked")
+  final bool? isLocked;
   @override
   @JsonKey(name: "created_at")
   final String? createdAt;
@@ -372,6 +390,7 @@ abstract class _CallbackRequestResponseModel
       @JsonKey(name: "preferred_time") final String? preferredTime,
       @JsonKey(name: "message") final String? message,
       @JsonKey(name: "status") final String? status,
+      @JsonKey(name: "is_locked") final bool? isLocked,
       @JsonKey(name: "created_at") final String? createdAt,
       @JsonKey(name: "updated_at")
       final String? updatedAt}) = _$CallbackRequestResponseModelImpl;
@@ -406,6 +425,9 @@ abstract class _CallbackRequestResponseModel
   @override
   @JsonKey(name: "status")
   String? get status;
+  @override
+  @JsonKey(name: "is_locked")
+  bool? get isLocked;
   @override
   @JsonKey(name: "created_at")
   String? get createdAt;

@@ -50,13 +50,33 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
   /// Get pricing plans based on content type
   List<Map<String, dynamic>> _getPlansForContentType(ContentType contentType) {
     switch (contentType) {
+      case ContentType.SUBSCRIPTION:
+        // Lead & Contact unlocking subscription plans
+        return [
+          {
+            'id': '6_months',
+            'title': '6 Months',
+            'days': '6',
+            'unit': 'Months',
+            'days_in_days': '180',
+            'price': '3000',
+          },
+          {
+            'id': '12_months',
+            'title': '12 Months',
+            'days': '12',
+            'unit': 'Months',
+            'days_in_days': '365',
+            'price': '6000',
+          },
+        ];
       case ContentType.FEED:
       case ContentType.REEL:
       case ContentType.SERVICE:
         // Feed, Reels, and Service/Experts have the same pricing
         return [
           {'id': '15_days', 'title': '15 Days', 'days': '15', 'price': '149'},
-          {'id': '30_days', 'title': '30 Days', 'days': '30', 'price': '299'},
+          {'id': '30_days', 'title': '30 Days', 'days': '299'},
         ];
       case ContentType.SALES:
         // Sales pricing (currently same as others, can be changed later)
@@ -138,6 +158,17 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                           color: isDark ? Colors.white : Colors.black,
                         ),
                       ),
+                      if (widget.contentType == ContentType.SUBSCRIPTION) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          'One-time payment • Unlocks buyer contact details for ALL sales projects under your company account.',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: isDark ? Colors.grey[400] : Colors.grey[600],
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
 
                       // Plan cards
@@ -148,6 +179,56 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                           Expanded(child: _buildPlanCard(_plans[1], isDark)),
                         ],
                       ),
+
+                      // Plan Benefits for Subscription
+                      if (widget.contentType == ContentType.SUBSCRIPTION) ...[
+                        const SizedBox(height: 24),
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF231E30)
+                                : const Color(0xFFF7F4FE),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: Theme.of(context).primaryColor.withValues(
+                                    alpha: 0.2,
+                                  ),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Plan Benefits',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _benefitRow(
+                                Icons.domain_rounded,
+                                'Valid for ALL projects under your company',
+                                isDark,
+                              ),
+                              const SizedBox(height: 10),
+                              _benefitRow(
+                                Icons.phone_callback_rounded,
+                                'Unlimited buyer lead phone number unlocks',
+                                isDark,
+                              ),
+                              const SizedBox(height: 10),
+                              _benefitRow(
+                                Icons.account_balance_wallet_rounded,
+                                'One-time payment for 6 or 12 Months',
+                                isDark,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -271,9 +352,9 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                 ),
                 const SizedBox(height: 4),
 
-                // Days label
+                // Days/Months label
                 Text(
-                  'Days',
+                  plan['unit'] ?? 'Days',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -322,6 +403,26 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _benefitRow(IconData icon, String text, bool isDark) {
+    final primaryColor = Theme.of(context).primaryColor;
+    return Row(
+      children: [
+        Icon(icon, size: 16, color: primaryColor),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: isDark ? Colors.grey[300] : Colors.black87,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -380,7 +481,9 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
     final selectedPlan = _plans.firstWhere((p) => p['id'] == _selectedPlan);
     final amount = double.parse(selectedPlan['price']);
     final planTitle = selectedPlan['title'];
-    final days = int.parse(selectedPlan['days']);
+    final days = int.parse(
+      selectedPlan['days_in_days'] ?? selectedPlan['days'],
+    );
 
     // Create order first
     final orderResponse = await _razorpayService.createOrder(

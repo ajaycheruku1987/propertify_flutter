@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:propertify/core/app_theme.dart';
+import 'package:propertify/core/content_type.dart';
 import 'package:propertify/features/sales/bloc/sales_bloc.dart';
+import 'package:propertify/utils/common_widgets/select_plan_screen.dart';
 
 class SaleCallbackRequestsScreen extends StatefulWidget {
   static const String routeName = '/sale-callback-requests';
@@ -151,6 +154,8 @@ class _SaleCallbackRequestsScreenState
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final cb = state.projectCallbacks[index];
+                // 1st lead (index 0) is free to view. Subsequent leads (index > 0) are locked unless unlocked by backend.
+                final bool isLocked = index > 0;
 
                 String formattedDate = '';
                 if (cb.createdAt != null) {
@@ -162,6 +167,9 @@ class _SaleCallbackRequestsScreenState
                 }
 
                 final statusColor = _statusColor(cb.status);
+                final phoneDisplay = isLocked
+                    ? _maskPhoneNumber(cb.phoneNumber)
+                    : (cb.phoneNumber ?? '');
 
                 return Container(
                   decoration: BoxDecoration(
@@ -214,21 +222,30 @@ class _SaleCallbackRequestsScreenState
                                       color: Colors.black87,
                                     ),
                                   ),
-                                  if (cb.phoneNumber?.isNotEmpty == true) ...[
+                                  if (phoneDisplay.isNotEmpty) ...[
                                     const SizedBox(height: 2),
                                     Row(
                                       children: [
                                         Icon(
-                                          Icons.phone_outlined,
+                                          isLocked
+                                              ? Icons.lock_outline
+                                              : Icons.phone_outlined,
                                           size: 13,
-                                          color: Colors.grey[600],
+                                          color: isLocked
+                                              ? Colors.amber[800]
+                                              : Colors.grey[600],
                                         ),
                                         const SizedBox(width: 4),
                                         Text(
-                                          cb.phoneNumber!,
+                                          phoneDisplay,
                                           style: TextStyle(
                                             fontSize: 13,
-                                            color: Colors.grey[700],
+                                            fontWeight: isLocked
+                                                ? FontWeight.w600
+                                                : FontWeight.normal,
+                                            color: isLocked
+                                                ? Colors.amber[900]
+                                                : Colors.grey[700],
                                           ),
                                         ),
                                       ],
@@ -263,7 +280,7 @@ class _SaleCallbackRequestsScreenState
                           spacing: 12,
                           runSpacing: 8,
                           children: [
-                            if (cb.email?.isNotEmpty == true)
+                            if (cb.email?.isNotEmpty == true && !isLocked)
                               _infoChip(
                                 Icons.email_outlined,
                                 cb.email!,
@@ -307,7 +324,7 @@ class _SaleCallbackRequestsScreenState
                         ),
 
                         // Message
-                        if (cb.message?.isNotEmpty == true) ...[
+                        if (cb.message?.isNotEmpty == true && !isLocked) ...[
                           const SizedBox(height: 12),
                           Container(
                             width: double.infinity,
@@ -324,6 +341,83 @@ class _SaleCallbackRequestsScreenState
                                 color: Colors.black87,
                                 height: 1.4,
                               ),
+                            ),
+                          ),
+                        ],
+
+                        // Locked Lead Banner / Upgrade CTA
+                        if (isLocked) ...[
+                          const SizedBox(height: 14),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF7F4FE),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppTheme.blueColor.withOpacity(0.2),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.lock,
+                                      size: 16,
+                                      color: AppTheme.blueColor,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Contact Details Locked',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppTheme.blueColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Subscribe to 6 or 12 months plan to view phone numbers & connect with interested buyers.',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[700],
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    onPressed: () {
+                                      context.push(
+                                        '${SelectPlanScreen.routeName}?contentType=${ContentType.SUBSCRIPTION.value}&contentId=${widget.projectId}',
+                                      );
+                                    },
+                                    icon: const Icon(
+                                      Icons.star_rounded,
+                                      size: 16,
+                                    ),
+                                    label: const Text(
+                                      'Unlock Contact',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppTheme.blueColor,
+                                      foregroundColor: Colors.white,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -365,5 +459,14 @@ class _SaleCallbackRequestsScreenState
       default:
         return Colors.blueGrey;
     }
+  }
+
+  String _maskPhoneNumber(String? phone) {
+    if (phone == null || phone.isEmpty) return '***** *****';
+    final trimmed = phone.trim();
+    if (trimmed.length > 5) {
+      return '${trimmed.substring(0, 5)} *****';
+    }
+    return '***** *****';
   }
 }

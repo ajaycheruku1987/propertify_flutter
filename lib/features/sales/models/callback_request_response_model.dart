@@ -22,6 +22,7 @@ class CallbackRequestResponseModel with _$CallbackRequestResponseModel {
     @JsonKey(name: "preferred_time") String? preferredTime,
     @JsonKey(name: "message") String? message,
     @JsonKey(name: "status") String? status,
+    @JsonKey(name: "is_locked") bool? isLocked,
     @JsonKey(name: "created_at") String? createdAt,
     @JsonKey(name: "updated_at") String? updatedAt,
   }) = _CallbackRequestResponseModel;
