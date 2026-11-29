@@ -64,9 +64,9 @@ class _SaleViewScreenState extends State<SaleViewScreen> {
   void _handleShare(SaleRecord? sale) {
     if (sale == null) return;
 
-    final String projectTitle = (sale.projectName ?? 'Project').capitalize().translate(context);
+    final String projectTitle = (sale.projectName ?? 'Project').toTitleCase().translate(context);
     final String projectDescription =
-        (sale.description ?? 'Check out this project').translate(context);
+        (sale.description ?? 'Check out this project').capitalize().translate(context);
     String postedBy = 'Propertify User';
     if (sale.owner != null) {
       final owner = sale.owner!;
@@ -398,7 +398,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
             children: [
               Expanded(
                 child: Text(
-                  (sale.projectName ?? 'Property Title').translate(context),
+                  (sale.projectName ?? 'Property Title').toTitleCase().translate(context),
                   maxLines: 2,
                   style: const TextStyle(
                     fontSize: 22,
@@ -1107,7 +1107,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
 
   Widget _buildDescriptionSection(SaleRecord sale) {
     final l10n = AppLocalizations.of(context)!;
-    final description = (sale.description ?? '').translate(context);
+    final description = (sale.description ?? '').capitalize().translate(context);
     if (description.trim().isEmpty) {
       return const SizedBox.shrink();
     }
