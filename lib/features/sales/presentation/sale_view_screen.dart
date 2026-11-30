@@ -1272,6 +1272,10 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
       builder: (context, companyState) {
         final company = companyState.userCompany;
         final bool hasCompany = company != null;
+        final currentUserId = context.read<ProfileBloc>().state.userProfile?.id;
+        final bool isOwner =
+            currentUserId == (sale.userId ?? sale.owner?.id) ||
+            (hasCompany && (currentUserId == company.userId || currentUserId == company.owner?.id));
 
         if (hasCompany && company.id != null) {
           if (companyState.companyReviews.isEmpty &&
@@ -1326,8 +1330,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
               onTap: () {
                 final userId = sale.userId ?? sale.owner?.id;
                 if (userId != null) {
-                  if (hasCompany &&
-                      company.gstVerificationStatus == 'approved') {
+                  if (hasCompany) {
                     context.push(MyCompanyScreen.routeName, extra: userId);
                   } else {
                     context.push(
@@ -1436,7 +1439,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                 ),
               ),
             ),
-            if (hasCompany && company.id != null) ...[
+            if (hasCompany && company.id != null && !isOwner) ...[
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
@@ -1446,6 +1449,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                       context,
                       company,
                       companyState,
+                      isOwner,
                     );
                   },
                   icon: const Icon(Icons.star_rate_rounded, size: 18),
@@ -1635,6 +1639,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
     BuildContext context,
     MyCompanyResponseModel company,
     CompanyState companyState,
+    bool isOwner,
   ) {
     showModalBottomSheet(
       context: context,
@@ -1662,21 +1667,22 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  TextButton.icon(
-                    onPressed: () {
-                      Navigator.pop(ctx);
-                      _showWriteReviewDialog(company.id!, companyState.myReview);
-                    },
-                    icon: Icon(
-                      companyState.myReview != null ? Icons.edit : Icons.star,
-                      size: 16,
+                  if (!isOwner)
+                    TextButton.icon(
+                      onPressed: () {
+                        Navigator.pop(ctx);
+                        _showWriteReviewDialog(company.id!, companyState.myReview);
+                      },
+                      icon: Icon(
+                        companyState.myReview != null ? Icons.edit : Icons.star,
+                        size: 16,
+                      ),
+                      label: Text(
+                        companyState.myReview != null
+                            ? 'Edit Review'
+                            : 'Write Review',
+                      ),
                     ),
-                    label: Text(
-                      companyState.myReview != null
-                          ? 'Edit Review'
-                          : 'Write Review',
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 12),
