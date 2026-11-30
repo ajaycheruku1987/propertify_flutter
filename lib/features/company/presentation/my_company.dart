@@ -561,8 +561,10 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                 const SizedBox(height: 20),
                 const Divider(),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     if (hasFacebook)
                       _socialIcon(
@@ -610,7 +612,7 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
     required VoidCallback onTap,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15.0),
+      padding: const EdgeInsets.symmetric(horizontal: 4.0),
       child: GestureDetector(
         onTap: onTap,
         child: Container(

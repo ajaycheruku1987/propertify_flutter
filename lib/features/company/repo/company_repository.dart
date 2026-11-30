@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:propertify/core/api_request/api_request.dart';
+import 'package:propertify/core/app_cache_service.dart';
 import 'package:propertify/core/failure.dart';
 import 'package:propertify/core/service_locator.dart';
 import 'package:propertify/features/company/models/create_company_response.dart';
@@ -68,6 +69,7 @@ abstract class CompanyRepository {
 
 class CompanyRepositoryImpl implements CompanyRepository {
   final ApiRequest _apiRequest = serviceLocator<ApiRequest>();
+  final AppCacheService _appCacheService = serviceLocator<AppCacheService>();
 
   @override
   Future<Either<Failure, dynamic>> createCompany({
@@ -99,7 +101,10 @@ class CompanyRepositoryImpl implements CompanyRepository {
       if (facebookUrl != null) formDataMap['facebook_url'] = facebookUrl;
       if (instagramUrl != null) formDataMap['instagram_url'] = instagramUrl;
       if (twitterUrl != null) formDataMap['twitter_url'] = twitterUrl;
-      if (youtubeUrl != null) formDataMap['youtube_url'] = youtubeUrl;
+      if (youtubeUrl != null) {
+        formDataMap['youtube_url'] = youtubeUrl;
+        await _appCacheService.saveSocialLinks(youtubeUrl: youtubeUrl);
+      }
       if (gstNumber != null) formDataMap['gst_number'] = gstNumber;
 
       if (image != null) {
@@ -116,14 +121,18 @@ class CompanyRepositoryImpl implements CompanyRepository {
 
       final responseData = await response.getResponse();
       return responseData.fold((failure) => Left(failure), (right) {
-        final createCompanyResponse = CreateCompanyResponse.fromJson(right);
+        var createCompanyResponse = CreateCompanyResponse.fromJson(right);
 
-        // Social auto-posting (Facebook/Instagram) moved to the backend.
-        // serviceLocator<MetaService>().autoPostToSocials(
-        //   title: "New Company Registered: $companyName",
-        //   description: aboutCompany ?? "A new company has joined Propertify!",
-        //   imageUrl: createCompanyResponse.imageUrl, // Assuming this is the public URL
-        // );
+        if (youtubeUrl != null && (createCompanyResponse.youtubeUrl == null || createCompanyResponse.youtubeUrl!.isEmpty)) {
+          createCompanyResponse = createCompanyResponse.copyWith(youtubeUrl: youtubeUrl);
+        } else if (createCompanyResponse.youtubeUrl != null && createCompanyResponse.youtubeUrl!.isNotEmpty) {
+          _appCacheService.saveSocialLinks(youtubeUrl: createCompanyResponse.youtubeUrl);
+        } else {
+          final cachedYoutube = _appCacheService.getSocialLinks()['youtube_url'];
+          if (cachedYoutube != null && cachedYoutube.isNotEmpty) {
+            createCompanyResponse = createCompanyResponse.copyWith(youtubeUrl: cachedYoutube);
+          }
+        }
 
         return Right(createCompanyResponse);
       });
@@ -162,7 +171,10 @@ class CompanyRepositoryImpl implements CompanyRepository {
       if (facebookUrl != null) formDataMap['facebook_url'] = facebookUrl;
       if (instagramUrl != null) formDataMap['instagram_url'] = instagramUrl;
       if (twitterUrl != null) formDataMap['twitter_url'] = twitterUrl;
-      if (youtubeUrl != null) formDataMap['youtube_url'] = youtubeUrl;
+      if (youtubeUrl != null) {
+        formDataMap['youtube_url'] = youtubeUrl;
+        await _appCacheService.saveSocialLinks(youtubeUrl: youtubeUrl);
+      }
       if (gstNumber != null) {
         formDataMap['gst_number'] = gstNumber;
         formDataMap['gst_verification_status'] = 'pending';
@@ -186,7 +198,20 @@ class CompanyRepositoryImpl implements CompanyRepository {
       final responseData = await response.getResponse();
       return responseData.fold(
         (failure) => Left(failure),
-        (right) => Right(MyCompanyResponseModel.fromJson(right)),
+        (right) {
+          var model = MyCompanyResponseModel.fromJson(right);
+          if (youtubeUrl != null && (model.youtubeUrl == null || model.youtubeUrl!.isEmpty)) {
+            model = model.copyWith(youtubeUrl: youtubeUrl);
+          } else if (model.youtubeUrl != null && model.youtubeUrl!.isNotEmpty) {
+            _appCacheService.saveSocialLinks(youtubeUrl: model.youtubeUrl);
+          } else {
+            final cachedYoutube = _appCacheService.getSocialLinks()['youtube_url'];
+            if (cachedYoutube != null && cachedYoutube.isNotEmpty) {
+              model = model.copyWith(youtubeUrl: cachedYoutube);
+            }
+          }
+          return Right(model);
+        },
       );
     } catch (e) {
       return Left(ApiFailure(e.toString()));
@@ -207,7 +232,18 @@ class CompanyRepositoryImpl implements CompanyRepository {
       final responseData = await response.getResponse();
       return responseData.fold(
         (failure) => Left(failure),
-        (right) => Right(MyCompanyResponseModel.fromJson(right)),
+        (right) {
+          var model = MyCompanyResponseModel.fromJson(right);
+          if (model.youtubeUrl != null && model.youtubeUrl!.isNotEmpty) {
+            _appCacheService.saveSocialLinks(youtubeUrl: model.youtubeUrl);
+          } else {
+            final cachedYoutube = _appCacheService.getSocialLinks()['youtube_url'];
+            if (cachedYoutube != null && cachedYoutube.isNotEmpty) {
+              model = model.copyWith(youtubeUrl: cachedYoutube);
+            }
+          }
+          return Right(model);
+        },
       );
     } catch (e) {
       return Left(ApiFailure(e.toString()));
@@ -227,14 +263,32 @@ class CompanyRepositoryImpl implements CompanyRepository {
         if (right is List) {
           final companies = right
               .map(
-                (e) =>
-                    MyCompanyResponseModel.fromJson(e as Map<String, dynamic>),
+                (e) {
+                  var model = MyCompanyResponseModel.fromJson(e as Map<String, dynamic>);
+                  if (model.youtubeUrl != null && model.youtubeUrl!.isNotEmpty) {
+                    _appCacheService.saveSocialLinks(youtubeUrl: model.youtubeUrl);
+                  } else {
+                    final cachedYoutube = _appCacheService.getSocialLinks()['youtube_url'];
+                    if (cachedYoutube != null && cachedYoutube.isNotEmpty) {
+                      model = model.copyWith(youtubeUrl: cachedYoutube);
+                    }
+                  }
+                  return model;
+                },
               )
               .toList();
           return Right(companies);
         } else if (right is Map<String, dynamic>) {
-          // If it's a single object, wrap it in a list
-          return Right([MyCompanyResponseModel.fromJson(right)]);
+          var model = MyCompanyResponseModel.fromJson(right);
+          if (model.youtubeUrl != null && model.youtubeUrl!.isNotEmpty) {
+            _appCacheService.saveSocialLinks(youtubeUrl: model.youtubeUrl);
+          } else {
+            final cachedYoutube = _appCacheService.getSocialLinks()['youtube_url'];
+            if (cachedYoutube != null && cachedYoutube.isNotEmpty) {
+              model = model.copyWith(youtubeUrl: cachedYoutube);
+            }
+          }
+          return Right([model]);
         } else {
           return const Right([]);
         }
