@@ -303,6 +303,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       controller: _companyNameController,
                       label: l10n.appName, // Using appName for Company Name or I can add a specific key
                       hintText: l10n.appName,
+                      readOnly: widget.company != null,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return l10n.titleRequired;

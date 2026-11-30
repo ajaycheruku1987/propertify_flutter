@@ -240,13 +240,23 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                   const SizedBox(height: 24),
                 ],
 
+                // GST Section
+                if (company.gstNumber != null && company.gstNumber!.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: _buildGstSection(company.gstNumber),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
                 // About Section
-                if (about != null && about.isNotEmpty)
+                if (about != null && about.isNotEmpty) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: _buildAboutSection(about),
                   ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
+                ],
 
                 // Address Section
                 Padding(
@@ -779,6 +789,51 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                   ),
                 ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGstSection(String? gstNumber) {
+    if (gstNumber == null || gstNumber.isEmpty) return const SizedBox.shrink();
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.verified_outlined,
+                size: 20,
+                color: Theme.of(context).primaryColor,
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'GST Number',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black87,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            gstNumber,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: Colors.grey.shade800,
+            ),
           ),
         ],
       ),
