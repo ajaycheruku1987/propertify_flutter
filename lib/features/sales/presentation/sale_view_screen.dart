@@ -1373,6 +1373,38 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                               ),
                             ),
                           ],
+                          if (hasCompany) ...[
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.star_rounded,
+                                  color: Colors.amber[700],
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  (company.averageRating ?? 0.0).toStringAsFixed(1),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                if (company.totalReviews != null &&
+                                    company.totalReviews! > 0) ...[
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '(${company.totalReviews})',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ],
                         ],
                       ),
                     ),

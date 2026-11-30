@@ -52,4 +52,11 @@ class CompanyEvent with _$CompanyEvent {
   }) = _InitializeForEdit;
   const factory CompanyEvent.deleteCompany({required String companyId}) =
       _DeleteCompany;
+  const factory CompanyEvent.getCompanyReviews({required String companyId}) =
+      _GetCompanyReviews;
+  const factory CompanyEvent.submitCompanyReview({
+    required String companyId,
+    required int rating,
+    required String reviewText,
+  }) = _SubmitCompanyReview;
 }

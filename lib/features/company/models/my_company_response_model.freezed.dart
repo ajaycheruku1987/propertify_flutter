@@ -61,6 +61,10 @@ mixin _$MyCompanyResponseModel {
   String? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: "updated_at")
   String? get updatedAt => throw _privateConstructorUsedError;
+  @JsonKey(name: "average_rating")
+  double? get averageRating => throw _privateConstructorUsedError;
+  @JsonKey(name: "total_reviews")
+  int? get totalReviews => throw _privateConstructorUsedError;
   @JsonKey(name: "owner")
   Owner? get owner => throw _privateConstructorUsedError;
 
@@ -97,6 +101,8 @@ abstract class $MyCompanyResponseModelCopyWith<$Res> {
       @JsonKey(name: "gst_verification_status") String? gstVerificationStatus,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt,
+      @JsonKey(name: "average_rating") double? averageRating,
+      @JsonKey(name: "total_reviews") int? totalReviews,
       @JsonKey(name: "owner") Owner? owner});
 
   $OwnerCopyWith<$Res>? get owner;
@@ -136,6 +142,8 @@ class _$MyCompanyResponseModelCopyWithImpl<$Res,
     Object? gstVerificationStatus = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
+    Object? averageRating = freezed,
+    Object? totalReviews = freezed,
     Object? owner = freezed,
   }) {
     return _then(_value.copyWith(
@@ -219,6 +227,14 @@ class _$MyCompanyResponseModelCopyWithImpl<$Res,
           ? _value.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
               as String?,
+      averageRating: freezed == averageRating
+          ? _value.averageRating
+          : averageRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      totalReviews: freezed == totalReviews
+          ? _value.totalReviews
+          : totalReviews // ignore: cast_nullable_to_non_nullable
+              as int?,
       owner: freezed == owner
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
@@ -269,6 +285,8 @@ abstract class _$$MyCompanyResponseModelImplCopyWith<$Res>
       @JsonKey(name: "gst_verification_status") String? gstVerificationStatus,
       @JsonKey(name: "created_at") String? createdAt,
       @JsonKey(name: "updated_at") String? updatedAt,
+      @JsonKey(name: "average_rating") double? averageRating,
+      @JsonKey(name: "total_reviews") int? totalReviews,
       @JsonKey(name: "owner") Owner? owner});
 
   @override
@@ -308,6 +326,8 @@ class __$$MyCompanyResponseModelImplCopyWithImpl<$Res>
     Object? gstVerificationStatus = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
+    Object? averageRating = freezed,
+    Object? totalReviews = freezed,
     Object? owner = freezed,
   }) {
     return _then(_$MyCompanyResponseModelImpl(
@@ -391,6 +411,14 @@ class __$$MyCompanyResponseModelImplCopyWithImpl<$Res>
           ? _value.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
               as String?,
+      averageRating: freezed == averageRating
+          ? _value.averageRating
+          : averageRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      totalReviews: freezed == totalReviews
+          ? _value.totalReviews
+          : totalReviews // ignore: cast_nullable_to_non_nullable
+              as int?,
       owner: freezed == owner
           ? _value.owner
           : owner // ignore: cast_nullable_to_non_nullable
@@ -423,6 +451,8 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
       @JsonKey(name: "gst_verification_status") this.gstVerificationStatus,
       @JsonKey(name: "created_at") this.createdAt,
       @JsonKey(name: "updated_at") this.updatedAt,
+      @JsonKey(name: "average_rating") this.averageRating,
+      @JsonKey(name: "total_reviews") this.totalReviews,
       @JsonKey(name: "owner") this.owner});
 
   factory _$MyCompanyResponseModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -489,12 +519,18 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
   @JsonKey(name: "updated_at")
   final String? updatedAt;
   @override
+  @JsonKey(name: "average_rating")
+  final double? averageRating;
+  @override
+  @JsonKey(name: "total_reviews")
+  final int? totalReviews;
+  @override
   @JsonKey(name: "owner")
   final Owner? owner;
 
   @override
   String toString() {
-    return 'MyCompanyResponseModel(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, isPromoted: $isPromoted, promotedUntil: $promotedUntil, isVerified: $isVerified, gstVerificationStatus: $gstVerificationStatus, createdAt: $createdAt, updatedAt: $updatedAt, owner: $owner)';
+    return 'MyCompanyResponseModel(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, isPromoted: $isPromoted, promotedUntil: $promotedUntil, isVerified: $isVerified, gstVerificationStatus: $gstVerificationStatus, createdAt: $createdAt, updatedAt: $updatedAt, averageRating: $averageRating, totalReviews: $totalReviews, owner: $owner)';
   }
 
   @override
@@ -536,6 +572,10 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
                 other.updatedAt == updatedAt) &&
+            (identical(other.averageRating, averageRating) ||
+                other.averageRating == averageRating) &&
+            (identical(other.totalReviews, totalReviews) ||
+                other.totalReviews == totalReviews) &&
             (identical(other.owner, owner) || other.owner == owner));
   }
 
@@ -563,6 +603,8 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
         gstVerificationStatus,
         createdAt,
         updatedAt,
+        averageRating,
+        totalReviews,
         owner
       ]);
 
@@ -604,6 +646,8 @@ abstract class _MyCompanyResponseModel implements MyCompanyResponseModel {
           final String? gstVerificationStatus,
           @JsonKey(name: "created_at") final String? createdAt,
           @JsonKey(name: "updated_at") final String? updatedAt,
+          @JsonKey(name: "average_rating") final double? averageRating,
+          @JsonKey(name: "total_reviews") final int? totalReviews,
           @JsonKey(name: "owner") final Owner? owner}) =
       _$MyCompanyResponseModelImpl;
 
@@ -670,6 +714,12 @@ abstract class _MyCompanyResponseModel implements MyCompanyResponseModel {
   @override
   @JsonKey(name: "updated_at")
   String? get updatedAt;
+  @override
+  @JsonKey(name: "average_rating")
+  double? get averageRating;
+  @override
+  @JsonKey(name: "total_reviews")
+  int? get totalReviews;
   @override
   @JsonKey(name: "owner")
   Owner? get owner;

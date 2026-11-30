@@ -329,7 +329,7 @@ class _$CallbackRequestModelImpl implements _CallbackRequestModel {
 
   @override
   String toString() {
-    return 'CallbackRequestModel(id: $id, salesProjectId: $salesProjectId, requestedByUserId: $requestedByUserId, name: $name, phoneNumber: $phoneNumber, email: $email, preferredTime: $preferredTime, message: $message, status: $status, projectName: $projectName, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'CallbackRequestModel(id: $id, salesProjectId: $salesProjectId, requestedByUserId: $requestedByUserId, name: $name, phoneNumber: $phoneNumber, email: $email, preferredTime: $preferredTime, message: $message, status: $status, projectName: $projectName, isLocked: $isLocked, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -352,6 +352,8 @@ class _$CallbackRequestModelImpl implements _CallbackRequestModel {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.projectName, projectName) ||
                 other.projectName == projectName) &&
+            (identical(other.isLocked, isLocked) ||
+                other.isLocked == isLocked) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -372,6 +374,7 @@ class _$CallbackRequestModelImpl implements _CallbackRequestModel {
       message,
       status,
       projectName,
+      isLocked,
       createdAt,
       updatedAt);
 

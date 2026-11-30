@@ -29,6 +29,8 @@ _$MyCompanyResponseModelImpl _$$MyCompanyResponseModelImplFromJson(
       gstVerificationStatus: json['gst_verification_status'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
+      averageRating: (json['average_rating'] as num?)?.toDouble(),
+      totalReviews: (json['total_reviews'] as num?)?.toInt(),
       owner: json['owner'] == null
           ? null
           : Owner.fromJson(json['owner'] as Map<String, dynamic>),
@@ -57,6 +59,8 @@ Map<String, dynamic> _$$MyCompanyResponseModelImplToJson(
       'gst_verification_status': instance.gstVerificationStatus,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
+      'average_rating': instance.averageRating,
+      'total_reviews': instance.totalReviews,
       'owner': instance.owner,
     };
 

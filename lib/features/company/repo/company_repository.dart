@@ -6,6 +6,7 @@ import 'package:propertify/core/failure.dart';
 import 'package:propertify/core/service_locator.dart';
 import 'package:propertify/features/company/models/create_company_response.dart';
 import 'package:propertify/features/company/models/my_company_response_model.dart';
+import 'package:propertify/features/company/models/company_review_model.dart';
 import 'package:propertify/utils/extensions/http_extension.dart';
 import 'package:http_parser/http_parser.dart';
 // import 'package:propertify/core/services/meta_service.dart'; // moved to backend
@@ -49,6 +50,14 @@ abstract class CompanyRepository {
     String userId,
   );
   Future<Either<Failure, dynamic>> deleteCompany({required String companyId});
+  Future<Either<Failure, List<CompanyReviewModel>>> getCompanyReviews(
+    String companyId,
+  );
+  Future<Either<Failure, CompanyReviewModel>> submitCompanyReview({
+    required String companyId,
+    required int rating,
+    required String reviewText,
+  });
 }
 
 class CompanyRepositoryImpl implements CompanyRepository {
@@ -235,6 +244,58 @@ class CompanyRepositoryImpl implements CompanyRepository {
       return responseData.fold(
         (failure) => Left(failure),
         (right) => Right(right),
+      );
+    } catch (e) {
+      return Left(ApiFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CompanyReviewModel>>> getCompanyReviews(
+    String companyId,
+  ) async {
+    try {
+      final response = await _apiRequest.get('/companies/$companyId/reviews');
+      final responseData = await response.getResponse();
+      return responseData.fold((failure) => Left(failure), (right) {
+        if (right is Map<String, dynamic> && right.containsKey('reviews')) {
+          final list = (right['reviews'] as List)
+              .map((e) => CompanyReviewModel.fromJson(e as Map<String, dynamic>))
+              .toList();
+          return Right(list);
+        } else if (right is List) {
+          final list = right
+              .map((e) => CompanyReviewModel.fromJson(e as Map<String, dynamic>))
+              .toList();
+          return Right(list);
+        }
+        return const Right([]);
+      });
+    } catch (e) {
+      return Left(ApiFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CompanyReviewModel>> submitCompanyReview({
+    required String companyId,
+    required int rating,
+    required String reviewText,
+  }) async {
+    try {
+      final response = await _apiRequest.post(
+        '/companies/$companyId/reviews',
+        data: {
+          'rating': rating,
+          'review_text': reviewText,
+        },
+      );
+      final responseData = await response.getResponse();
+      return responseData.fold(
+        (failure) => Left(failure),
+        (right) => Right(
+          CompanyReviewModel.fromJson(right as Map<String, dynamic>),
+        ),
       );
     } catch (e) {
       return Left(ApiFailure(e.toString()));

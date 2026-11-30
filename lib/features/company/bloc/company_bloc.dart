@@ -5,6 +5,7 @@ import 'package:propertify/core/app_cache_service.dart';
 import 'package:propertify/core/service_locator.dart';
 import 'package:propertify/features/company/models/create_company_response.dart';
 import 'package:propertify/features/company/models/my_company_response_model.dart';
+import 'package:propertify/features/company/models/company_review_model.dart';
 import 'package:propertify/features/sales/repo/sales_repo.dart';
 import '../repo/company_repository.dart';
 
@@ -33,6 +34,8 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
     on<_GetUserCompany>(_onGetUserCompany);
     on<_InitializeForEdit>(_onInitializeForEdit);
     on<_DeleteCompany>(_onDeleteCompany);
+    on<_GetCompanyReviews>(_onGetCompanyReviews);
+    on<_SubmitCompanyReview>(_onSubmitCompanyReview);
   }
 
   void _onStarted(_CompanyStarted event, Emitter<CompanyState> emit) {
@@ -406,6 +409,58 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
             errorMessage: 'Company deleted successfully',
           ),
         );
+      },
+    );
+  }
+
+  Future<void> _onGetCompanyReviews(
+    _GetCompanyReviews event,
+    Emitter<CompanyState> emit,
+  ) async {
+    emit(state.copyWith(reviewsLoading: true));
+    final result = await _repository.getCompanyReviews(event.companyId);
+    result.fold(
+      (failure) => emit(state.copyWith(reviewsLoading: false)),
+      (reviews) => emit(state.copyWith(
+        reviewsLoading: false,
+        companyReviews: reviews,
+      )),
+    );
+  }
+
+  Future<void> _onSubmitCompanyReview(
+    _SubmitCompanyReview event,
+    Emitter<CompanyState> emit,
+  ) async {
+    emit(state.copyWith(reviewsLoading: true));
+    final result = await _repository.submitCompanyReview(
+      companyId: event.companyId,
+      rating: event.rating,
+      reviewText: event.reviewText,
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        reviewsLoading: false,
+        errorMessage: failure.message,
+      )),
+      (newReview) {
+        final updatedList =
+            List<CompanyReviewModel>.from(state.companyReviews);
+        final index = updatedList.indexWhere(
+          (r) => r.id == newReview.id || r.userId == newReview.userId,
+        );
+        if (index != -1) {
+          updatedList[index] = newReview;
+        } else {
+          updatedList.insert(0, newReview);
+        }
+        emit(state.copyWith(
+          reviewsLoading: false,
+          companyReviews: updatedList,
+        ));
+        if (state.userCompany?.userId != null) {
+          add(CompanyEvent.getUserCompany(userId: state.userCompany!.userId!));
+        }
       },
     );
   }

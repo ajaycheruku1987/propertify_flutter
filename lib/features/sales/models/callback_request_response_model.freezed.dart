@@ -319,7 +319,7 @@ class _$CallbackRequestResponseModelImpl
 
   @override
   String toString() {
-    return 'CallbackRequestResponseModel(id: $id, salesProjectId: $salesProjectId, requestedByUserId: $requestedByUserId, name: $name, phoneNumber: $phoneNumber, email: $email, preferredTime: $preferredTime, message: $message, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'CallbackRequestResponseModel(id: $id, salesProjectId: $salesProjectId, requestedByUserId: $requestedByUserId, name: $name, phoneNumber: $phoneNumber, email: $email, preferredTime: $preferredTime, message: $message, status: $status, isLocked: $isLocked, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -340,6 +340,8 @@ class _$CallbackRequestResponseModelImpl
                 other.preferredTime == preferredTime) &&
             (identical(other.message, message) || other.message == message) &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.isLocked, isLocked) ||
+                other.isLocked == isLocked) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -359,6 +361,7 @@ class _$CallbackRequestResponseModelImpl
       preferredTime,
       message,
       status,
+      isLocked,
       createdAt,
       updatedAt);
 

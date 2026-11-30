@@ -37,6 +37,8 @@ class MyCompanyResponseModel with _$MyCompanyResponseModel {
     @JsonKey(name: "gst_verification_status") String? gstVerificationStatus,
     @JsonKey(name: "created_at") String? createdAt,
     @JsonKey(name: "updated_at") String? updatedAt,
+    @JsonKey(name: "average_rating") double? averageRating,
+    @JsonKey(name: "total_reviews") int? totalReviews,
     @JsonKey(name: "owner") Owner? owner,
   }) = _MyCompanyResponseModel;
 
