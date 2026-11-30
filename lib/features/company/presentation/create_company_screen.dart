@@ -199,7 +199,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          widget.company != null ? l10n.edit : l10n.createCompany,
+          widget.company != null ? 'Edit Company' : l10n.createCompany,
           style: const TextStyle(
             color: Colors.black87,
             fontSize: 18,
@@ -460,7 +460,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       width: double.infinity,
                       child: CommonCustomButton(
                         onTap: _onSavePressed,
-                        buttonLabel: widget.company != null ? l10n.edit : l10n.create,
+                        buttonLabel: widget.company != null ? 'Update' : l10n.create,
                         isEnable: !state.isLoading,
                       ),
                     ),
