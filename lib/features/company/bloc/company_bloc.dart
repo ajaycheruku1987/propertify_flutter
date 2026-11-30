@@ -36,6 +36,7 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
     on<_DeleteCompany>(_onDeleteCompany);
     on<_GetCompanyReviews>(_onGetCompanyReviews);
     on<_SubmitCompanyReview>(_onSubmitCompanyReview);
+    on<_DeleteCompanyReview>(_onDeleteCompanyReview);
   }
 
   void _onStarted(_CompanyStarted event, Emitter<CompanyState> emit) {
@@ -359,12 +360,18 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
           ),
         );
       },
-      (companies) => emit(
-        state.copyWith(
-          isLoading: false,
-          userCompany: companies.isNotEmpty ? companies.first : null,
-        ),
-      ),
+      (companies) {
+        final company = companies.isNotEmpty ? companies.first : null;
+        emit(
+          state.copyWith(
+            isLoading: false,
+            userCompany: company,
+          ),
+        );
+        if (company != null && company.id != null && company.id!.isNotEmpty) {
+          add(CompanyEvent.getCompanyReviews(companyId: company.id!));
+        }
+      },
     );
   }
 
@@ -421,10 +428,15 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
     final result = await _repository.getCompanyReviews(event.companyId);
     result.fold(
       (failure) => emit(state.copyWith(reviewsLoading: false)),
-      (reviews) => emit(state.copyWith(
-        reviewsLoading: false,
-        companyReviews: reviews,
-      )),
+      (resultMap) => emit(
+        state.copyWith(
+          reviewsLoading: false,
+          companyReviews: resultMap['reviews'] as List<CompanyReviewModel>,
+          companyAverageRating: resultMap['average_rating'] as double,
+          companyTotalReviews: resultMap['total_reviews'] as int,
+          myReview: resultMap['my_review'] as CompanyReviewModel?,
+        ),
+      ),
     );
   }
 
@@ -457,7 +469,46 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
         emit(state.copyWith(
           reviewsLoading: false,
           companyReviews: updatedList,
+          myReview: newReview,
         ));
+        if (state.userCompany?.id != null) {
+          add(CompanyEvent.getCompanyReviews(companyId: state.userCompany!.id!));
+        }
+        if (state.userCompany?.userId != null) {
+          add(CompanyEvent.getUserCompany(userId: state.userCompany!.userId!));
+        }
+      },
+    );
+  }
+
+  Future<void> _onDeleteCompanyReview(
+    _DeleteCompanyReview event,
+    Emitter<CompanyState> emit,
+  ) async {
+    emit(state.copyWith(reviewsLoading: true));
+    final result = await _repository.deleteCompanyReview(
+      companyId: event.companyId,
+      reviewId: event.reviewId,
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        reviewsLoading: false,
+        errorMessage: failure.message,
+      )),
+      (success) {
+        final updatedList = state.companyReviews
+            .where((r) => r.id != event.reviewId)
+            .toList();
+        emit(
+          state.copyWith(
+            reviewsLoading: false,
+            companyReviews: updatedList,
+            myReview: null,
+          ),
+        );
+        if (state.userCompany?.id != null) {
+          add(CompanyEvent.getCompanyReviews(companyId: state.userCompany!.id!));
+        }
         if (state.userCompany?.userId != null) {
           add(CompanyEvent.getUserCompany(userId: state.userCompany!.userId!));
         }

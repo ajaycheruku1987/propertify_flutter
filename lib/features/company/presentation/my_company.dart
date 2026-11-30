@@ -103,16 +103,6 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
       },
       builder: (context, state) {
         final company = state.userCompany;
-        if (company != null &&
-            company.id != null &&
-            state.companyReviews.isEmpty &&
-            !state.reviewsLoading) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            context.read<CompanyBloc>().add(
-                  CompanyEvent.getCompanyReviews(companyId: company.id!),
-                );
-          });
-        }
 
         if (company == null) {
           if (state.isLoading) {
@@ -265,13 +255,6 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Company Reviews Section
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: _buildReviewsSection(company, isMyCompany),
-                ),
-                const SizedBox(height: 16),
-
                 // Sales Projects Header
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -371,6 +354,14 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
             },
           ),
 
+          // Company Reviews Section (After Projects)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+              child: _buildReviewsSection(company, isMyCompany),
+            ),
+          ),
+
           // Bottom padding
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
@@ -379,185 +370,195 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
   }
 
   Widget _buildCompanyHeader(MyCompanyResponseModel company) {
-    final String? companyName = company.companyName;
-    final String? category = company.category;
-    final String? imageUrl = company.imageUrl;
+    return BlocBuilder<CompanyBloc, CompanyState>(
+      builder: (context, state) {
+        final double avgRating = state.companyAverageRating > 0
+            ? state.companyAverageRating
+            : (company.averageRating ?? 0.0);
+        final int totalReviews = state.companyTotalReviews > 0
+            ? state.companyTotalReviews
+            : (company.totalReviews ?? state.companyReviews.length);
 
-    final hasFacebook =
-        company.facebookUrl != null && company.facebookUrl!.isNotEmpty;
-    final hasInstagram =
-        company.instagramUrl != null && company.instagramUrl!.isNotEmpty;
-    final hasWebsite =
-        company.websiteUrl != null && company.websiteUrl!.isNotEmpty;
+        final String? companyName = company.companyName;
+        final String? category = company.category;
+        final String? imageUrl = company.imageUrl;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Theme.of(context).primaryColor.withValues(alpha: 0.1),
-            Theme.of(context).primaryColor.withValues(alpha: 0.05),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-        ),
-      ),
-      child: Column(
-        children: [
-          Row(
+        final hasFacebook =
+            company.facebookUrl != null && company.facebookUrl!.isNotEmpty;
+        final hasInstagram =
+            company.instagramUrl != null && company.instagramUrl!.isNotEmpty;
+        final hasWebsite =
+            company.websiteUrl != null && company.websiteUrl!.isNotEmpty;
+
+        return Container(
+          padding: const EdgeInsets.all(20),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                Theme.of(context).primaryColor.withValues(alpha: 0.05),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+            ),
+          ),
+          child: Column(
             children: [
-              // Company Logo
-              GestureDetector(
-                onTap: () {
-                  if (imageUrl != null && imageUrl.isNotEmpty) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => FullScreenImageViewer(
-                          images: [imageUrl],
-                          initialIndex: 0,
-                        ),
-                      ),
-                    );
-                  }
-                },
-                child: Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: imageUrl != null && imageUrl.isNotEmpty
-                        ? CachedNetworkImage(
-                            imageUrl: imageUrl,
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) => Container(
-                              width: 80,
-                              height: 80,
-                              color: Colors.grey[100],
+              Row(
+                children: [
+                  // Company Logo
+                  GestureDetector(
+                    onTap: () {
+                      if (imageUrl != null && imageUrl.isNotEmpty) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => FullScreenImageViewer(
+                              images: [imageUrl],
+                              initialIndex: 0,
                             ),
-                            errorWidget: (context, url, error) =>
-                                const LogoPlaceholder(),
-                          )
-                        : const LogoPlaceholder(),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 16),
-              // Company Info
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      (companyName ?? 'Company Name').toTitleCase(),
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
+                          ),
+                        );
+                      }
+                    },
+                    child: Container(
+                      width: 80,
+                      height: 80,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor,
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(12),
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                      child: Text(
-                        (category ?? 'Real Estate').toTitleCase(),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: imageUrl != null && imageUrl.isNotEmpty
+                            ? CachedNetworkImage(
+                                imageUrl: imageUrl,
+                                fit: BoxFit.cover,
+                                placeholder: (context, url) => Container(
+                                  width: 80,
+                                  height: 80,
+                                  color: Colors.grey[100],
+                                ),
+                                errorWidget: (context, url, error) =>
+                                    const LogoPlaceholder(),
+                              )
+                            : const LogoPlaceholder(),
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Row(
+                  ),
+                  const SizedBox(width: 16),
+                  // Company Info
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.star_rounded,
-                          color: Colors.amber[700],
-                          size: 18,
-                        ),
-                        const SizedBox(width: 4),
                         Text(
-                          (company.averageRating ?? 0.0).toStringAsFixed(1),
+                          (companyName ?? 'Company Name').toTitleCase(),
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Colors.black87,
                           ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        if (company.totalReviews != null &&
-                            company.totalReviews! > 0) ...[
-                          const SizedBox(width: 4),
-                          Text(
-                            '(${company.totalReviews} reviews)',
-                            style: TextStyle(
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            (category ?? 'Real Estate').toTitleCase(),
+                            style: const TextStyle(
                               fontSize: 12,
-                              color: Colors.grey[600],
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
                             ),
                           ),
-                        ],
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.star_rounded,
+                              color: Colors.amber[700],
+                              size: 18,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              avgRating.toStringAsFixed(1),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                            if (totalReviews > 0) ...[
+                              const SizedBox(width: 4),
+                              Text(
+                                '($totalReviews reviews)',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[600],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                       ],
                     ),
+                  ),
+                ],
+              ),
+              if (hasFacebook || hasInstagram || hasWebsite) ...[
+                const SizedBox(height: 20),
+                const Divider(),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (hasFacebook)
+                      _socialIcon(
+                        icon: FontAwesomeIcons.facebook,
+                        color: const Color(0xFF1877F2),
+                        onTap: () => _launchSocialUrl(company.facebookUrl!),
+                      ),
+                    if (hasInstagram)
+                      _socialIcon(
+                        icon: FontAwesomeIcons.instagram,
+                        color: const Color(0xFFE4405F),
+                        onTap: () => _launchSocialUrl(company.instagramUrl!),
+                      ),
+                    if (hasWebsite)
+                      _socialIcon(
+                        icon: FontAwesomeIcons.globe,
+                        color: Colors.blueGrey,
+                        onTap: () => _launchSocialUrl(company.websiteUrl!),
+                      ),
                   ],
                 ),
-              ),
+              ],
             ],
           ),
-          if (hasFacebook || hasInstagram || hasWebsite) ...[
-            const SizedBox(height: 20),
-            const Divider(),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (hasFacebook)
-                  _socialIcon(
-                    icon: FontAwesomeIcons.facebook,
-                    color: const Color(0xFF1877F2),
-                    onTap: () => _launchSocialUrl(company.facebookUrl!),
-                  ),
-                if (hasInstagram)
-                  _socialIcon(
-                    icon: FontAwesomeIcons.instagram,
-                    color: const Color(0xFFE4405F),
-                    onTap: () => _launchSocialUrl(company.instagramUrl!),
-                  ),
-                if (hasWebsite)
-                  _socialIcon(
-                    icon: FontAwesomeIcons.globe,
-                    color: Colors.blueGrey,
-                    onTap: () => _launchSocialUrl(company.websiteUrl!),
-                  ),
-              ],
-            ),
-          ],
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -1127,9 +1128,15 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                   ),
                   if (!isMyCompany && company.id != null)
                     TextButton.icon(
-                      onPressed: () => _showWriteReviewDialog(company.id!),
-                      icon: const Icon(Icons.star, size: 16),
-                      label: const Text('Write Review'),
+                      onPressed: () =>
+                          _showWriteReviewDialog(company.id!, state.myReview),
+                      icon: Icon(
+                        state.myReview != null ? Icons.edit : Icons.star,
+                        size: 16,
+                      ),
+                      label: Text(
+                        state.myReview != null ? 'Edit Review' : 'Write Review',
+                      ),
                       style: TextButton.styleFrom(
                         foregroundColor: Theme.of(context).primaryColor,
                       ),
@@ -1263,6 +1270,46 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                             ),
                           ),
                         ],
+                        if (state.myReview != null &&
+                            rev.id == state.myReview!.id) ...[
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              TextButton.icon(
+                                onPressed: () => _showWriteReviewDialog(
+                                  company.id!,
+                                  state.myReview,
+                                ),
+                                icon: const Icon(Icons.edit, size: 14),
+                                label: const Text('Edit'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.blue,
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              TextButton.icon(
+                                onPressed: () {
+                                  context.read<CompanyBloc>().add(
+                                        CompanyEvent.deleteCompanyReview(
+                                          companyId: company.id!,
+                                          reviewId: state.myReview!.id!,
+                                        ),
+                                      );
+                                },
+                                icon: const Icon(Icons.delete, size: 14),
+                                label: const Text('Delete'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.red,
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     );
                   },
@@ -1275,9 +1322,14 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
     );
   }
 
-  void _showWriteReviewDialog(String companyId) {
-    int selectedRating = 5;
-    final reviewTextController = TextEditingController();
+  void _showWriteReviewDialog(
+    String companyId,
+    CompanyReviewModel? existingReview,
+  ) {
+    int selectedRating = existingReview?.rating ?? 5;
+    final reviewTextController = TextEditingController(
+      text: existingReview?.reviewText ?? '',
+    );
 
     showModalBottomSheet(
       context: context,
@@ -1298,9 +1350,14 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Rate & Review Company',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Text(
+                  existingReview != null
+                      ? 'Edit Your Review'
+                      : 'Rate & Review Company',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Center(
@@ -1358,9 +1415,11 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Submit Review',
-                      style: TextStyle(color: Colors.white),
+                    child: Text(
+                      existingReview != null
+                          ? 'Update Review'
+                          : 'Submit Review',
+                      style: const TextStyle(color: Colors.white),
                     ),
                   ),
                 ),

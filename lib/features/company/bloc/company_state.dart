@@ -27,5 +27,8 @@ class CompanyState with _$CompanyState {
     MyCompanyResponseModel? userCompany,
     @Default([]) List<CompanyReviewModel> companyReviews,
     @Default(false) bool reviewsLoading,
+    @Default(0.0) double companyAverageRating,
+    @Default(0) int companyTotalReviews,
+    CompanyReviewModel? myReview,
   }) = _CompanyState;
 }

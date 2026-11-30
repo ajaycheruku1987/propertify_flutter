@@ -50,13 +50,17 @@ abstract class CompanyRepository {
     String userId,
   );
   Future<Either<Failure, dynamic>> deleteCompany({required String companyId});
-  Future<Either<Failure, List<CompanyReviewModel>>> getCompanyReviews(
+  Future<Either<Failure, Map<String, dynamic>>> getCompanyReviews(
     String companyId,
   );
   Future<Either<Failure, CompanyReviewModel>> submitCompanyReview({
     required String companyId,
     required int rating,
     required String reviewText,
+  });
+  Future<Either<Failure, bool>> deleteCompanyReview({
+    required String companyId,
+    required String reviewId,
   });
 }
 
@@ -251,28 +255,111 @@ class CompanyRepositoryImpl implements CompanyRepository {
   }
 
   @override
-  Future<Either<Failure, List<CompanyReviewModel>>> getCompanyReviews(
+  Future<Either<Failure, Map<String, dynamic>>> getCompanyReviews(
     String companyId,
   ) async {
     try {
-      final response = await _apiRequest.get('/companies/$companyId/reviews');
+      final response = await _apiRequest.get('/v1/companies/$companyId/reviews');
       final responseData = await response.getResponse();
-      return responseData.fold((failure) => Left(failure), (right) {
-        if (right is Map<String, dynamic> && right.containsKey('reviews')) {
-          final list = (right['reviews'] as List)
-              .map((e) => CompanyReviewModel.fromJson(e as Map<String, dynamic>))
-              .toList();
-          return Right(list);
-        } else if (right is List) {
-          final list = right
-              .map((e) => CompanyReviewModel.fromJson(e as Map<String, dynamic>))
-              .toList();
-          return Right(list);
-        }
-        return const Right([]);
-      });
+      return responseData.fold(
+        (failure) async {
+          try {
+            final fallbackResponse =
+                await _apiRequest.get('/companies/$companyId/reviews');
+            final fallbackData = await fallbackResponse.getResponse();
+            return fallbackData.fold(
+              (f) => const Right({
+                'reviews': <CompanyReviewModel>[],
+                'average_rating': 0.0,
+                'total_reviews': 0,
+              }),
+              (right) => _parseCompanyReviewsResponse(right),
+            );
+          } catch (_) {
+            return const Right({
+              'reviews': <CompanyReviewModel>[],
+              'average_rating': 0.0,
+              'total_reviews': 0,
+            });
+          }
+        },
+        (right) => _parseCompanyReviewsResponse(right),
+      );
     } catch (e) {
-      return Left(ApiFailure(e.toString()));
+      return const Right({
+        'reviews': <CompanyReviewModel>[],
+        'average_rating': 0.0,
+        'total_reviews': 0,
+      });
+    }
+  }
+
+  Either<Failure, Map<String, dynamic>> _parseCompanyReviewsResponse(
+    dynamic right,
+  ) {
+    try {
+      double avgRating = 0.0;
+      int totalReviews = 0;
+      dynamic reviewsData = [];
+      CompanyReviewModel? myReview;
+
+      if (right is Map<String, dynamic>) {
+        if (right.containsKey('data') && right['data'] is Map) {
+          final dataMap = right['data'] as Map<String, dynamic>;
+          avgRating = (dataMap['average_rating'] as num?)?.toDouble() ?? 0.0;
+          totalReviews = (dataMap['total_reviews'] as num?)?.toInt() ?? 0;
+          if (dataMap.containsKey('reviews')) {
+            reviewsData = dataMap['reviews'];
+          }
+          if (dataMap.containsKey('my_review') &&
+              dataMap['my_review'] != null) {
+            myReview = CompanyReviewModel.fromJson(
+              dataMap['my_review'] as Map<String, dynamic>,
+            );
+          }
+        } else if (right.containsKey('reviews')) {
+          reviewsData = right['reviews'];
+          avgRating = (right['average_rating'] as num?)?.toDouble() ?? 0.0;
+          totalReviews = (right['total_reviews'] as num?)?.toInt() ?? 0;
+          if (right.containsKey('my_review') && right['my_review'] != null) {
+            myReview = CompanyReviewModel.fromJson(
+              right['my_review'] as Map<String, dynamic>,
+            );
+          }
+        }
+      } else if (right is List) {
+        reviewsData = right;
+        totalReviews = reviewsData.length;
+        if (totalReviews > 0) {
+          double sum = 0;
+          for (var r in reviewsData) {
+            sum += (r['rating'] as num?)?.toDouble() ?? 0.0;
+          }
+          avgRating = sum / totalReviews;
+        }
+      }
+
+      final list = (reviewsData is List)
+          ? reviewsData
+              .map(
+                (e) => CompanyReviewModel.fromJson(e as Map<String, dynamic>),
+              )
+              .toList()
+          : <CompanyReviewModel>[];
+
+      return Right({
+        'reviews': list,
+        'average_rating': avgRating,
+        'total_reviews': totalReviews,
+        'my_review': myReview,
+      });
+    } catch (_) {
+      return const Right({
+        'reviews': <CompanyReviewModel>[],
+        'average_rating': 0.0,
+        'total_reviews': 0,
+        'my_review': null,
+      });
     }
   }
 
@@ -291,11 +378,33 @@ class CompanyRepositoryImpl implements CompanyRepository {
         },
       );
       final responseData = await response.getResponse();
+      return responseData.fold((failure) => Left(failure), (right) {
+        dynamic reviewMap = right;
+        if (right is Map<String, dynamic> && right.containsKey('data')) {
+          reviewMap = right['data'];
+        }
+        return Right(
+          CompanyReviewModel.fromJson(reviewMap as Map<String, dynamic>),
+        );
+      });
+    } catch (e) {
+      return Left(ApiFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> deleteCompanyReview({
+    required String companyId,
+    required String reviewId,
+  }) async {
+    try {
+      final response = await _apiRequest.delete(
+        '/companies/$companyId/reviews/$reviewId',
+      );
+      final responseData = await response.getResponse();
       return responseData.fold(
         (failure) => Left(failure),
-        (right) => Right(
-          CompanyReviewModel.fromJson(right as Map<String, dynamic>),
-        ),
+        (right) => const Right(true),
       );
     } catch (e) {
       return Left(ApiFailure(e.toString()));

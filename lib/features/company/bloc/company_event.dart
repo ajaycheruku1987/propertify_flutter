@@ -59,4 +59,8 @@ class CompanyEvent with _$CompanyEvent {
     required int rating,
     required String reviewText,
   }) = _SubmitCompanyReview;
+  const factory CompanyEvent.deleteCompanyReview({
+    required String companyId,
+    required String reviewId,
+  }) = _DeleteCompanyReview;
 }

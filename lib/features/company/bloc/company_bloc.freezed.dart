@@ -41,6 +41,8 @@ mixin _$CompanyEvent {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -67,6 +69,7 @@ mixin _$CompanyEvent {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -93,6 +96,7 @@ mixin _$CompanyEvent {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -119,6 +123,7 @@ mixin _$CompanyEvent {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -143,6 +148,7 @@ mixin _$CompanyEvent {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -167,6 +173,7 @@ mixin _$CompanyEvent {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -251,6 +258,8 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return started();
   }
@@ -280,6 +289,7 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return started?.call();
   }
@@ -309,6 +319,7 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -341,6 +352,7 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return started(this);
   }
@@ -368,6 +380,7 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return started?.call(this);
   }
@@ -395,6 +408,7 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -469,6 +483,8 @@ class _$ResetStateImpl implements _ResetState {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return resetState();
   }
@@ -498,6 +514,7 @@ class _$ResetStateImpl implements _ResetState {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return resetState?.call();
   }
@@ -527,6 +544,7 @@ class _$ResetStateImpl implements _ResetState {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (resetState != null) {
@@ -559,6 +577,7 @@ class _$ResetStateImpl implements _ResetState {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return resetState(this);
   }
@@ -586,6 +605,7 @@ class _$ResetStateImpl implements _ResetState {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return resetState?.call(this);
   }
@@ -613,6 +633,7 @@ class _$ResetStateImpl implements _ResetState {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (resetState != null) {
@@ -715,6 +736,8 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return companyNameChanged(companyName);
   }
@@ -744,6 +767,7 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return companyNameChanged?.call(companyName);
   }
@@ -773,6 +797,7 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (companyNameChanged != null) {
@@ -805,6 +830,7 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return companyNameChanged(this);
   }
@@ -832,6 +858,7 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return companyNameChanged?.call(this);
   }
@@ -859,6 +886,7 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (companyNameChanged != null) {
@@ -967,6 +995,8 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return categoryChanged(category);
   }
@@ -996,6 +1026,7 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return categoryChanged?.call(category);
   }
@@ -1025,6 +1056,7 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (categoryChanged != null) {
@@ -1057,6 +1089,7 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return categoryChanged(this);
   }
@@ -1084,6 +1117,7 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return categoryChanged?.call(this);
   }
@@ -1111,6 +1145,7 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (categoryChanged != null) {
@@ -1219,6 +1254,8 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return aboutCompanyChanged(aboutCompany);
   }
@@ -1248,6 +1285,7 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return aboutCompanyChanged?.call(aboutCompany);
   }
@@ -1277,6 +1315,7 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (aboutCompanyChanged != null) {
@@ -1309,6 +1348,7 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return aboutCompanyChanged(this);
   }
@@ -1336,6 +1376,7 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return aboutCompanyChanged?.call(this);
   }
@@ -1363,6 +1404,7 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (aboutCompanyChanged != null) {
@@ -1474,6 +1516,8 @@ class _$SocialMediaPlatformSelectedImpl
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return socialMediaPlatformSelected(platform);
   }
@@ -1503,6 +1547,7 @@ class _$SocialMediaPlatformSelectedImpl
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return socialMediaPlatformSelected?.call(platform);
   }
@@ -1532,6 +1577,7 @@ class _$SocialMediaPlatformSelectedImpl
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (socialMediaPlatformSelected != null) {
@@ -1564,6 +1610,7 @@ class _$SocialMediaPlatformSelectedImpl
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return socialMediaPlatformSelected(this);
   }
@@ -1591,6 +1638,7 @@ class _$SocialMediaPlatformSelectedImpl
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return socialMediaPlatformSelected?.call(this);
   }
@@ -1618,6 +1666,7 @@ class _$SocialMediaPlatformSelectedImpl
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (socialMediaPlatformSelected != null) {
@@ -1736,6 +1785,8 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return socialMediaUrlChanged(platform, url);
   }
@@ -1765,6 +1816,7 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return socialMediaUrlChanged?.call(platform, url);
   }
@@ -1794,6 +1846,7 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (socialMediaUrlChanged != null) {
@@ -1826,6 +1879,7 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return socialMediaUrlChanged(this);
   }
@@ -1853,6 +1907,7 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return socialMediaUrlChanged?.call(this);
   }
@@ -1880,6 +1935,7 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (socialMediaUrlChanged != null) {
@@ -2034,6 +2090,8 @@ class _$AddressChangedImpl implements _AddressChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return addressChanged(address, city, state, latitude, longitude);
   }
@@ -2063,6 +2121,7 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return addressChanged?.call(address, city, state, latitude, longitude);
   }
@@ -2092,6 +2151,7 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (addressChanged != null) {
@@ -2124,6 +2184,7 @@ class _$AddressChangedImpl implements _AddressChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return addressChanged(this);
   }
@@ -2151,6 +2212,7 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return addressChanged?.call(this);
   }
@@ -2178,6 +2240,7 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (addressChanged != null) {
@@ -2294,6 +2357,8 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return gstNumberChanged(gstNumber);
   }
@@ -2323,6 +2388,7 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return gstNumberChanged?.call(gstNumber);
   }
@@ -2352,6 +2418,7 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (gstNumberChanged != null) {
@@ -2384,6 +2451,7 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return gstNumberChanged(this);
   }
@@ -2411,6 +2479,7 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return gstNumberChanged?.call(this);
   }
@@ -2438,6 +2507,7 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (gstNumberChanged != null) {
@@ -2544,6 +2614,8 @@ class _$ImageChangedImpl implements _ImageChanged {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return imageChanged(image);
   }
@@ -2573,6 +2645,7 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return imageChanged?.call(image);
   }
@@ -2602,6 +2675,7 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (imageChanged != null) {
@@ -2634,6 +2708,7 @@ class _$ImageChangedImpl implements _ImageChanged {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return imageChanged(this);
   }
@@ -2661,6 +2736,7 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return imageChanged?.call(this);
   }
@@ -2688,6 +2764,7 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (imageChanged != null) {
@@ -2768,6 +2845,8 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return validateAndProceed();
   }
@@ -2797,6 +2876,7 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return validateAndProceed?.call();
   }
@@ -2826,6 +2906,7 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (validateAndProceed != null) {
@@ -2858,6 +2939,7 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return validateAndProceed(this);
   }
@@ -2885,6 +2967,7 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return validateAndProceed?.call(this);
   }
@@ -2912,6 +2995,7 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (validateAndProceed != null) {
@@ -2986,6 +3070,8 @@ class _$CreateCompanyImpl implements _CreateCompany {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return createCompany();
   }
@@ -3015,6 +3101,7 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return createCompany?.call();
   }
@@ -3044,6 +3131,7 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (createCompany != null) {
@@ -3076,6 +3164,7 @@ class _$CreateCompanyImpl implements _CreateCompany {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return createCompany(this);
   }
@@ -3103,6 +3192,7 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return createCompany?.call(this);
   }
@@ -3130,6 +3220,7 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (createCompany != null) {
@@ -3231,6 +3322,8 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return updateCompany(companyId);
   }
@@ -3260,6 +3353,7 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return updateCompany?.call(companyId);
   }
@@ -3289,6 +3383,7 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (updateCompany != null) {
@@ -3321,6 +3416,7 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return updateCompany(this);
   }
@@ -3348,6 +3444,7 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return updateCompany?.call(this);
   }
@@ -3375,6 +3472,7 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (updateCompany != null) {
@@ -3455,6 +3553,8 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return getMyCompany();
   }
@@ -3484,6 +3584,7 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return getMyCompany?.call();
   }
@@ -3513,6 +3614,7 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getMyCompany != null) {
@@ -3545,6 +3647,7 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return getMyCompany(this);
   }
@@ -3572,6 +3675,7 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return getMyCompany?.call(this);
   }
@@ -3599,6 +3703,7 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getMyCompany != null) {
@@ -3700,6 +3805,8 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return getUserCompany(userId);
   }
@@ -3729,6 +3836,7 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return getUserCompany?.call(userId);
   }
@@ -3758,6 +3866,7 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getUserCompany != null) {
@@ -3790,6 +3899,7 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return getUserCompany(this);
   }
@@ -3817,6 +3927,7 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return getUserCompany?.call(this);
   }
@@ -3844,6 +3955,7 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getUserCompany != null) {
@@ -3961,6 +4073,8 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return initializeForEdit(company);
   }
@@ -3990,6 +4104,7 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return initializeForEdit?.call(company);
   }
@@ -4019,6 +4134,7 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (initializeForEdit != null) {
@@ -4051,6 +4167,7 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return initializeForEdit(this);
   }
@@ -4078,6 +4195,7 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return initializeForEdit?.call(this);
   }
@@ -4105,6 +4223,7 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (initializeForEdit != null) {
@@ -4213,6 +4332,8 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return deleteCompany(companyId);
   }
@@ -4242,6 +4363,7 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return deleteCompany?.call(companyId);
   }
@@ -4271,6 +4393,7 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (deleteCompany != null) {
@@ -4303,6 +4426,7 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return deleteCompany(this);
   }
@@ -4330,6 +4454,7 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return deleteCompany?.call(this);
   }
@@ -4357,6 +4482,7 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (deleteCompany != null) {
@@ -4465,6 +4591,8 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return getCompanyReviews(companyId);
   }
@@ -4494,6 +4622,7 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return getCompanyReviews?.call(companyId);
   }
@@ -4523,6 +4652,7 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getCompanyReviews != null) {
@@ -4555,6 +4685,7 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return getCompanyReviews(this);
   }
@@ -4582,6 +4713,7 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return getCompanyReviews?.call(this);
   }
@@ -4609,6 +4741,7 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (getCompanyReviews != null) {
@@ -4737,6 +4870,8 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     required TResult Function(String companyId) getCompanyReviews,
     required TResult Function(String companyId, int rating, String reviewText)
         submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
   }) {
     return submitCompanyReview(companyId, rating, reviewText);
   }
@@ -4766,6 +4901,7 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult? Function(String companyId)? getCompanyReviews,
     TResult? Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
     return submitCompanyReview?.call(companyId, rating, reviewText);
   }
@@ -4795,6 +4931,7 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult Function(String companyId)? getCompanyReviews,
     TResult Function(String companyId, int rating, String reviewText)?
         submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (submitCompanyReview != null) {
@@ -4827,6 +4964,7 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     required TResult Function(_DeleteCompany value) deleteCompany,
     required TResult Function(_GetCompanyReviews value) getCompanyReviews,
     required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
   }) {
     return submitCompanyReview(this);
   }
@@ -4854,6 +4992,7 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult? Function(_DeleteCompany value)? deleteCompany,
     TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
   }) {
     return submitCompanyReview?.call(this);
   }
@@ -4881,6 +5020,7 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult Function(_DeleteCompany value)? deleteCompany,
     TResult Function(_GetCompanyReviews value)? getCompanyReviews,
     TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
     required TResult orElse(),
   }) {
     if (submitCompanyReview != null) {
@@ -4901,6 +5041,277 @@ abstract class _SubmitCompanyReview implements CompanyEvent {
   String get reviewText;
   @JsonKey(ignore: true)
   _$$SubmitCompanyReviewImplCopyWith<_$SubmitCompanyReviewImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$DeleteCompanyReviewImplCopyWith<$Res> {
+  factory _$$DeleteCompanyReviewImplCopyWith(_$DeleteCompanyReviewImpl value,
+          $Res Function(_$DeleteCompanyReviewImpl) then) =
+      __$$DeleteCompanyReviewImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String companyId, String reviewId});
+}
+
+/// @nodoc
+class __$$DeleteCompanyReviewImplCopyWithImpl<$Res>
+    extends _$CompanyEventCopyWithImpl<$Res, _$DeleteCompanyReviewImpl>
+    implements _$$DeleteCompanyReviewImplCopyWith<$Res> {
+  __$$DeleteCompanyReviewImplCopyWithImpl(_$DeleteCompanyReviewImpl _value,
+      $Res Function(_$DeleteCompanyReviewImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? companyId = null,
+    Object? reviewId = null,
+  }) {
+    return _then(_$DeleteCompanyReviewImpl(
+      companyId: null == companyId
+          ? _value.companyId
+          : companyId // ignore: cast_nullable_to_non_nullable
+              as String,
+      reviewId: null == reviewId
+          ? _value.reviewId
+          : reviewId // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$DeleteCompanyReviewImpl implements _DeleteCompanyReview {
+  const _$DeleteCompanyReviewImpl(
+      {required this.companyId, required this.reviewId});
+
+  @override
+  final String companyId;
+  @override
+  final String reviewId;
+
+  @override
+  String toString() {
+    return 'CompanyEvent.deleteCompanyReview(companyId: $companyId, reviewId: $reviewId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteCompanyReviewImpl &&
+            (identical(other.companyId, companyId) ||
+                other.companyId == companyId) &&
+            (identical(other.reviewId, reviewId) ||
+                other.reviewId == reviewId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, companyId, reviewId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeleteCompanyReviewImplCopyWith<_$DeleteCompanyReviewImpl> get copyWith =>
+      __$$DeleteCompanyReviewImplCopyWithImpl<_$DeleteCompanyReviewImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function() resetState,
+    required TResult Function(String companyName) companyNameChanged,
+    required TResult Function(String category) categoryChanged,
+    required TResult Function(String aboutCompany) aboutCompanyChanged,
+    required TResult Function(String platform) socialMediaPlatformSelected,
+    required TResult Function(String platform, String url)
+        socialMediaUrlChanged,
+    required TResult Function(String address, String city, String state,
+            double latitude, double longitude)
+        addressChanged,
+    required TResult Function(String gstNumber) gstNumberChanged,
+    required TResult Function(XFile? image) imageChanged,
+    required TResult Function() validateAndProceed,
+    required TResult Function() createCompany,
+    required TResult Function(String companyId) updateCompany,
+    required TResult Function() getMyCompany,
+    required TResult Function(String userId) getUserCompany,
+    required TResult Function(MyCompanyResponseModel company) initializeForEdit,
+    required TResult Function(String companyId) deleteCompany,
+    required TResult Function(String companyId) getCompanyReviews,
+    required TResult Function(String companyId, int rating, String reviewText)
+        submitCompanyReview,
+    required TResult Function(String companyId, String reviewId)
+        deleteCompanyReview,
+  }) {
+    return deleteCompanyReview(companyId, reviewId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function()? resetState,
+    TResult? Function(String companyName)? companyNameChanged,
+    TResult? Function(String category)? categoryChanged,
+    TResult? Function(String aboutCompany)? aboutCompanyChanged,
+    TResult? Function(String platform)? socialMediaPlatformSelected,
+    TResult? Function(String platform, String url)? socialMediaUrlChanged,
+    TResult? Function(String address, String city, String state,
+            double latitude, double longitude)?
+        addressChanged,
+    TResult? Function(String gstNumber)? gstNumberChanged,
+    TResult? Function(XFile? image)? imageChanged,
+    TResult? Function()? validateAndProceed,
+    TResult? Function()? createCompany,
+    TResult? Function(String companyId)? updateCompany,
+    TResult? Function()? getMyCompany,
+    TResult? Function(String userId)? getUserCompany,
+    TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
+    TResult? Function(String companyId)? deleteCompany,
+    TResult? Function(String companyId)? getCompanyReviews,
+    TResult? Function(String companyId, int rating, String reviewText)?
+        submitCompanyReview,
+    TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
+  }) {
+    return deleteCompanyReview?.call(companyId, reviewId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function()? resetState,
+    TResult Function(String companyName)? companyNameChanged,
+    TResult Function(String category)? categoryChanged,
+    TResult Function(String aboutCompany)? aboutCompanyChanged,
+    TResult Function(String platform)? socialMediaPlatformSelected,
+    TResult Function(String platform, String url)? socialMediaUrlChanged,
+    TResult Function(String address, String city, String state, double latitude,
+            double longitude)?
+        addressChanged,
+    TResult Function(String gstNumber)? gstNumberChanged,
+    TResult Function(XFile? image)? imageChanged,
+    TResult Function()? validateAndProceed,
+    TResult Function()? createCompany,
+    TResult Function(String companyId)? updateCompany,
+    TResult Function()? getMyCompany,
+    TResult Function(String userId)? getUserCompany,
+    TResult Function(MyCompanyResponseModel company)? initializeForEdit,
+    TResult Function(String companyId)? deleteCompany,
+    TResult Function(String companyId)? getCompanyReviews,
+    TResult Function(String companyId, int rating, String reviewText)?
+        submitCompanyReview,
+    TResult Function(String companyId, String reviewId)? deleteCompanyReview,
+    required TResult orElse(),
+  }) {
+    if (deleteCompanyReview != null) {
+      return deleteCompanyReview(companyId, reviewId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_CompanyStarted value) started,
+    required TResult Function(_ResetState value) resetState,
+    required TResult Function(_CompanyNameChanged value) companyNameChanged,
+    required TResult Function(_CategoryChanged value) categoryChanged,
+    required TResult Function(_AboutCompanyChanged value) aboutCompanyChanged,
+    required TResult Function(_SocialMediaPlatformSelected value)
+        socialMediaPlatformSelected,
+    required TResult Function(_SocialMediaUrlChanged value)
+        socialMediaUrlChanged,
+    required TResult Function(_AddressChanged value) addressChanged,
+    required TResult Function(_GstNumberChanged value) gstNumberChanged,
+    required TResult Function(_ImageChanged value) imageChanged,
+    required TResult Function(_ValidateAndProceed value) validateAndProceed,
+    required TResult Function(_CreateCompany value) createCompany,
+    required TResult Function(_UpdateCompany value) updateCompany,
+    required TResult Function(_GetMyCompany value) getMyCompany,
+    required TResult Function(_GetUserCompany value) getUserCompany,
+    required TResult Function(_InitializeForEdit value) initializeForEdit,
+    required TResult Function(_DeleteCompany value) deleteCompany,
+    required TResult Function(_GetCompanyReviews value) getCompanyReviews,
+    required TResult Function(_SubmitCompanyReview value) submitCompanyReview,
+    required TResult Function(_DeleteCompanyReview value) deleteCompanyReview,
+  }) {
+    return deleteCompanyReview(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_CompanyStarted value)? started,
+    TResult? Function(_ResetState value)? resetState,
+    TResult? Function(_CompanyNameChanged value)? companyNameChanged,
+    TResult? Function(_CategoryChanged value)? categoryChanged,
+    TResult? Function(_AboutCompanyChanged value)? aboutCompanyChanged,
+    TResult? Function(_SocialMediaPlatformSelected value)?
+        socialMediaPlatformSelected,
+    TResult? Function(_SocialMediaUrlChanged value)? socialMediaUrlChanged,
+    TResult? Function(_AddressChanged value)? addressChanged,
+    TResult? Function(_GstNumberChanged value)? gstNumberChanged,
+    TResult? Function(_ImageChanged value)? imageChanged,
+    TResult? Function(_ValidateAndProceed value)? validateAndProceed,
+    TResult? Function(_CreateCompany value)? createCompany,
+    TResult? Function(_UpdateCompany value)? updateCompany,
+    TResult? Function(_GetMyCompany value)? getMyCompany,
+    TResult? Function(_GetUserCompany value)? getUserCompany,
+    TResult? Function(_InitializeForEdit value)? initializeForEdit,
+    TResult? Function(_DeleteCompany value)? deleteCompany,
+    TResult? Function(_GetCompanyReviews value)? getCompanyReviews,
+    TResult? Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult? Function(_DeleteCompanyReview value)? deleteCompanyReview,
+  }) {
+    return deleteCompanyReview?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_CompanyStarted value)? started,
+    TResult Function(_ResetState value)? resetState,
+    TResult Function(_CompanyNameChanged value)? companyNameChanged,
+    TResult Function(_CategoryChanged value)? categoryChanged,
+    TResult Function(_AboutCompanyChanged value)? aboutCompanyChanged,
+    TResult Function(_SocialMediaPlatformSelected value)?
+        socialMediaPlatformSelected,
+    TResult Function(_SocialMediaUrlChanged value)? socialMediaUrlChanged,
+    TResult Function(_AddressChanged value)? addressChanged,
+    TResult Function(_GstNumberChanged value)? gstNumberChanged,
+    TResult Function(_ImageChanged value)? imageChanged,
+    TResult Function(_ValidateAndProceed value)? validateAndProceed,
+    TResult Function(_CreateCompany value)? createCompany,
+    TResult Function(_UpdateCompany value)? updateCompany,
+    TResult Function(_GetMyCompany value)? getMyCompany,
+    TResult Function(_GetUserCompany value)? getUserCompany,
+    TResult Function(_InitializeForEdit value)? initializeForEdit,
+    TResult Function(_DeleteCompany value)? deleteCompany,
+    TResult Function(_GetCompanyReviews value)? getCompanyReviews,
+    TResult Function(_SubmitCompanyReview value)? submitCompanyReview,
+    TResult Function(_DeleteCompanyReview value)? deleteCompanyReview,
+    required TResult orElse(),
+  }) {
+    if (deleteCompanyReview != null) {
+      return deleteCompanyReview(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _DeleteCompanyReview implements CompanyEvent {
+  const factory _DeleteCompanyReview(
+      {required final String companyId,
+      required final String reviewId}) = _$DeleteCompanyReviewImpl;
+
+  String get companyId;
+  String get reviewId;
+  @JsonKey(ignore: true)
+  _$$DeleteCompanyReviewImplCopyWith<_$DeleteCompanyReviewImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -4932,6 +5343,9 @@ mixin _$CompanyState {
   List<CompanyReviewModel> get companyReviews =>
       throw _privateConstructorUsedError;
   bool get reviewsLoading => throw _privateConstructorUsedError;
+  double get companyAverageRating => throw _privateConstructorUsedError;
+  int get companyTotalReviews => throw _privateConstructorUsedError;
+  CompanyReviewModel? get myReview => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $CompanyStateCopyWith<CompanyState> get copyWith =>
@@ -4968,7 +5382,10 @@ abstract class $CompanyStateCopyWith<$Res> {
       MyCompanyResponseModel? myCompany,
       MyCompanyResponseModel? userCompany,
       List<CompanyReviewModel> companyReviews,
-      bool reviewsLoading});
+      bool reviewsLoading,
+      double companyAverageRating,
+      int companyTotalReviews,
+      CompanyReviewModel? myReview});
 
   $CreateCompanyResponseCopyWith<$Res>? get createCompanyResponse;
   $MyCompanyResponseModelCopyWith<$Res>? get myCompany;
@@ -5012,6 +5429,9 @@ class _$CompanyStateCopyWithImpl<$Res, $Val extends CompanyState>
     Object? userCompany = freezed,
     Object? companyReviews = null,
     Object? reviewsLoading = null,
+    Object? companyAverageRating = null,
+    Object? companyTotalReviews = null,
+    Object? myReview = freezed,
   }) {
     return _then(_value.copyWith(
       companyName: null == companyName
@@ -5110,6 +5530,18 @@ class _$CompanyStateCopyWithImpl<$Res, $Val extends CompanyState>
           ? _value.reviewsLoading
           : reviewsLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      companyAverageRating: null == companyAverageRating
+          ? _value.companyAverageRating
+          : companyAverageRating // ignore: cast_nullable_to_non_nullable
+              as double,
+      companyTotalReviews: null == companyTotalReviews
+          ? _value.companyTotalReviews
+          : companyTotalReviews // ignore: cast_nullable_to_non_nullable
+              as int,
+      myReview: freezed == myReview
+          ? _value.myReview
+          : myReview // ignore: cast_nullable_to_non_nullable
+              as CompanyReviewModel?,
     ) as $Val);
   }
 
@@ -5183,7 +5615,10 @@ abstract class _$$CompanyStateImplCopyWith<$Res>
       MyCompanyResponseModel? myCompany,
       MyCompanyResponseModel? userCompany,
       List<CompanyReviewModel> companyReviews,
-      bool reviewsLoading});
+      bool reviewsLoading,
+      double companyAverageRating,
+      int companyTotalReviews,
+      CompanyReviewModel? myReview});
 
   @override
   $CreateCompanyResponseCopyWith<$Res>? get createCompanyResponse;
@@ -5228,6 +5663,9 @@ class __$$CompanyStateImplCopyWithImpl<$Res>
     Object? userCompany = freezed,
     Object? companyReviews = null,
     Object? reviewsLoading = null,
+    Object? companyAverageRating = null,
+    Object? companyTotalReviews = null,
+    Object? myReview = freezed,
   }) {
     return _then(_$CompanyStateImpl(
       companyName: null == companyName
@@ -5326,6 +5764,18 @@ class __$$CompanyStateImplCopyWithImpl<$Res>
           ? _value.reviewsLoading
           : reviewsLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      companyAverageRating: null == companyAverageRating
+          ? _value.companyAverageRating
+          : companyAverageRating // ignore: cast_nullable_to_non_nullable
+              as double,
+      companyTotalReviews: null == companyTotalReviews
+          ? _value.companyTotalReviews
+          : companyTotalReviews // ignore: cast_nullable_to_non_nullable
+              as int,
+      myReview: freezed == myReview
+          ? _value.myReview
+          : myReview // ignore: cast_nullable_to_non_nullable
+              as CompanyReviewModel?,
     ));
   }
 }
@@ -5357,7 +5807,10 @@ class _$CompanyStateImpl implements _CompanyState {
       this.myCompany,
       this.userCompany,
       final List<CompanyReviewModel> companyReviews = const [],
-      this.reviewsLoading = false})
+      this.reviewsLoading = false,
+      this.companyAverageRating = 0.0,
+      this.companyTotalReviews = 0,
+      this.myReview})
       : _companyReviews = companyReviews;
 
   @override
@@ -5431,10 +5884,18 @@ class _$CompanyStateImpl implements _CompanyState {
   @override
   @JsonKey()
   final bool reviewsLoading;
+  @override
+  @JsonKey()
+  final double companyAverageRating;
+  @override
+  @JsonKey()
+  final int companyTotalReviews;
+  @override
+  final CompanyReviewModel? myReview;
 
   @override
   String toString() {
-    return 'CompanyState(companyName: $companyName, selectedCategory: $selectedCategory, aboutCompany: $aboutCompany, selectedSocialMediaPlatform: $selectedSocialMediaPlatform, websiteUrl: $websiteUrl, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, address: $address, city: $city, state: $state, gstNumber: $gstNumber, selectedImage: $selectedImage, latitude: $latitude, longitude: $longitude, isLoading: $isLoading, errorMessage: $errorMessage, isValid: $isValid, isSuccess: $isSuccess, createCompanyResponse: $createCompanyResponse, myCompany: $myCompany, userCompany: $userCompany, companyReviews: $companyReviews, reviewsLoading: $reviewsLoading)';
+    return 'CompanyState(companyName: $companyName, selectedCategory: $selectedCategory, aboutCompany: $aboutCompany, selectedSocialMediaPlatform: $selectedSocialMediaPlatform, websiteUrl: $websiteUrl, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, address: $address, city: $city, state: $state, gstNumber: $gstNumber, selectedImage: $selectedImage, latitude: $latitude, longitude: $longitude, isLoading: $isLoading, errorMessage: $errorMessage, isValid: $isValid, isSuccess: $isSuccess, createCompanyResponse: $createCompanyResponse, myCompany: $myCompany, userCompany: $userCompany, companyReviews: $companyReviews, reviewsLoading: $reviewsLoading, companyAverageRating: $companyAverageRating, companyTotalReviews: $companyTotalReviews, myReview: $myReview)';
   }
 
   @override
@@ -5487,7 +5948,13 @@ class _$CompanyStateImpl implements _CompanyState {
             const DeepCollectionEquality()
                 .equals(other._companyReviews, _companyReviews) &&
             (identical(other.reviewsLoading, reviewsLoading) ||
-                other.reviewsLoading == reviewsLoading));
+                other.reviewsLoading == reviewsLoading) &&
+            (identical(other.companyAverageRating, companyAverageRating) ||
+                other.companyAverageRating == companyAverageRating) &&
+            (identical(other.companyTotalReviews, companyTotalReviews) ||
+                other.companyTotalReviews == companyTotalReviews) &&
+            (identical(other.myReview, myReview) ||
+                other.myReview == myReview));
   }
 
   @override
@@ -5516,7 +5983,10 @@ class _$CompanyStateImpl implements _CompanyState {
         myCompany,
         userCompany,
         const DeepCollectionEquality().hash(_companyReviews),
-        reviewsLoading
+        reviewsLoading,
+        companyAverageRating,
+        companyTotalReviews,
+        myReview
       ]);
 
   @JsonKey(ignore: true)
@@ -5551,7 +6021,10 @@ abstract class _CompanyState implements CompanyState {
       final MyCompanyResponseModel? myCompany,
       final MyCompanyResponseModel? userCompany,
       final List<CompanyReviewModel> companyReviews,
-      final bool reviewsLoading}) = _$CompanyStateImpl;
+      final bool reviewsLoading,
+      final double companyAverageRating,
+      final int companyTotalReviews,
+      final CompanyReviewModel? myReview}) = _$CompanyStateImpl;
 
   @override
   String get companyName;
@@ -5601,6 +6074,12 @@ abstract class _CompanyState implements CompanyState {
   List<CompanyReviewModel> get companyReviews;
   @override
   bool get reviewsLoading;
+  @override
+  double get companyAverageRating;
+  @override
+  int get companyTotalReviews;
+  @override
+  CompanyReviewModel? get myReview;
   @override
   @JsonKey(ignore: true)
   _$$CompanyStateImplCopyWith<_$CompanyStateImpl> get copyWith =>

@@ -23,6 +23,8 @@ import '../bloc/sales_bloc.dart';
 
 import 'widgets/static_location_map_view.dart';
 import '../../company/bloc/company_bloc.dart';
+import '../../company/models/company_review_model.dart';
+import '../../company/models/my_company_response_model.dart';
 import '../../company/presentation/my_company.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../utils/common_widgets/logo_placeholder.dart';
@@ -1271,6 +1273,24 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
         final company = companyState.userCompany;
         final bool hasCompany = company != null;
 
+        if (hasCompany && company.id != null) {
+          if (companyState.companyReviews.isEmpty &&
+              !companyState.reviewsLoading) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              context.read<CompanyBloc>().add(
+                    CompanyEvent.getCompanyReviews(companyId: company.id!),
+                  );
+            });
+          }
+        }
+
+        final double avgRating = companyState.companyAverageRating > 0
+            ? companyState.companyAverageRating
+            : (company?.averageRating ?? 0.0);
+        final int totalReviews = companyState.companyTotalReviews > 0
+            ? companyState.companyTotalReviews
+            : (company?.totalReviews ?? companyState.companyReviews.length);
+
         final String? imageUrl = hasCompany
             ? company.imageUrl
             : sale.owner?.profilepic;
@@ -1384,18 +1404,17 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  (company.averageRating ?? 0.0).toStringAsFixed(1),
+                                  avgRating.toStringAsFixed(1),
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.black87,
                                   ),
                                 ),
-                                if (company.totalReviews != null &&
-                                    company.totalReviews! > 0) ...[
+                                if (totalReviews > 0) ...[
                                   const SizedBox(width: 4),
                                   Text(
-                                    '(${company.totalReviews})',
+                                    '($totalReviews)',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: Colors.grey[600],
@@ -1417,6 +1436,35 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                 ),
               ),
             ),
+            if (hasCompany && company.id != null) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    _showCompanyReviewsBottomSheet(
+                      context,
+                      company,
+                      companyState,
+                    );
+                  },
+                  icon: const Icon(Icons.star_rate_rounded, size: 18),
+                  label: Text(
+                    companyState.myReview != null
+                        ? 'View Reviews & Edit Your Rating'
+                        : 'View Reviews & Rate Company',
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Theme.of(context).primaryColor,
+                    side: BorderSide(color: Theme.of(context).primaryColor),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         );
       },
@@ -1581,5 +1629,292 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
       return 'Total Project Area';
     }
     return 'Total Built-up Area';
+  }
+
+  void _showCompanyReviewsBottomSheet(
+    BuildContext context,
+    MyCompanyResponseModel company,
+    CompanyState companyState,
+  ) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => DraggableScrollableSheet(
+        initialChildSize: 0.7,
+        minChildSize: 0.5,
+        maxChildSize: 0.95,
+        expand: false,
+        builder: (context, scrollController) => Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '${company.companyName ?? 'Company'} Reviews',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _showWriteReviewDialog(company.id!, companyState.myReview);
+                    },
+                    icon: Icon(
+                      companyState.myReview != null ? Icons.edit : Icons.star,
+                      size: 16,
+                    ),
+                    label: Text(
+                      companyState.myReview != null
+                          ? 'Edit Review'
+                          : 'Write Review',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: companyState.companyReviews.isEmpty
+                    ? const Center(
+                        child: Text(
+                          'No reviews yet. Be the first to review!',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      )
+                    : ListView.separated(
+                        controller: scrollController,
+                        itemCount: companyState.companyReviews.length,
+                        separatorBuilder: (_, __) => const Divider(height: 16),
+                        itemBuilder: (context, index) {
+                          final rev = companyState.companyReviews[index];
+                          final isMyRev = companyState.myReview != null &&
+                              rev.id == companyState.myReview!.id;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 14,
+                                    backgroundColor: Theme.of(context)
+                                        .primaryColor
+                                        .withValues(alpha: 0.1),
+                                    child: Text(
+                                      (rev.userName?.isNotEmpty == true
+                                              ? rev.userName![0]
+                                              : '?')
+                                          .toUpperCase(),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        color: Theme.of(context).primaryColor,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      rev.userName ?? 'Anonymous User',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                  Row(
+                                    children: List.generate(
+                                      5,
+                                      (i) => Icon(
+                                        i < (rev.rating ?? 0)
+                                            ? Icons.star_rounded
+                                            : Icons.star_outline_rounded,
+                                        size: 14,
+                                        color: Colors.amber[700],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              if (rev.reviewText?.isNotEmpty == true) ...[
+                                const SizedBox(height: 6),
+                                Text(
+                                  rev.reviewText!,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[800],
+                                    height: 1.3,
+                                  ),
+                                ),
+                              ],
+                              if (isMyRev) ...[
+                                const SizedBox(height: 6),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    TextButton.icon(
+                                      onPressed: () {
+                                        Navigator.pop(ctx);
+                                        _showWriteReviewDialog(
+                                          company.id!,
+                                          companyState.myReview,
+                                        );
+                                      },
+                                      icon: const Icon(Icons.edit, size: 14),
+                                      label: const Text('Edit'),
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: Colors.blue,
+                                        padding: EdgeInsets.zero,
+                                        minimumSize: Size.zero,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    TextButton.icon(
+                                      onPressed: () {
+                                        Navigator.pop(ctx);
+                                        context.read<CompanyBloc>().add(
+                                              CompanyEvent.deleteCompanyReview(
+                                                companyId: company.id!,
+                                                reviewId: companyState
+                                                    .myReview!.id!,
+                                              ),
+                                            );
+                                      },
+                                      icon: const Icon(Icons.delete, size: 14),
+                                      label: const Text('Delete'),
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: Colors.red,
+                                        padding: EdgeInsets.zero,
+                                        minimumSize: Size.zero,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showWriteReviewDialog(
+    String companyId,
+    CompanyReviewModel? existingReview,
+  ) {
+    int selectedRating = existingReview?.rating ?? 5;
+    final reviewTextController = TextEditingController(
+      text: existingReview?.reviewText ?? '',
+    );
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setModalState) {
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+              top: 20,
+              left: 20,
+              right: 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  existingReview != null
+                      ? 'Edit Your Review'
+                      : 'Rate & Review Company',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(
+                      5,
+                      (index) => IconButton(
+                        icon: Icon(
+                          index < selectedRating
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
+                          color: Colors.amber[700],
+                          size: 36,
+                        ),
+                        onPressed: () {
+                          setModalState(() {
+                            selectedRating = index + 1;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: reviewTextController,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    hintText:
+                        'Write your feedback or review about this builder/company...',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      context.read<CompanyBloc>().add(
+                            CompanyEvent.submitCompanyReview(
+                              companyId: companyId,
+                              rating: selectedRating,
+                              reviewText: reviewTextController.text.trim(),
+                            ),
+                          );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).primaryColor,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Text(
+                      existingReview != null
+                          ? 'Update Review'
+                          : 'Submit Review',
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 }
