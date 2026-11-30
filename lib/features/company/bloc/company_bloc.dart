@@ -432,8 +432,10 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
         state.copyWith(
           reviewsLoading: false,
           companyReviews: resultMap['reviews'] as List<CompanyReviewModel>,
-          companyAverageRating: resultMap['average_rating'] as double,
-          companyTotalReviews: resultMap['total_reviews'] as int,
+          companyAverageRating:
+              (resultMap['average_rating'] as num?)?.toDouble() ?? 0.0,
+          companyTotalReviews:
+              (resultMap['total_reviews'] as num?)?.toInt() ?? 0,
           myReview: resultMap['my_review'] as CompanyReviewModel?,
         ),
       ),

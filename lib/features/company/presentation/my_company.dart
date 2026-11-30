@@ -1091,8 +1091,12 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
     return BlocBuilder<CompanyBloc, CompanyState>(
       builder: (context, state) {
         final reviews = state.companyReviews;
-        final double avgRating = company.averageRating ?? 0.0;
-        final int totalReviews = company.totalReviews ?? reviews.length;
+        final double avgRating = state.companyAverageRating > 0
+            ? state.companyAverageRating
+            : (company.averageRating ?? 0.0);
+        final int totalReviews = state.companyTotalReviews > 0
+            ? state.companyTotalReviews
+            : (company.totalReviews ?? reviews.length);
 
         return Container(
           width: double.infinity,
@@ -1117,7 +1121,7 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                       ),
                       const SizedBox(width: 8),
                       const Text(
-                        'Company Reviews',
+                        'Reviews & Ratings',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,

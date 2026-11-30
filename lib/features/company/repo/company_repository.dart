@@ -304,39 +304,44 @@ class CompanyRepositoryImpl implements CompanyRepository {
       CompanyReviewModel? myReview;
 
       if (right is Map<String, dynamic>) {
-        if (right.containsKey('data') && right['data'] is Map) {
-          final dataMap = right['data'] as Map<String, dynamic>;
-          avgRating = (dataMap['average_rating'] as num?)?.toDouble() ?? 0.0;
-          totalReviews = (dataMap['total_reviews'] as num?)?.toInt() ?? 0;
-          if (dataMap.containsKey('reviews')) {
-            reviewsData = dataMap['reviews'];
-          }
-          if (dataMap.containsKey('my_review') &&
-              dataMap['my_review'] != null) {
-            myReview = CompanyReviewModel.fromJson(
-              dataMap['my_review'] as Map<String, dynamic>,
-            );
-          }
+        final Map<String, dynamic> dataMap =
+            (right.containsKey('data') && right['data'] is Map)
+                ? right['data'] as Map<String, dynamic>
+                : right;
+
+        final rawAvg = dataMap['average_rating'] ?? dataMap['avg_rating'];
+        if (rawAvg is num) {
+          avgRating = rawAvg.toDouble();
+        } else if (rawAvg is String) {
+          avgRating = double.tryParse(rawAvg) ?? 0.0;
+        }
+
+        final rawTotal = dataMap['total_reviews'] ?? dataMap['total'];
+        if (rawTotal is num) {
+          totalReviews = rawTotal.toInt();
+        } else if (rawTotal is String) {
+          totalReviews = int.tryParse(rawTotal) ?? 0;
+        }
+
+        if (dataMap.containsKey('reviews')) {
+          reviewsData = dataMap['reviews'];
         } else if (right.containsKey('reviews')) {
           reviewsData = right['reviews'];
-          avgRating = (right['average_rating'] as num?)?.toDouble() ?? 0.0;
-          totalReviews = (right['total_reviews'] as num?)?.toInt() ?? 0;
-          if (right.containsKey('my_review') && right['my_review'] != null) {
-            myReview = CompanyReviewModel.fromJson(
-              right['my_review'] as Map<String, dynamic>,
-            );
-          }
+        }
+
+        if (dataMap.containsKey('my_review') &&
+            dataMap['my_review'] != null) {
+          myReview = CompanyReviewModel.fromJson(
+            dataMap['my_review'] as Map<String, dynamic>,
+          );
+        } else if (right.containsKey('my_review') &&
+            right['my_review'] != null) {
+          myReview = CompanyReviewModel.fromJson(
+            right['my_review'] as Map<String, dynamic>,
+          );
         }
       } else if (right is List) {
         reviewsData = right;
-        totalReviews = reviewsData.length;
-        if (totalReviews > 0) {
-          double sum = 0;
-          for (var r in reviewsData) {
-            sum += (r['rating'] as num?)?.toDouble() ?? 0.0;
-          }
-          avgRating = sum / totalReviews;
-        }
       }
 
       final list = (reviewsData is List)
@@ -346,6 +351,18 @@ class CompanyRepositoryImpl implements CompanyRepository {
               )
               .toList()
           : <CompanyReviewModel>[];
+
+      if (totalReviews <= 0) {
+        totalReviews = list.length;
+      }
+
+      if (avgRating <= 0 && list.isNotEmpty) {
+        double sum = 0;
+        for (var r in list) {
+          sum += (r.rating ?? 0).toDouble();
+        }
+        avgRating = sum / list.length;
+      }
 
       return Right({
         'reviews': list,
