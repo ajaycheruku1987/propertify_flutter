@@ -11,6 +11,7 @@ class CompanyState with _$CompanyState {
     @Default('') String facebookUrl,
     @Default('') String instagramUrl,
     @Default('') String twitterUrl,
+    @Default('') String youtubeUrl,
     @Default('') String address,
     @Default('') String city,
     @Default('') String state,

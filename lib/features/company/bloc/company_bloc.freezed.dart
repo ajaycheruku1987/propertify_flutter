@@ -33,7 +33,21 @@ mixin _$CompanyEvent {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -61,7 +75,21 @@ mixin _$CompanyEvent {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -88,7 +116,21 @@ mixin _$CompanyEvent {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -250,7 +292,21 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -281,7 +337,21 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -311,7 +381,21 @@ class _$CompanyStartedImpl implements _CompanyStarted {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -475,7 +559,21 @@ class _$ResetStateImpl implements _ResetState {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -506,7 +604,21 @@ class _$ResetStateImpl implements _ResetState {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -536,7 +648,21 @@ class _$ResetStateImpl implements _ResetState {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -728,7 +854,21 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -759,7 +899,21 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -789,7 +943,21 @@ class _$CompanyNameChangedImpl implements _CompanyNameChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -987,7 +1155,21 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -1018,7 +1200,21 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1048,7 +1244,21 @@ class _$CategoryChangedImpl implements _CategoryChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1246,7 +1456,21 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -1277,7 +1501,21 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1307,7 +1545,21 @@ class _$AboutCompanyChangedImpl implements _AboutCompanyChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1508,7 +1760,21 @@ class _$SocialMediaPlatformSelectedImpl
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -1539,7 +1805,21 @@ class _$SocialMediaPlatformSelectedImpl
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1569,7 +1849,21 @@ class _$SocialMediaPlatformSelectedImpl
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1777,7 +2071,21 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -1808,7 +2116,21 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -1838,7 +2160,21 @@ class _$SocialMediaUrlChangedImpl implements _SocialMediaUrlChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2082,7 +2418,21 @@ class _$AddressChangedImpl implements _AddressChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -2113,7 +2463,21 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2143,7 +2507,21 @@ class _$AddressChangedImpl implements _AddressChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2349,7 +2727,21 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -2380,7 +2772,21 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2410,7 +2816,21 @@ class _$GstNumberChangedImpl implements _GstNumberChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2606,7 +3026,21 @@ class _$ImageChangedImpl implements _ImageChanged {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -2637,7 +3071,21 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2667,7 +3115,21 @@ class _$ImageChangedImpl implements _ImageChanged {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2837,7 +3299,21 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -2868,7 +3344,21 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -2898,7 +3388,21 @@ class _$ValidateAndProceedImpl implements _ValidateAndProceed {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3062,7 +3566,21 @@ class _$CreateCompanyImpl implements _CreateCompany {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -3093,7 +3611,21 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3123,7 +3655,21 @@ class _$CreateCompanyImpl implements _CreateCompany {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3240,7 +3786,20 @@ abstract class _$$UpdateCompanyImplCopyWith<$Res> {
           _$UpdateCompanyImpl value, $Res Function(_$UpdateCompanyImpl) then) =
       __$$UpdateCompanyImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String companyId});
+  $Res call(
+      {String companyId,
+      String? companyName,
+      String? category,
+      String? aboutCompany,
+      String? websiteUrl,
+      String? facebookUrl,
+      String? instagramUrl,
+      String? twitterUrl,
+      String? youtubeUrl,
+      String? address,
+      String? city,
+      String? state,
+      String? gstNumber});
 }
 
 /// @nodoc
@@ -3255,12 +3814,72 @@ class __$$UpdateCompanyImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? companyId = null,
+    Object? companyName = freezed,
+    Object? category = freezed,
+    Object? aboutCompany = freezed,
+    Object? websiteUrl = freezed,
+    Object? facebookUrl = freezed,
+    Object? instagramUrl = freezed,
+    Object? twitterUrl = freezed,
+    Object? youtubeUrl = freezed,
+    Object? address = freezed,
+    Object? city = freezed,
+    Object? state = freezed,
+    Object? gstNumber = freezed,
   }) {
     return _then(_$UpdateCompanyImpl(
       companyId: null == companyId
           ? _value.companyId
           : companyId // ignore: cast_nullable_to_non_nullable
               as String,
+      companyName: freezed == companyName
+          ? _value.companyName
+          : companyName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      category: freezed == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String?,
+      aboutCompany: freezed == aboutCompany
+          ? _value.aboutCompany
+          : aboutCompany // ignore: cast_nullable_to_non_nullable
+              as String?,
+      websiteUrl: freezed == websiteUrl
+          ? _value.websiteUrl
+          : websiteUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      facebookUrl: freezed == facebookUrl
+          ? _value.facebookUrl
+          : facebookUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      instagramUrl: freezed == instagramUrl
+          ? _value.instagramUrl
+          : instagramUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      twitterUrl: freezed == twitterUrl
+          ? _value.twitterUrl
+          : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      youtubeUrl: freezed == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      city: freezed == city
+          ? _value.city
+          : city // ignore: cast_nullable_to_non_nullable
+              as String?,
+      state: freezed == state
+          ? _value.state
+          : state // ignore: cast_nullable_to_non_nullable
+              as String?,
+      gstNumber: freezed == gstNumber
+          ? _value.gstNumber
+          : gstNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -3268,14 +3887,51 @@ class __$$UpdateCompanyImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$UpdateCompanyImpl implements _UpdateCompany {
-  const _$UpdateCompanyImpl({required this.companyId});
+  const _$UpdateCompanyImpl(
+      {required this.companyId,
+      this.companyName,
+      this.category,
+      this.aboutCompany,
+      this.websiteUrl,
+      this.facebookUrl,
+      this.instagramUrl,
+      this.twitterUrl,
+      this.youtubeUrl,
+      this.address,
+      this.city,
+      this.state,
+      this.gstNumber});
 
   @override
   final String companyId;
+  @override
+  final String? companyName;
+  @override
+  final String? category;
+  @override
+  final String? aboutCompany;
+  @override
+  final String? websiteUrl;
+  @override
+  final String? facebookUrl;
+  @override
+  final String? instagramUrl;
+  @override
+  final String? twitterUrl;
+  @override
+  final String? youtubeUrl;
+  @override
+  final String? address;
+  @override
+  final String? city;
+  @override
+  final String? state;
+  @override
+  final String? gstNumber;
 
   @override
   String toString() {
-    return 'CompanyEvent.updateCompany(companyId: $companyId)';
+    return 'CompanyEvent.updateCompany(companyId: $companyId, companyName: $companyName, category: $category, aboutCompany: $aboutCompany, websiteUrl: $websiteUrl, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, youtubeUrl: $youtubeUrl, address: $address, city: $city, state: $state, gstNumber: $gstNumber)';
   }
 
   @override
@@ -3284,11 +3940,46 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
         (other.runtimeType == runtimeType &&
             other is _$UpdateCompanyImpl &&
             (identical(other.companyId, companyId) ||
-                other.companyId == companyId));
+                other.companyId == companyId) &&
+            (identical(other.companyName, companyName) ||
+                other.companyName == companyName) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.aboutCompany, aboutCompany) ||
+                other.aboutCompany == aboutCompany) &&
+            (identical(other.websiteUrl, websiteUrl) ||
+                other.websiteUrl == websiteUrl) &&
+            (identical(other.facebookUrl, facebookUrl) ||
+                other.facebookUrl == facebookUrl) &&
+            (identical(other.instagramUrl, instagramUrl) ||
+                other.instagramUrl == instagramUrl) &&
+            (identical(other.twitterUrl, twitterUrl) ||
+                other.twitterUrl == twitterUrl) &&
+            (identical(other.youtubeUrl, youtubeUrl) ||
+                other.youtubeUrl == youtubeUrl) &&
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.city, city) || other.city == city) &&
+            (identical(other.state, state) || other.state == state) &&
+            (identical(other.gstNumber, gstNumber) ||
+                other.gstNumber == gstNumber));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, companyId);
+  int get hashCode => Object.hash(
+      runtimeType,
+      companyId,
+      companyName,
+      category,
+      aboutCompany,
+      websiteUrl,
+      facebookUrl,
+      instagramUrl,
+      twitterUrl,
+      youtubeUrl,
+      address,
+      city,
+      state,
+      gstNumber);
 
   @JsonKey(ignore: true)
   @override
@@ -3314,7 +4005,21 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -3325,7 +4030,20 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     required TResult Function(String companyId, String reviewId)
         deleteCompanyReview,
   }) {
-    return updateCompany(companyId);
+    return updateCompany(
+        companyId,
+        companyName,
+        category,
+        aboutCompany,
+        websiteUrl,
+        facebookUrl,
+        instagramUrl,
+        twitterUrl,
+        youtubeUrl,
+        address,
+        city,
+        state,
+        gstNumber);
   }
 
   @override
@@ -3345,7 +4063,21 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3355,7 +4087,20 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
         submitCompanyReview,
     TResult? Function(String companyId, String reviewId)? deleteCompanyReview,
   }) {
-    return updateCompany?.call(companyId);
+    return updateCompany?.call(
+        companyId,
+        companyName,
+        category,
+        aboutCompany,
+        websiteUrl,
+        facebookUrl,
+        instagramUrl,
+        twitterUrl,
+        youtubeUrl,
+        address,
+        city,
+        state,
+        gstNumber);
   }
 
   @override
@@ -3375,7 +4120,21 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3387,7 +4146,20 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
     required TResult orElse(),
   }) {
     if (updateCompany != null) {
-      return updateCompany(companyId);
+      return updateCompany(
+          companyId,
+          companyName,
+          category,
+          aboutCompany,
+          websiteUrl,
+          facebookUrl,
+          instagramUrl,
+          twitterUrl,
+          youtubeUrl,
+          address,
+          city,
+          state,
+          gstNumber);
     }
     return orElse();
   }
@@ -3483,10 +4255,34 @@ class _$UpdateCompanyImpl implements _UpdateCompany {
 }
 
 abstract class _UpdateCompany implements CompanyEvent {
-  const factory _UpdateCompany({required final String companyId}) =
-      _$UpdateCompanyImpl;
+  const factory _UpdateCompany(
+      {required final String companyId,
+      final String? companyName,
+      final String? category,
+      final String? aboutCompany,
+      final String? websiteUrl,
+      final String? facebookUrl,
+      final String? instagramUrl,
+      final String? twitterUrl,
+      final String? youtubeUrl,
+      final String? address,
+      final String? city,
+      final String? state,
+      final String? gstNumber}) = _$UpdateCompanyImpl;
 
   String get companyId;
+  String? get companyName;
+  String? get category;
+  String? get aboutCompany;
+  String? get websiteUrl;
+  String? get facebookUrl;
+  String? get instagramUrl;
+  String? get twitterUrl;
+  String? get youtubeUrl;
+  String? get address;
+  String? get city;
+  String? get state;
+  String? get gstNumber;
   @JsonKey(ignore: true)
   _$$UpdateCompanyImplCopyWith<_$UpdateCompanyImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -3545,7 +4341,21 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -3576,7 +4386,21 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3606,7 +4430,21 @@ class _$GetMyCompanyImpl implements _GetMyCompany {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3797,7 +4635,21 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -3828,7 +4680,21 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -3858,7 +4724,21 @@ class _$GetUserCompanyImpl implements _GetUserCompany {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4065,7 +4945,21 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -4096,7 +4990,21 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4126,7 +5034,21 @@ class _$InitializeForEditImpl implements _InitializeForEdit {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4324,7 +5246,21 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -4355,7 +5291,21 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4385,7 +5335,21 @@ class _$DeleteCompanyImpl implements _DeleteCompany {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4583,7 +5547,21 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -4614,7 +5592,21 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4644,7 +5636,21 @@ class _$GetCompanyReviewsImpl implements _GetCompanyReviews {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4862,7 +5868,21 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -4893,7 +5913,21 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -4923,7 +5957,21 @@ class _$SubmitCompanyReviewImpl implements _SubmitCompanyReview {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -5135,7 +6183,21 @@ class _$DeleteCompanyReviewImpl implements _DeleteCompanyReview {
     required TResult Function(XFile? image) imageChanged,
     required TResult Function() validateAndProceed,
     required TResult Function() createCompany,
-    required TResult Function(String companyId) updateCompany,
+    required TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)
+        updateCompany,
     required TResult Function() getMyCompany,
     required TResult Function(String userId) getUserCompany,
     required TResult Function(MyCompanyResponseModel company) initializeForEdit,
@@ -5166,7 +6228,21 @@ class _$DeleteCompanyReviewImpl implements _DeleteCompanyReview {
     TResult? Function(XFile? image)? imageChanged,
     TResult? Function()? validateAndProceed,
     TResult? Function()? createCompany,
-    TResult? Function(String companyId)? updateCompany,
+    TResult? Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult? Function()? getMyCompany,
     TResult? Function(String userId)? getUserCompany,
     TResult? Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -5196,7 +6272,21 @@ class _$DeleteCompanyReviewImpl implements _DeleteCompanyReview {
     TResult Function(XFile? image)? imageChanged,
     TResult Function()? validateAndProceed,
     TResult Function()? createCompany,
-    TResult Function(String companyId)? updateCompany,
+    TResult Function(
+            String companyId,
+            String? companyName,
+            String? category,
+            String? aboutCompany,
+            String? websiteUrl,
+            String? facebookUrl,
+            String? instagramUrl,
+            String? twitterUrl,
+            String? youtubeUrl,
+            String? address,
+            String? city,
+            String? state,
+            String? gstNumber)?
+        updateCompany,
     TResult Function()? getMyCompany,
     TResult Function(String userId)? getUserCompany,
     TResult Function(MyCompanyResponseModel company)? initializeForEdit,
@@ -5325,6 +6415,7 @@ mixin _$CompanyState {
   String get facebookUrl => throw _privateConstructorUsedError;
   String get instagramUrl => throw _privateConstructorUsedError;
   String get twitterUrl => throw _privateConstructorUsedError;
+  String get youtubeUrl => throw _privateConstructorUsedError;
   String get address => throw _privateConstructorUsedError;
   String get city => throw _privateConstructorUsedError;
   String get state => throw _privateConstructorUsedError;
@@ -5367,6 +6458,7 @@ abstract class $CompanyStateCopyWith<$Res> {
       String facebookUrl,
       String instagramUrl,
       String twitterUrl,
+      String youtubeUrl,
       String address,
       String city,
       String state,
@@ -5413,6 +6505,7 @@ class _$CompanyStateCopyWithImpl<$Res, $Val extends CompanyState>
     Object? facebookUrl = null,
     Object? instagramUrl = null,
     Object? twitterUrl = null,
+    Object? youtubeUrl = null,
     Object? address = null,
     Object? city = null,
     Object? state = null,
@@ -5465,6 +6558,10 @@ class _$CompanyStateCopyWithImpl<$Res, $Val extends CompanyState>
       twitterUrl: null == twitterUrl
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+      youtubeUrl: null == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
               as String,
       address: null == address
           ? _value.address
@@ -5600,6 +6697,7 @@ abstract class _$$CompanyStateImplCopyWith<$Res>
       String facebookUrl,
       String instagramUrl,
       String twitterUrl,
+      String youtubeUrl,
       String address,
       String city,
       String state,
@@ -5647,6 +6745,7 @@ class __$$CompanyStateImplCopyWithImpl<$Res>
     Object? facebookUrl = null,
     Object? instagramUrl = null,
     Object? twitterUrl = null,
+    Object? youtubeUrl = null,
     Object? address = null,
     Object? city = null,
     Object? state = null,
@@ -5699,6 +6798,10 @@ class __$$CompanyStateImplCopyWithImpl<$Res>
       twitterUrl: null == twitterUrl
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+      youtubeUrl: null == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
               as String,
       address: null == address
           ? _value.address
@@ -5792,6 +6895,7 @@ class _$CompanyStateImpl implements _CompanyState {
       this.facebookUrl = '',
       this.instagramUrl = '',
       this.twitterUrl = '',
+      this.youtubeUrl = '',
       this.address = '',
       this.city = '',
       this.state = '',
@@ -5837,6 +6941,9 @@ class _$CompanyStateImpl implements _CompanyState {
   @override
   @JsonKey()
   final String twitterUrl;
+  @override
+  @JsonKey()
+  final String youtubeUrl;
   @override
   @JsonKey()
   final String address;
@@ -5895,7 +7002,7 @@ class _$CompanyStateImpl implements _CompanyState {
 
   @override
   String toString() {
-    return 'CompanyState(companyName: $companyName, selectedCategory: $selectedCategory, aboutCompany: $aboutCompany, selectedSocialMediaPlatform: $selectedSocialMediaPlatform, websiteUrl: $websiteUrl, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, address: $address, city: $city, state: $state, gstNumber: $gstNumber, selectedImage: $selectedImage, latitude: $latitude, longitude: $longitude, isLoading: $isLoading, errorMessage: $errorMessage, isValid: $isValid, isSuccess: $isSuccess, createCompanyResponse: $createCompanyResponse, myCompany: $myCompany, userCompany: $userCompany, companyReviews: $companyReviews, reviewsLoading: $reviewsLoading, companyAverageRating: $companyAverageRating, companyTotalReviews: $companyTotalReviews, myReview: $myReview)';
+    return 'CompanyState(companyName: $companyName, selectedCategory: $selectedCategory, aboutCompany: $aboutCompany, selectedSocialMediaPlatform: $selectedSocialMediaPlatform, websiteUrl: $websiteUrl, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, youtubeUrl: $youtubeUrl, address: $address, city: $city, state: $state, gstNumber: $gstNumber, selectedImage: $selectedImage, latitude: $latitude, longitude: $longitude, isLoading: $isLoading, errorMessage: $errorMessage, isValid: $isValid, isSuccess: $isSuccess, createCompanyResponse: $createCompanyResponse, myCompany: $myCompany, userCompany: $userCompany, companyReviews: $companyReviews, reviewsLoading: $reviewsLoading, companyAverageRating: $companyAverageRating, companyTotalReviews: $companyTotalReviews, myReview: $myReview)';
   }
 
   @override
@@ -5921,6 +7028,8 @@ class _$CompanyStateImpl implements _CompanyState {
                 other.instagramUrl == instagramUrl) &&
             (identical(other.twitterUrl, twitterUrl) ||
                 other.twitterUrl == twitterUrl) &&
+            (identical(other.youtubeUrl, youtubeUrl) ||
+                other.youtubeUrl == youtubeUrl) &&
             (identical(other.address, address) || other.address == address) &&
             (identical(other.city, city) || other.city == city) &&
             (identical(other.state, state) || other.state == state) &&
@@ -5968,6 +7077,7 @@ class _$CompanyStateImpl implements _CompanyState {
         facebookUrl,
         instagramUrl,
         twitterUrl,
+        youtubeUrl,
         address,
         city,
         state,
@@ -6006,6 +7116,7 @@ abstract class _CompanyState implements CompanyState {
       final String facebookUrl,
       final String instagramUrl,
       final String twitterUrl,
+      final String youtubeUrl,
       final String address,
       final String city,
       final String state,
@@ -6042,6 +7153,8 @@ abstract class _CompanyState implements CompanyState {
   String get instagramUrl;
   @override
   String get twitterUrl;
+  @override
+  String get youtubeUrl;
   @override
   String get address;
   @override

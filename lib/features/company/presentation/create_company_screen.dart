@@ -39,6 +39,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
   final TextEditingController _facebookController = TextEditingController();
   final TextEditingController _instagramController = TextEditingController();
   final TextEditingController _twitterController = TextEditingController();
+  final TextEditingController _youtubeController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _stateController = TextEditingController();
@@ -64,6 +65,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
       _facebookController.text = company.facebookUrl ?? '';
       _instagramController.text = company.instagramUrl ?? '';
       _twitterController.text = company.twitterUrl ?? '';
+      _youtubeController.text = company.youtubeUrl ?? '';
       _addressController.text = company.address ?? '';
       _cityController.text = company.city ?? '';
       _stateController.text = company.state ?? '';
@@ -89,6 +91,7 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
     _facebookController.dispose();
     _instagramController.dispose();
     _twitterController.dispose();
+    _youtubeController.dispose();
     _addressController.dispose();
     _cityController.dispose();
     _stateController.dispose();
@@ -176,10 +179,35 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
           ),
         );
       }
+      if (_youtubeController.text.isNotEmpty) {
+        bloc.add(
+          CompanyEvent.socialMediaUrlChanged(
+            platform: 'YouTube',
+            url: _youtubeController.text,
+          ),
+        );
+      }
 
       // Dispatch Create or Update Company event
       if (widget.company != null) {
-        bloc.add(CompanyEvent.updateCompany(companyId: widget.company!.id!));
+        bloc.add(
+          CompanyEvent.updateCompany(
+            companyId: widget.company!.id!,
+            companyName: _companyNameController.text,
+            category: _selectedCategory,
+            aboutCompany: _aboutCompanyController.text,
+            websiteUrl: _websiteController.text,
+            facebookUrl: _facebookController.text,
+            instagramUrl: _instagramController.text,
+            twitterUrl: _twitterController.text,
+            youtubeUrl: _youtubeController.text,
+            address: _addressController.text.isNotEmpty
+                ? _addressController.text
+                : widget.company!.address,
+            city: _cityController.text,
+            state: _stateController.text,
+          ),
+        );
       } else {
         bloc.add(const CompanyEvent.createCompany());
       }
@@ -220,12 +248,11 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
 
           if (state.isSuccess) {
             if (widget.company != null) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) {
-                  CustomToast.showSuccessToast(
-                    msg: 'successfully updated',
-                  );
-                }
+              final router = GoRouter.of(context);
+              CustomToast.showSuccessToast(
+                msg: 'successfully updated',
+              ).then((_) {
+                router.pop();
               });
             } else if (state.createCompanyResponse != null) {
               setState(() {
@@ -421,6 +448,14 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       label: 'Website',
                       hintText: 'Enter website URL',
                       keyboardType: TextInputType.url,
+                      onChanged: (val) {
+                        context.read<CompanyBloc>().add(
+                              CompanyEvent.socialMediaUrlChanged(
+                                platform: 'Website',
+                                url: val,
+                              ),
+                            );
+                      },
                     ),
 
                     const SizedBox(height: 16),
@@ -431,6 +466,14 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       label: 'Facebook',
                       hintText: 'Enter Facebook URL',
                       keyboardType: TextInputType.url,
+                      onChanged: (val) {
+                        context.read<CompanyBloc>().add(
+                              CompanyEvent.socialMediaUrlChanged(
+                                platform: 'Facebook',
+                                url: val,
+                              ),
+                            );
+                      },
                     ),
 
                     const SizedBox(height: 16),
@@ -441,6 +484,14 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       label: 'Instagram',
                       hintText: 'Enter Instagram URL',
                       keyboardType: TextInputType.url,
+                      onChanged: (val) {
+                        context.read<CompanyBloc>().add(
+                              CompanyEvent.socialMediaUrlChanged(
+                                platform: 'Instagram',
+                                url: val,
+                              ),
+                            );
+                      },
                     ),
 
                     const SizedBox(height: 30),
@@ -451,6 +502,32 @@ class _CreateCompanyScreenState extends State<CreateCompanyScreen> {
                       label: 'Twitter',
                       hintText: 'Enter Twitter URL',
                       keyboardType: TextInputType.url,
+                      onChanged: (val) {
+                        context.read<CompanyBloc>().add(
+                              CompanyEvent.socialMediaUrlChanged(
+                                platform: 'Twitter',
+                                url: val,
+                              ),
+                            );
+                      },
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // YouTube URL
+                    CommonTextFormField(
+                      controller: _youtubeController,
+                      label: 'YouTube',
+                      hintText: 'Enter YouTube URL',
+                      keyboardType: TextInputType.url,
+                      onChanged: (val) {
+                        context.read<CompanyBloc>().add(
+                              CompanyEvent.socialMediaUrlChanged(
+                                platform: 'YouTube',
+                                url: val,
+                              ),
+                            );
+                      },
                     ),
 
                     const SizedBox(height: 40),

@@ -18,6 +18,7 @@ class CreateCompanyResponse with _$CreateCompanyResponse {
     @JsonKey(name: 'facebook_url') String? facebookUrl,
     @JsonKey(name: 'instagram_url') String? instagramUrl,
     @JsonKey(name: 'twitter_url') String? twitterUrl,
+    @JsonKey(name: 'youtube_url') String? youtubeUrl,
     @JsonKey(name: 'website_url') String? websiteUrl,
     @JsonKey(name: 'image_url') String? imageUrl,
     @JsonKey(name: 'created_at') String? createdAt,

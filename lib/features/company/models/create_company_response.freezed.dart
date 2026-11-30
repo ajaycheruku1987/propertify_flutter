@@ -45,6 +45,8 @@ mixin _$CreateCompanyResponse {
   String? get instagramUrl => throw _privateConstructorUsedError;
   @JsonKey(name: 'twitter_url')
   String? get twitterUrl => throw _privateConstructorUsedError;
+  @JsonKey(name: 'youtube_url')
+  String? get youtubeUrl => throw _privateConstructorUsedError;
   @JsonKey(name: 'website_url')
   String? get websiteUrl => throw _privateConstructorUsedError;
   @JsonKey(name: 'image_url')
@@ -81,6 +83,7 @@ abstract class $CreateCompanyResponseCopyWith<$Res> {
       @JsonKey(name: 'facebook_url') String? facebookUrl,
       @JsonKey(name: 'instagram_url') String? instagramUrl,
       @JsonKey(name: 'twitter_url') String? twitterUrl,
+      @JsonKey(name: 'youtube_url') String? youtubeUrl,
       @JsonKey(name: 'website_url') String? websiteUrl,
       @JsonKey(name: 'image_url') String? imageUrl,
       @JsonKey(name: 'created_at') String? createdAt,
@@ -116,6 +119,7 @@ class _$CreateCompanyResponseCopyWithImpl<$Res,
     Object? facebookUrl = freezed,
     Object? instagramUrl = freezed,
     Object? twitterUrl = freezed,
+    Object? youtubeUrl = freezed,
     Object? websiteUrl = freezed,
     Object? imageUrl = freezed,
     Object? createdAt = freezed,
@@ -170,6 +174,10 @@ class _$CreateCompanyResponseCopyWithImpl<$Res,
       twitterUrl: freezed == twitterUrl
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      youtubeUrl: freezed == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
               as String?,
       websiteUrl: freezed == websiteUrl
           ? _value.websiteUrl
@@ -229,6 +237,7 @@ abstract class _$$CreateCompanyResponseImplCopyWith<$Res>
       @JsonKey(name: 'facebook_url') String? facebookUrl,
       @JsonKey(name: 'instagram_url') String? instagramUrl,
       @JsonKey(name: 'twitter_url') String? twitterUrl,
+      @JsonKey(name: 'youtube_url') String? youtubeUrl,
       @JsonKey(name: 'website_url') String? websiteUrl,
       @JsonKey(name: 'image_url') String? imageUrl,
       @JsonKey(name: 'created_at') String? createdAt,
@@ -263,6 +272,7 @@ class __$$CreateCompanyResponseImplCopyWithImpl<$Res>
     Object? facebookUrl = freezed,
     Object? instagramUrl = freezed,
     Object? twitterUrl = freezed,
+    Object? youtubeUrl = freezed,
     Object? websiteUrl = freezed,
     Object? imageUrl = freezed,
     Object? createdAt = freezed,
@@ -318,6 +328,10 @@ class __$$CreateCompanyResponseImplCopyWithImpl<$Res>
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
               as String?,
+      youtubeUrl: freezed == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
       websiteUrl: freezed == websiteUrl
           ? _value.websiteUrl
           : websiteUrl // ignore: cast_nullable_to_non_nullable
@@ -358,6 +372,7 @@ class _$CreateCompanyResponseImpl implements _CreateCompanyResponse {
       @JsonKey(name: 'facebook_url') this.facebookUrl,
       @JsonKey(name: 'instagram_url') this.instagramUrl,
       @JsonKey(name: 'twitter_url') this.twitterUrl,
+      @JsonKey(name: 'youtube_url') this.youtubeUrl,
       @JsonKey(name: 'website_url') this.websiteUrl,
       @JsonKey(name: 'image_url') this.imageUrl,
       @JsonKey(name: 'created_at') this.createdAt,
@@ -404,6 +419,9 @@ class _$CreateCompanyResponseImpl implements _CreateCompanyResponse {
   @JsonKey(name: 'twitter_url')
   final String? twitterUrl;
   @override
+  @JsonKey(name: 'youtube_url')
+  final String? youtubeUrl;
+  @override
   @JsonKey(name: 'website_url')
   final String? websiteUrl;
   @override
@@ -421,7 +439,7 @@ class _$CreateCompanyResponseImpl implements _CreateCompanyResponse {
 
   @override
   String toString() {
-    return 'CreateCompanyResponse(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, createdAt: $createdAt, updatedAt: $updatedAt, owner: $owner)';
+    return 'CreateCompanyResponse(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, youtubeUrl: $youtubeUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, createdAt: $createdAt, updatedAt: $updatedAt, owner: $owner)';
   }
 
   @override
@@ -447,6 +465,8 @@ class _$CreateCompanyResponseImpl implements _CreateCompanyResponse {
                 other.instagramUrl == instagramUrl) &&
             (identical(other.twitterUrl, twitterUrl) ||
                 other.twitterUrl == twitterUrl) &&
+            (identical(other.youtubeUrl, youtubeUrl) ||
+                other.youtubeUrl == youtubeUrl) &&
             (identical(other.websiteUrl, websiteUrl) ||
                 other.websiteUrl == websiteUrl) &&
             (identical(other.imageUrl, imageUrl) ||
@@ -474,6 +494,7 @@ class _$CreateCompanyResponseImpl implements _CreateCompanyResponse {
       facebookUrl,
       instagramUrl,
       twitterUrl,
+      youtubeUrl,
       websiteUrl,
       imageUrl,
       createdAt,
@@ -509,6 +530,7 @@ abstract class _CreateCompanyResponse implements CreateCompanyResponse {
           @JsonKey(name: 'facebook_url') final String? facebookUrl,
           @JsonKey(name: 'instagram_url') final String? instagramUrl,
           @JsonKey(name: 'twitter_url') final String? twitterUrl,
+          @JsonKey(name: 'youtube_url') final String? youtubeUrl,
           @JsonKey(name: 'website_url') final String? websiteUrl,
           @JsonKey(name: 'image_url') final String? imageUrl,
           @JsonKey(name: 'created_at') final String? createdAt,
@@ -555,6 +577,9 @@ abstract class _CreateCompanyResponse implements CreateCompanyResponse {
   @override
   @JsonKey(name: 'twitter_url')
   String? get twitterUrl;
+  @override
+  @JsonKey(name: 'youtube_url')
+  String? get youtubeUrl;
   @override
   @JsonKey(name: 'website_url')
   String? get websiteUrl;

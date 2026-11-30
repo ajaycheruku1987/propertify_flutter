@@ -23,6 +23,7 @@ abstract class CompanyRepository {
     String? facebookUrl,
     String? instagramUrl,
     String? twitterUrl,
+    String? youtubeUrl,
     XFile? image,
     String? gstNumber,
   });
@@ -39,6 +40,7 @@ abstract class CompanyRepository {
     String? facebookUrl,
     String? instagramUrl,
     String? twitterUrl,
+    String? youtubeUrl,
     XFile? image,
     String? gstNumber,
   });
@@ -79,6 +81,7 @@ class CompanyRepositoryImpl implements CompanyRepository {
     String? facebookUrl,
     String? instagramUrl,
     String? twitterUrl,
+    String? youtubeUrl,
     XFile? image,
     String? gstNumber,
   }) async {
@@ -96,6 +99,7 @@ class CompanyRepositoryImpl implements CompanyRepository {
       if (facebookUrl != null) formDataMap['facebook_url'] = facebookUrl;
       if (instagramUrl != null) formDataMap['instagram_url'] = instagramUrl;
       if (twitterUrl != null) formDataMap['twitter_url'] = twitterUrl;
+      if (youtubeUrl != null) formDataMap['youtube_url'] = youtubeUrl;
       if (gstNumber != null) formDataMap['gst_number'] = gstNumber;
 
       if (image != null) {
@@ -141,6 +145,7 @@ class CompanyRepositoryImpl implements CompanyRepository {
     String? facebookUrl,
     String? instagramUrl,
     String? twitterUrl,
+    String? youtubeUrl,
     XFile? image,
     String? gstNumber,
   }) async {
@@ -157,6 +162,7 @@ class CompanyRepositoryImpl implements CompanyRepository {
       if (facebookUrl != null) formDataMap['facebook_url'] = facebookUrl;
       if (instagramUrl != null) formDataMap['instagram_url'] = instagramUrl;
       if (twitterUrl != null) formDataMap['twitter_url'] = twitterUrl;
+      if (youtubeUrl != null) formDataMap['youtube_url'] = youtubeUrl;
       if (gstNumber != null) {
         formDataMap['gst_number'] = gstNumber;
         formDataMap['gst_verification_status'] = 'pending';

@@ -122,6 +122,9 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
       case 'Twitter':
         emit(state.copyWith(twitterUrl: event.url, isSuccess: false));
         break;
+      case 'YouTube':
+        emit(state.copyWith(youtubeUrl: event.url, isSuccess: false));
+        break;
     }
   }
 
@@ -210,6 +213,7 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
         facebookUrl: state.facebookUrl.isNotEmpty ? state.facebookUrl : null,
         instagramUrl: state.instagramUrl.isNotEmpty ? state.instagramUrl : null,
         twitterUrl: state.twitterUrl.isNotEmpty ? state.twitterUrl : null,
+        youtubeUrl: state.youtubeUrl.isNotEmpty ? state.youtubeUrl : null,
         gstNumber: state.gstNumber.isNotEmpty ? state.gstNumber : null,
         image: state.selectedImage,
       );
@@ -246,17 +250,18 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
     try {
       final updateCompanyResponse = await _repository.updateCompany(
         companyId: event.companyId,
-        companyName: state.companyName,
-        category: state.selectedCategory,
-        address: state.address,
-        city: state.city,
-        state: state.state,
-        aboutCompany: state.aboutCompany.isNotEmpty ? state.aboutCompany : null,
-        websiteUrl: state.websiteUrl.isNotEmpty ? state.websiteUrl : null,
-        facebookUrl: state.facebookUrl.isNotEmpty ? state.facebookUrl : null,
-        instagramUrl: state.instagramUrl.isNotEmpty ? state.instagramUrl : null,
-        twitterUrl: state.twitterUrl.isNotEmpty ? state.twitterUrl : null,
-        gstNumber: state.gstNumber.isNotEmpty ? state.gstNumber : null,
+        companyName: event.companyName ?? state.companyName,
+        category: event.category ?? state.selectedCategory,
+        address: event.address ?? state.address,
+        city: event.city ?? state.city,
+        state: event.state ?? state.state,
+        aboutCompany: (event.aboutCompany ?? state.aboutCompany).isNotEmpty ? (event.aboutCompany ?? state.aboutCompany) : null,
+        websiteUrl: (event.websiteUrl ?? state.websiteUrl).isNotEmpty ? (event.websiteUrl ?? state.websiteUrl) : null,
+        facebookUrl: (event.facebookUrl ?? state.facebookUrl).isNotEmpty ? (event.facebookUrl ?? state.facebookUrl) : null,
+        instagramUrl: (event.instagramUrl ?? state.instagramUrl).isNotEmpty ? (event.instagramUrl ?? state.instagramUrl) : null,
+        twitterUrl: (event.twitterUrl ?? state.twitterUrl).isNotEmpty ? (event.twitterUrl ?? state.twitterUrl) : null,
+        youtubeUrl: (event.youtubeUrl ?? state.youtubeUrl).isNotEmpty ? (event.youtubeUrl ?? state.youtubeUrl) : null,
+        gstNumber: (event.gstNumber ?? state.gstNumber).isNotEmpty ? (event.gstNumber ?? state.gstNumber) : null,
         image: state.selectedImage,
       );
 
@@ -305,6 +310,7 @@ class CompanyBloc extends Bloc<CompanyEvent, CompanyState> {
         instagramUrl: company.instagramUrl ?? '',
         twitterUrl: company.twitterUrl ?? '',
         websiteUrl: company.websiteUrl ?? '',
+        youtubeUrl: company.youtubeUrl ?? '',
       ),
     );
   }

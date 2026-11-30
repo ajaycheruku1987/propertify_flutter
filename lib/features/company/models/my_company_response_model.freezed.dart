@@ -45,6 +45,8 @@ mixin _$MyCompanyResponseModel {
   String? get instagramUrl => throw _privateConstructorUsedError;
   @JsonKey(name: "twitter_url")
   String? get twitterUrl => throw _privateConstructorUsedError;
+  @JsonKey(name: "youtube_url")
+  String? get youtubeUrl => throw _privateConstructorUsedError;
   @JsonKey(name: "website_url")
   String? get websiteUrl => throw _privateConstructorUsedError;
   @JsonKey(name: "image_url")
@@ -93,6 +95,7 @@ abstract class $MyCompanyResponseModelCopyWith<$Res> {
       @JsonKey(name: "facebook_url") String? facebookUrl,
       @JsonKey(name: "instagram_url") String? instagramUrl,
       @JsonKey(name: "twitter_url") String? twitterUrl,
+      @JsonKey(name: "youtube_url") String? youtubeUrl,
       @JsonKey(name: "website_url") String? websiteUrl,
       @JsonKey(name: "image_url") String? imageUrl,
       @JsonKey(name: "is_promoted") bool? isPromoted,
@@ -134,6 +137,7 @@ class _$MyCompanyResponseModelCopyWithImpl<$Res,
     Object? facebookUrl = freezed,
     Object? instagramUrl = freezed,
     Object? twitterUrl = freezed,
+    Object? youtubeUrl = freezed,
     Object? websiteUrl = freezed,
     Object? imageUrl = freezed,
     Object? isPromoted = freezed,
@@ -194,6 +198,10 @@ class _$MyCompanyResponseModelCopyWithImpl<$Res,
       twitterUrl: freezed == twitterUrl
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      youtubeUrl: freezed == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
               as String?,
       websiteUrl: freezed == websiteUrl
           ? _value.websiteUrl
@@ -277,6 +285,7 @@ abstract class _$$MyCompanyResponseModelImplCopyWith<$Res>
       @JsonKey(name: "facebook_url") String? facebookUrl,
       @JsonKey(name: "instagram_url") String? instagramUrl,
       @JsonKey(name: "twitter_url") String? twitterUrl,
+      @JsonKey(name: "youtube_url") String? youtubeUrl,
       @JsonKey(name: "website_url") String? websiteUrl,
       @JsonKey(name: "image_url") String? imageUrl,
       @JsonKey(name: "is_promoted") bool? isPromoted,
@@ -318,6 +327,7 @@ class __$$MyCompanyResponseModelImplCopyWithImpl<$Res>
     Object? facebookUrl = freezed,
     Object? instagramUrl = freezed,
     Object? twitterUrl = freezed,
+    Object? youtubeUrl = freezed,
     Object? websiteUrl = freezed,
     Object? imageUrl = freezed,
     Object? isPromoted = freezed,
@@ -378,6 +388,10 @@ class __$$MyCompanyResponseModelImplCopyWithImpl<$Res>
       twitterUrl: freezed == twitterUrl
           ? _value.twitterUrl
           : twitterUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      youtubeUrl: freezed == youtubeUrl
+          ? _value.youtubeUrl
+          : youtubeUrl // ignore: cast_nullable_to_non_nullable
               as String?,
       websiteUrl: freezed == websiteUrl
           ? _value.websiteUrl
@@ -443,6 +457,7 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
       @JsonKey(name: "facebook_url") this.facebookUrl,
       @JsonKey(name: "instagram_url") this.instagramUrl,
       @JsonKey(name: "twitter_url") this.twitterUrl,
+      @JsonKey(name: "youtube_url") this.youtubeUrl,
       @JsonKey(name: "website_url") this.websiteUrl,
       @JsonKey(name: "image_url") this.imageUrl,
       @JsonKey(name: "is_promoted") this.isPromoted,
@@ -495,6 +510,9 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
   @JsonKey(name: "twitter_url")
   final String? twitterUrl;
   @override
+  @JsonKey(name: "youtube_url")
+  final String? youtubeUrl;
+  @override
   @JsonKey(name: "website_url")
   final String? websiteUrl;
   @override
@@ -530,7 +548,7 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
 
   @override
   String toString() {
-    return 'MyCompanyResponseModel(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, isPromoted: $isPromoted, promotedUntil: $promotedUntil, isVerified: $isVerified, gstVerificationStatus: $gstVerificationStatus, createdAt: $createdAt, updatedAt: $updatedAt, averageRating: $averageRating, totalReviews: $totalReviews, owner: $owner)';
+    return 'MyCompanyResponseModel(id: $id, userId: $userId, companyName: $companyName, category: $category, about: $about, address: $address, city: $city, state: $state, gstNumber: $gstNumber, facebookUrl: $facebookUrl, instagramUrl: $instagramUrl, twitterUrl: $twitterUrl, youtubeUrl: $youtubeUrl, websiteUrl: $websiteUrl, imageUrl: $imageUrl, isPromoted: $isPromoted, promotedUntil: $promotedUntil, isVerified: $isVerified, gstVerificationStatus: $gstVerificationStatus, createdAt: $createdAt, updatedAt: $updatedAt, averageRating: $averageRating, totalReviews: $totalReviews, owner: $owner)';
   }
 
   @override
@@ -556,6 +574,8 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
                 other.instagramUrl == instagramUrl) &&
             (identical(other.twitterUrl, twitterUrl) ||
                 other.twitterUrl == twitterUrl) &&
+            (identical(other.youtubeUrl, youtubeUrl) ||
+                other.youtubeUrl == youtubeUrl) &&
             (identical(other.websiteUrl, websiteUrl) ||
                 other.websiteUrl == websiteUrl) &&
             (identical(other.imageUrl, imageUrl) ||
@@ -595,6 +615,7 @@ class _$MyCompanyResponseModelImpl implements _MyCompanyResponseModel {
         facebookUrl,
         instagramUrl,
         twitterUrl,
+        youtubeUrl,
         websiteUrl,
         imageUrl,
         isPromoted,
@@ -637,6 +658,7 @@ abstract class _MyCompanyResponseModel implements MyCompanyResponseModel {
           @JsonKey(name: "facebook_url") final String? facebookUrl,
           @JsonKey(name: "instagram_url") final String? instagramUrl,
           @JsonKey(name: "twitter_url") final String? twitterUrl,
+          @JsonKey(name: "youtube_url") final String? youtubeUrl,
           @JsonKey(name: "website_url") final String? websiteUrl,
           @JsonKey(name: "image_url") final String? imageUrl,
           @JsonKey(name: "is_promoted") final bool? isPromoted,
@@ -690,6 +712,9 @@ abstract class _MyCompanyResponseModel implements MyCompanyResponseModel {
   @override
   @JsonKey(name: "twitter_url")
   String? get twitterUrl;
+  @override
+  @JsonKey(name: "youtube_url")
+  String? get youtubeUrl;
   @override
   @JsonKey(name: "website_url")
   String? get websiteUrl;

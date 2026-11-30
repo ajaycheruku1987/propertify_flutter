@@ -42,8 +42,21 @@ class CompanyEvent with _$CompanyEvent {
   const factory CompanyEvent.validateAndProceed() = _ValidateAndProceed;
 
   const factory CompanyEvent.createCompany() = _CreateCompany;
-  const factory CompanyEvent.updateCompany({required String companyId}) =
-      _UpdateCompany;
+  const factory CompanyEvent.updateCompany({
+    required String companyId,
+    String? companyName,
+    String? category,
+    String? aboutCompany,
+    String? websiteUrl,
+    String? facebookUrl,
+    String? instagramUrl,
+    String? twitterUrl,
+    String? youtubeUrl,
+    String? address,
+    String? city,
+    String? state,
+    String? gstNumber,
+  }) = _UpdateCompany;
   const factory CompanyEvent.getMyCompany() = _GetMyCompany;
   const factory CompanyEvent.getUserCompany({required String userId}) =
       _GetUserCompany;

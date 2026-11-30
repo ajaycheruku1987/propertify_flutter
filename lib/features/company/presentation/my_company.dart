@@ -214,6 +214,24 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
               ]
             : null,
       ),
+      bottomNavigationBar: isMyCompany
+          ? Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -5),
+                  ),
+                ],
+              ),
+              child: SafeArea(
+                child: _buildActionButtons(),
+              ),
+            )
+          : null,
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [
@@ -225,14 +243,12 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                 _buildCompanyHeader(company),
                 const SizedBox(height: 24),
 
-                // Action Buttons & Call Requests Card
+                // Call Requests Card
                 if (isMyCompany) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
                       children: [
-                        _buildActionButtons(),
-                        const SizedBox(height: 12),
                         _buildCallRequestsCard(),
                       ],
                     ),
@@ -397,6 +413,10 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
             company.facebookUrl != null && company.facebookUrl!.isNotEmpty;
         final hasInstagram =
             company.instagramUrl != null && company.instagramUrl!.isNotEmpty;
+        final hasTwitter =
+            company.twitterUrl != null && company.twitterUrl!.isNotEmpty;
+        final hasYoutube =
+            company.youtubeUrl != null && company.youtubeUrl!.isNotEmpty;
         final hasWebsite =
             company.websiteUrl != null && company.websiteUrl!.isNotEmpty;
 
@@ -537,7 +557,7 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                   ),
                 ],
               ),
-              if (hasFacebook || hasInstagram || hasWebsite) ...[
+              if (hasFacebook || hasInstagram || hasTwitter || hasYoutube || hasWebsite) ...[
                 const SizedBox(height: 20),
                 const Divider(),
                 const SizedBox(height: 10),
@@ -555,6 +575,18 @@ class _MyCompanyScreenState extends State<MyCompanyScreen> {
                         icon: FontAwesomeIcons.instagram,
                         color: const Color(0xFFE4405F),
                         onTap: () => _launchSocialUrl(company.instagramUrl!),
+                      ),
+                    if (hasTwitter)
+                      _socialIcon(
+                        icon: FontAwesomeIcons.twitter,
+                        color: const Color(0xFF1DA1F2),
+                        onTap: () => _launchSocialUrl(company.twitterUrl!),
+                      ),
+                    if (hasYoutube)
+                      _socialIcon(
+                        icon: FontAwesomeIcons.youtube,
+                        color: const Color(0xFFFF0000),
+                        onTap: () => _launchSocialUrl(company.youtubeUrl!),
                       ),
                     if (hasWebsite)
                       _socialIcon(
