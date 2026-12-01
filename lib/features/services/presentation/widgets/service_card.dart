@@ -158,7 +158,7 @@ class ServiceCard extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                title.translate(context),
+                title.translate(context).toTitleCase(),
 
                 style: const TextStyle(
                   fontSize: 16,
@@ -231,7 +231,7 @@ class ServiceCard extends StatelessWidget {
           category
               .replaceAll(',', ' | ')
               .split(' | ')
-              .map((cat) => cat.trim().translate(context))
+              .map((cat) => cat.trim().translate(context).capitalize())
               .join(' | '),
           style: TextStyle(
             fontSize: 12,
@@ -277,7 +277,7 @@ class ServiceCard extends StatelessWidget {
             const SizedBox(width: 4),
             Expanded(
               child: Text(
-                location.translate(context),
+                location.translate(context).toTitleCase(),
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.grey.shade600,

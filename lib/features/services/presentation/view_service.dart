@@ -507,7 +507,7 @@ Check it out on Propertify!
             children: [
               Expanded(
                 child: Text(
-                  (service.agentName ?? 'Service Name').translate(context),
+                  (service.agentName ?? 'Service Name').translate(context).toTitleCase(),
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,

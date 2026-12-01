@@ -102,6 +102,7 @@ class _CreateServiceDetailsState extends State<CreateServiceDetails> {
                 controller: _titleController,
                 label: l10n.agentShopName,
                 hintText: l10n.enterServiceTitle,
+                textCapitalization: TextCapitalization.words,
                 isRequired: true,
                 maxLength: 30,
                 validator: (value) {
@@ -118,6 +119,7 @@ class _CreateServiceDetailsState extends State<CreateServiceDetails> {
                 controller: _descriptionController,
                 label: l10n.description,
                 hintText: l10n.enterRequestDescription,
+                textCapitalization: TextCapitalization.sentences,
                 maxlines: 4,
                 isRequired: true,
                 validator: (value) {
@@ -263,8 +265,8 @@ class _CreateServiceDetailsState extends State<CreateServiceDetails> {
                         // Navigate to next page (media page)
                         // This will be handled by the parent flow widget
                         final createServiceDataModel = CreateServiceDataModel(
-                          agentShopName: _titleController.text,
-                          description: _descriptionController.text,
+                          agentShopName: _titleController.text.trim().toTitleCase(),
+                          description: _descriptionController.text.trim().capitalize(),
                           categories: _selectedCategories,
                           address: _addressController.text,
                           city: _cityController.text,
