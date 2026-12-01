@@ -74,7 +74,7 @@ class _RequestTileWidgetState extends State<RequestTileWidget> {
                   ),
                   const SizedBox(height: 4),
                   // Type
-                  Text(widget.type.translate(context), style: const TextStyle(fontSize: 12)),
+                  Text(widget.type.translate(context).capitalize(), style: const TextStyle(fontSize: 12)),
                 ],
               ),
 
@@ -87,7 +87,7 @@ class _RequestTileWidgetState extends State<RequestTileWidget> {
                   children: [
                     // Title
                     Text(
-                      widget.title.translate(context),
+                      widget.title.translate(context).capitalize(),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -124,7 +124,7 @@ class _RequestTileWidgetState extends State<RequestTileWidget> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          widget.location.translate(context),
+                          widget.location.translate(context).toTitleCase(),
                           style: const TextStyle(
                             fontSize: 12,
                             color: Colors.grey,
@@ -150,7 +150,7 @@ class _RequestTileWidgetState extends State<RequestTileWidget> {
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                widget.description.translate(context),
+                                widget.description.translate(context).capitalize(),
                                 maxLines: _isExpanded ? null : 2,
                                 style: const TextStyle(
                                   fontSize: 12,

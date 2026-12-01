@@ -8,6 +8,7 @@ import 'package:propertify/l10n/app_localizations.dart';
 import 'package:propertify/features/home/bloc/home_bloc.dart';
 import 'package:propertify/features/requests/bloc/requests_bloc.dart';
 import 'package:propertify/core/constants/app_categories.dart';
+import 'package:propertify/utils/string_extensions.dart';
 
 import '../../../utils/common_widgets/common_textfield.dart';
 import '../../../utils/common_widgets/common_custom_button.dart';
@@ -107,6 +108,7 @@ class _CreateRequestDetailsState extends State<CreateRequestDetails> {
                 controller: _titleController,
                 label: l10n.title,
                 hintText: l10n.enterRequestTitle,
+                textCapitalization: TextCapitalization.sentences,
                 isRequired: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -158,6 +160,7 @@ class _CreateRequestDetailsState extends State<CreateRequestDetails> {
                 controller: _descriptionController,
                 label: l10n.description,
                 hintText: l10n.enterRequestDescription,
+                textCapitalization: TextCapitalization.sentences,
                 keyboardType: TextInputType.multiline,
                 maxlines: 4,
                 isRequired: true,
@@ -277,13 +280,13 @@ class _CreateRequestDetailsState extends State<CreateRequestDetails> {
       // Handle form submission
       context.read<RequestsBloc>().add(
         RequestsEvent.createRequest(
-          title: _titleController.text,
+          title: _titleController.text.trim().capitalize(),
           category: _selectedRequestCategory!,
           state: _state,
           city: _city,
           address: _addressController.text,
           budget: int.parse(_budgetController.text),
-          description: _descriptionController.text,
+          description: _descriptionController.text.trim().capitalize(),
           termsAgreed: true,
           latitude: context.read<HomeBloc>().state.currentLat,
           longitude: context.read<HomeBloc>().state.currentLng,

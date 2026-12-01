@@ -11,6 +11,7 @@ class CommonTextFormField extends StatelessWidget {
     this.readOnly = false,
     this.validator,
     this.keyboardType,
+    this.textCapitalization = TextCapitalization.none,
     this.suffixIcon,
     this.fillColor,
     this.prefixIcon,
@@ -42,6 +43,7 @@ class CommonTextFormField extends StatelessWidget {
   final bool readOnly;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
+  final TextCapitalization textCapitalization;
   final Widget? suffixIcon;
   final bool obscureText;
   final Widget? prefixIcon;
@@ -88,6 +90,7 @@ class CommonTextFormField extends StatelessWidget {
         TextFormField(
           onTap: onTap,
           keyboardType: keyboardType,
+          textCapitalization: textCapitalization,
           maxLength: maxLength,
           maxLines: maxlines,
           onChanged: onChanged,
