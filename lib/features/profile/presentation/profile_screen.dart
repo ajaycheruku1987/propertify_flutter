@@ -252,11 +252,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               final String? country = profile?.country;
               final locationParts = <String>[
                 if (city != null && city.trim().isNotEmpty)
-                  city.trim().toUpperCase(),
+                  city.trim().toTitleCase(),
                 if (state != null && state.trim().isNotEmpty)
                   state.trim().toUpperCase(),
                 if (country != null && country.trim().isNotEmpty)
-                  country.trim().toUpperCase(),
+                  country.trim().toTitleCase(),
               ];
 
               return SingleChildScrollView(
@@ -327,7 +327,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              _buildInfoChip(label: profile?.username ?? ''),
+                              if (profile?.username != null &&
+                                  profile!.username!.isNotEmpty)
+                                _buildInfoChip(
+                                  label: profile.username!.startsWith('@')
+                                      ? profile.username!
+                                      : '@${profile.username}',
+                                ),
                               _buildInfoChip(label: profile?.phoneNumber ?? ''),
                               _buildInfoChip(
                                 label: profile?.memberSince != null
@@ -360,35 +366,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               _buildOwnerActionButton(
                                 icon: Icons.edit_outlined,
                                 label: 'Edit Profile',
-                                color: Colors.blue,
+                                color: Theme.of(context).primaryColor,
+                                isPrimary: false,
                                 onTap: () => context.push(
                                   EditProfileScreen.routeName,
                                   extra: profile,
                                 ),
                               ),
-                              // const SizedBox(width: 6),
-                              // _buildOwnerActionButton(
-                              //   icon: Icons.campaign_outlined,
-                              //   label: 'Banners',
-                              //   color: Colors.purple,
-                              //   onTap: () => context.push(
-                              //     MyBannerAdsScreen.routeName,
-                              //   ),
-                              // ),
-                              const SizedBox(width: 6),
+                              const SizedBox(width: 8),
                               _buildOwnerActionButton(
                                 icon: Icons.dashboard_outlined,
                                 label: 'Dashboard',
                                 color: Theme.of(context).primaryColor,
+                                isPrimary: true,
                                 onTap: () => context.push(
                                   MyDashboardScreen.routeName,
                                 ),
                               ),
-                              const SizedBox(width: 6),
+                              const SizedBox(width: 8),
                               _buildOwnerActionButton(
                                 icon: Icons.link_outlined,
                                 label: 'Add Social Links',
-                                color: Colors.teal,
+                                color: Theme.of(context).primaryColor,
+                                isPrimary: false,
                                 onTap: () => _showSocialLinksBottomSheet(
                                   context,
                                   profile,
@@ -797,7 +797,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     ProfileMenuItem(
                       icon: Icons.phone_outlined,
-                      title: l10n.contactUs,
+                      title: l10n.contactUs.toTitleCase(),
                       onTap: () async {
                         final Uri url = Uri.parse(
                           'https://propertify.in/contact-us-two/',
@@ -898,22 +898,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String label,
     required Color color,
     required VoidCallback onTap,
+    bool isPrimary = false,
   }) {
-    return ElevatedButton.icon(
+    if (isPrimary) {
+      return ElevatedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, size: 15, color: Colors.white),
+        label: Text(
+          label,
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          elevation: 0,
+        ),
+      );
+    }
+    return OutlinedButton.icon(
       onPressed: onTap,
-      icon: Icon(icon, size: 15, color: Colors.white),
+      icon: Icon(icon, size: 15, color: color),
       label: Text(
         label,
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color),
       ),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: color,
+        side: BorderSide(color: color.withOpacity(0.3)),
+        backgroundColor: color.withOpacity(0.06),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-        elevation: 0,
       ),
     );
   }
