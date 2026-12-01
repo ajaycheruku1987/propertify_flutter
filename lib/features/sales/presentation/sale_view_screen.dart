@@ -403,7 +403,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                   (sale.projectName ?? 'Property Title').toTitleCase().translate(context),
                   maxLines: 2,
                   style: const TextStyle(
-                    fontSize: 22,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
                     letterSpacing: -0.5,
@@ -1122,7 +1122,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
           Text(
             l10n.description,
             style: const TextStyle(
-              fontSize: 18,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: Colors.black87,
             ),
@@ -1320,7 +1320,7 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
             Text(
               l10n.postedBy,
               style: const TextStyle(
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: Colors.black,
               ),
