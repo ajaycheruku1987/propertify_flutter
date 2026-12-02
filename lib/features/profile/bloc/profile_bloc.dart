@@ -530,7 +530,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     Emitter<ProfileState> emit,
   ) async {
     try {
-      emit(state.copyWith(isLoading: true, myBannerAds: []));
+      emit(state.copyWith(
+        isLoading: true,
+        myBannerAds: state.myBannerAds,
+      ));
       Either<Failure, List<BannerAdModel>> bannerAdsEither = await _profileRepo
           .getMyBannerAds();
 

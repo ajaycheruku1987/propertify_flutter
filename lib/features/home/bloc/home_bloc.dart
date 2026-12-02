@@ -137,7 +137,7 @@ class HomeBloc extends HydratedBloc<HomeEvent, HomeState> {
     try {
       emit(state.copyWith(
         isLoadingOtherUserPosts: true,
-        otherUserPosts: event.offset == 0 ? null : state.otherUserPosts,
+        otherUserPosts: state.otherUserPosts,
       ));
 
       final result = await _homeRepo.getUserPosts(

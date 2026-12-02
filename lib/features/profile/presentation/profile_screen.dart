@@ -45,6 +45,10 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   String? _lastLoadedUserId;
+  int? _cachedPostsCount;
+  int? _cachedReelsCount;
+  int? _cachedBannerAdsCount;
+  int? _cachedTotalLeads;
 
   @override
   void initState() {
@@ -62,7 +66,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     context.read<ProfileBloc>().add(const ProfileEvent.loadProfile());
     context.read<HomeBloc>().add(HomeEvent.checkToken());
     context.read<CompanyBloc>().add(const CompanyEvent.getMyCompany());
-    context.read<ProfileBloc>().add(const ProfileEvent.loadMyBannerAds());
+    if (context.read<ProfileBloc>().state.myBannerAds == null) {
+      context.read<ProfileBloc>().add(const ProfileEvent.loadMyBannerAds());
+    }
   }
 
   String _resolveImageUrl(String? path) {
@@ -102,150 +108,193 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     if (!mounted) return;
                     final homeBloc = context.read<HomeBloc>();
-                    homeBloc.add(HomeEvent.loadOtherUserPosts(
-                      userId: userId,
-                      limit: 10,
-                      offset: 0,
-                    ));
+                    if (homeBloc.state.otherUserPosts == null) {
+                      homeBloc.add(HomeEvent.loadOtherUserPosts(
+                        userId: userId,
+                        limit: 10,
+                        offset: 0,
+                      ));
+                    }
                     final reelsBloc = context.read<ReelsBloc>();
-                    reelsBloc
-                        .add(ReelsEvent.loadOtherUserReels(userId: userId));
+                    if (reelsBloc.state.otherUserReels.isEmpty) {
+                      reelsBloc.add(ReelsEvent.loadOtherUserReels(userId: userId));
+                    }
                     final profileBloc = context.read<ProfileBloc>();
-                    profileBloc.add(const ProfileEvent.loadMyBannerAds());
+                    if (profileBloc.state.myBannerAds == null) {
+                      profileBloc.add(const ProfileEvent.loadMyBannerAds());
+                    }
                   });
                 }
               }
 
               if (!homeState.showAddButton) {
                 // Guest View
-                return Container(
-                  child: SingleChildScrollView(
-                    child: Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.all(20),
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 32,
-                        horizontal: 24,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Theme.of(context).primaryColor,
-                            Theme.of(context)
-                                .primaryColor
-                                .withValues(alpha: 0.8),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 50),
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 32,
+                          horizontal: 24,
                         ),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Theme.of(context)
-                                .primaryColor
-                                .withValues(alpha: 0.3),
-                            blurRadius: 20,
-                            offset: const Offset(0, 10),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Theme.of(context).primaryColor,
+                              Theme.of(context)
+                                  .primaryColor
+                                  .withValues(alpha: 0.8),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                           ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: const BoxDecoration(
-                              color: Colors.white24,
-                              shape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Theme.of(context)
+                                  .primaryColor
+                                  .withValues(alpha: 0.3),
+                              blurRadius: 20,
+                              offset: const Offset(0, 10),
                             ),
-                            child: const Icon(
-                              Icons.person_outline_rounded,
-                              size: 48,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            l10n.welcomeToPropertify,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l10n.signInToSync,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              color: Colors.white70,
-                              height: 1.4,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          SizedBox(
-                            width: 180,
-                            child: ElevatedButton(
-                              onPressed: () {
-                                context.go(AuthScreen.routeName);
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: Theme.of(context).primaryColor,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                elevation: 0,
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: const BoxDecoration(
+                                color: Colors.white24,
+                                shape: BoxShape.circle,
                               ),
-                              child: Text(
-                                l10n.getStarted,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                              child: const Icon(
+                                Icons.person_outline_rounded,
+                                size: 48,
+                                color: Colors.white,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 20),
+                            Text(
+                              l10n.welcomeToPropertify,
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              l10n.signInToSync,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Colors.white70,
+                                height: 1.4,
+                              ),
+                            ),
+                            const SizedBox(height: 28),
+                            SizedBox(
+                              width: 180,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  context.go(AuthScreen.routeName);
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor:
+                                      Theme.of(context).primaryColor,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 14,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  elevation: 0,
+                                ),
+                                child: Text(
+                                  l10n.getStarted,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                      _buildCommonMenuItems(l10n),
+                      _buildFollowUsSection(l10n),
+                      const SizedBox(height: 50),
+                    ],
                   ),
                 );
               }
 
               final profile = profileState.userProfile;
-              final bannerAdsCount = profileState.myBannerAds?.length ?? 0;
-              final postsCount = homeState.otherUserPosts?.length ?? 0;
+
+              if (profileState.myBannerAds != null) {
+                _cachedBannerAdsCount = profileState.myBannerAds!.length;
+              }
+              if (homeState.otherUserPosts != null) {
+                _cachedPostsCount = homeState.otherUserPosts!.length;
+              }
+
               final reelsList = (() {
                 try {
                   return context.read<ReelsBloc>().state.otherUserReels;
                 } catch (_) {
-                  return [];
+                  return <dynamic>[];
                 }
               }());
-              final reelsCount = reelsList.length;
 
-              int totalLeads = 0;
-              for (var p in (homeState.otherUserPosts ?? [])) {
-                totalLeads +=
-                    (((p.callCount ?? 0) + (p.whatsappCount ?? 0)) as num)
-                        .toInt();
+              if (reelsList.isNotEmpty || context.read<ReelsBloc>().state.isLoadingOtherUserReels == false) {
+                _cachedReelsCount = reelsList.length;
+              }
+
+              int computedLeads = 0;
+              bool hasLeadData = false;
+              if (homeState.otherUserPosts != null) {
+                hasLeadData = true;
+                for (var p in homeState.otherUserPosts!) {
+                  computedLeads +=
+                      (((p.callCount ?? 0) + (p.whatsappCount ?? 0)) as num)
+                          .toInt();
+                }
               }
               for (var r in reelsList) {
-                totalLeads +=
+                computedLeads +=
                     (((r.callCount ?? 0) + (r.whatsappCount ?? 0)) as num)
                         .toInt();
               }
-              for (var b in (profileState.myBannerAds ?? [])) {
-                totalLeads +=
-                    (((b.callCount ?? 0) + (b.whatsappCount ?? 0)) as num)
-                        .toInt();
+              if (profileState.myBannerAds != null) {
+                hasLeadData = true;
+                for (var b in profileState.myBannerAds!) {
+                  computedLeads +=
+                      (((b.callCount ?? 0) + (b.whatsappCount ?? 0)) as num)
+                          .toInt();
+                }
               }
+              if (hasLeadData || computedLeads > 0) {
+                _cachedTotalLeads = computedLeads;
+              }
+
+              final postsCount = homeState.otherUserPosts?.length ??
+                  _cachedPostsCount ??
+                  profile?.postsCount ??
+                  0;
+              final reelsCount =
+                  reelsList.isNotEmpty ? reelsList.length : (_cachedReelsCount ?? 0);
+              final bannerAdsCount = profileState.myBannerAds?.length ??
+                  _cachedBannerAdsCount ??
+                  0;
+              final totalLeads = _cachedTotalLeads ?? computedLeads;
 
               final String? city = profile?.city;
               final String? state = profile?.state;
@@ -766,80 +815,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         return const SizedBox.shrink();
                       }(),
                     ],
-                    ProfileMenuItem(
-                      icon: Icons.language,
-                      title: 'Language / Translation',
-                      onTap: () => _showLanguageDialog(context),
-                    ),
-                    ProfileMenuItem(
-                      icon: Icons.feedback_outlined,
-                      title: l10n.suggestionsFeedback,
-                      onTap: () => context.push(FeedbackScreen.routeName),
-                    ),
-                    ProfileMenuItem(
-                      icon: Icons.star_outline,
-                      title: l10n.rateUs,
-                      onTap: () async {
-                        final Uri url = Platform.isAndroid
-                            ? Uri.parse(
-                                'https://play.google.com/store/apps/details?id=com.placeofsalesrealestate',
-                              )
-                            : Uri.parse(
-                                'https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054?action=write-review',
-                              );
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(
-                            url,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        }
-                      },
-                    ),
-                    ProfileMenuItem(
-                      icon: Icons.phone_outlined,
-                      title: l10n.contactUs.toTitleCase(),
-                      onTap: () async {
-                        final Uri url = Uri.parse(
-                          'https://propertify.in/contact-us-two/',
-                        );
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(
-                            url,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        }
-                      },
-                    ),
-                    ProfileMenuItem(
-                      icon: Icons.info_outline,
-                      title: l10n.termsConditions,
-                      onTap: () async {
-                        final Uri url = Uri.parse(
-                          'https://propertify.in/terms-and-conditions/',
-                        );
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(
-                            url,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        }
-                      },
-                    ),
-                    ProfileMenuItem(
-                      icon: Icons.privacy_tip_outlined,
-                      title: l10n.privacyPolicy,
-                      onTap: () async {
-                        final Uri url = Uri.parse(
-                          'https://propertify.in/privacy-policy/',
-                        );
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(
-                            url,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        }
-                      },
-                    ),
+                    _buildCommonMenuItems(l10n),
                     ProfileMenuItem(
                       icon: Icons.delete_outline_rounded,
                       title: l10n.deleteAccount,
@@ -872,6 +848,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
           );
         },
       ),
+    );
+  }
+
+  Widget _buildCommonMenuItems(AppLocalizations l10n) {
+    return Column(
+      children: [
+        ProfileMenuItem(
+          icon: Icons.language,
+          title: 'Language / Translation',
+          onTap: () => _showLanguageDialog(context),
+        ),
+        ProfileMenuItem(
+          icon: Icons.feedback_outlined,
+          title: l10n.suggestionsFeedback,
+          onTap: () => context.push(FeedbackScreen.routeName),
+        ),
+        ProfileMenuItem(
+          icon: Icons.star_outline,
+          title: l10n.rateUs,
+          onTap: () => _launchRateUs(),
+        ),
+        ProfileMenuItem(
+          icon: Icons.share_outlined,
+          title: l10n.inviteFriends,
+          onTap: () => _inviteFriends(),
+        ),
+        ProfileMenuItem(
+          icon: Icons.phone_outlined,
+          title: l10n.contactUs.toTitleCase(),
+          onTap: () => _launchExternalUrl('https://propertify.in/contact-us-two/'),
+        ),
+        ProfileMenuItem(
+          icon: Icons.info_outline,
+          title: l10n.termsConditions,
+          onTap: () => _launchExternalUrl('https://propertify.in/terms-and-conditions/'),
+        ),
+        ProfileMenuItem(
+          icon: Icons.privacy_tip_outlined,
+          title: l10n.privacyPolicy,
+          onTap: () => _launchExternalUrl('https://propertify.in/privacy-policy/'),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _launchRateUs() async {
+    final Uri url = Platform.isAndroid
+        ? Uri.parse(
+            'https://play.google.com/store/apps/details?id=com.placeofsalesrealestate',
+          )
+        : Uri.parse(
+            'https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054?action=write-review',
+          );
+    if (await canLaunchUrl(url)) {
+      await launchUrl(
+        url,
+        mode: LaunchMode.externalApplication,
+      );
+    }
+  }
+
+  Future<void> _inviteFriends() async {
+    final String shareUrl = Platform.isAndroid
+        ? 'https://play.google.com/store/apps/details?id=com.placeofsalesrealestate'
+        : 'https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054';
+    await Share.share(
+      'Check out Propertify to buy, sell, or rent properties! Download the app: $shareUrl',
+      subject: 'Invite Friends to Propertify',
     );
   }
 

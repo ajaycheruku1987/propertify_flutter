@@ -546,7 +546,10 @@ class ReelsBloc extends Bloc<ReelsEvent, ReelsState> {
     Emitter<ReelsState> emit,
   ) async {
     try {
-      emit(_mergeState(isLoadingOtherUserReels: true, otherUserReels: []));
+      emit(_mergeState(
+        isLoadingOtherUserReels: true,
+        otherUserReels: state.otherUserReels,
+      ));
 
       final result = await _repo.getUserReels(userId: event.userId);
 
