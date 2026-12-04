@@ -14,6 +14,8 @@ import 'package:propertify/features/home/presentation/home_loan_screen.dart';
 import 'package:propertify/features/home/presentation/widgets/home_loan_widget.dart';
 import 'package:propertify/features/home/presentation/widgets/request_tile_widget.dart';
 import 'package:propertify/features/profile/bloc/profile_bloc.dart';
+import 'package:propertify/utils/safety_disclaimer_helper.dart';
+import 'package:propertify/utils/custom_toast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../bloc/requests_bloc.dart';
 import 'create_request_details.dart';
@@ -368,8 +370,22 @@ class _RequestsScreenState extends State<RequestsScreen> {
                         return;
                       }
                       if (request.phoneNumber != null) {
-                        launchUrl(
-                          Uri(scheme: 'tel', path: request.phoneNumber!),
+                        SafetyDisclaimerHelper.showSafetyDisclaimer(
+                          context: context,
+                          actionType: 'Call',
+                          onContinue: () async {
+                            final Uri launchUri = Uri(
+                              scheme: 'tel',
+                              path: request.phoneNumber!,
+                            );
+                            if (await canLaunchUrl(launchUri)) {
+                              await launchUrl(launchUri);
+                            } else {
+                              CustomToast.showErrorToast(
+                                msg: 'Could not launch dialer',
+                              );
+                            }
+                          },
                         );
                       }
                     },
@@ -383,12 +399,25 @@ class _RequestsScreenState extends State<RequestsScreen> {
                         return;
                       }
                       if (request.phoneNumber != null) {
-                        launchUrl(
-                          Uri(
-                            scheme: 'https',
-                            host: 'wa.me',
-                            path: request.phoneNumber!,
-                          ),
+                        SafetyDisclaimerHelper.showSafetyDisclaimer(
+                          context: context,
+                          actionType: 'WhatsApp',
+                          onContinue: () async {
+                            String cleanMobile = request.phoneNumber!
+                                .replaceAll(RegExp(r'\D'), '');
+                            var whatsappUrl = "https://wa.me/$cleanMobile";
+                            var uri = Uri.parse(whatsappUrl);
+                            if (await canLaunchUrl(uri)) {
+                              await launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                              );
+                            } else {
+                              CustomToast.showErrorToast(
+                                msg: 'Could not launch WhatsApp',
+                              );
+                            }
+                          },
                         );
                       }
                     },

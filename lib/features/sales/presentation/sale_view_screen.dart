@@ -16,6 +16,7 @@ import '../models/sales_model.dart';
 import '../models/sales_unit_model.dart';
 import '../../../core/app_theme.dart';
 import 'package:propertify/utils/fullscreenwidget.dart';
+import 'package:propertify/utils/safety_disclaimer_helper.dart';
 import '../../../utils/custom_toast.dart';
 import 'package:propertify/utils/string_extensions.dart';
 import 'package:share_plus/share_plus.dart';
@@ -1569,10 +1570,17 @@ iOS: https://apps.apple.com/in/app/propertify-buy-sell-rent/id6763365054
                       onPressed: () {
                         if (context.read<HomeBloc>().state.showAddButton) {
                           if (sale.id != null) {
-                            context.read<SalesBloc>().add(
-                              SalesEvent.requestCallback(
-                                salesProjectId: sale.id!,
-                              ),
+                            SafetyDisclaimerHelper.showSafetyDisclaimer(
+                              context: context,
+                              actionType: 'Call Request',
+                              buttonText: 'Submit Call Request',
+                              onContinue: () {
+                                context.read<SalesBloc>().add(
+                                  SalesEvent.requestCallback(
+                                    salesProjectId: sale.id!,
+                                  ),
+                                );
+                              },
                             );
                           }
                         } else {

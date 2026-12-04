@@ -20,6 +20,7 @@ import 'package:intl/intl.dart';
 
 import 'write_review_screen.dart';
 import 'package:propertify/utils/custom_toast.dart';
+import 'package:propertify/utils/safety_disclaimer_helper.dart';
 import 'package:propertify/features/auth/presentation/auth_screen.dart';
 import 'package:propertify/features/services/presentation/aadhar_verification_screen.dart';
 import 'package:propertify/utils/string_extensions.dart';
@@ -1016,16 +1017,22 @@ Check it out on Propertify!
       CustomToast.showErrorToast(msg: 'Phone number not available');
       return;
     }
-    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
-    try {
-      if (await canLaunchUrl(launchUri)) {
-        await launchUrl(launchUri);
-      } else {
-        CustomToast.showErrorToast(msg: 'Could not launch dialer');
-      }
-    } catch (e) {
-      CustomToast.showErrorToast(msg: 'Error launching dialer');
-    }
+    SafetyDisclaimerHelper.showSafetyDisclaimer(
+      context: context,
+      actionType: 'Call',
+      onContinue: () async {
+        final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
+        try {
+          if (await canLaunchUrl(launchUri)) {
+            await launchUrl(launchUri);
+          } else {
+            CustomToast.showErrorToast(msg: 'Could not launch dialer');
+          }
+        } catch (e) {
+          CustomToast.showErrorToast(msg: 'Error launching dialer');
+        }
+      },
+    );
   }
 
   Future<void> _openWhatsApp(String phoneNumber) async {
@@ -1039,19 +1046,25 @@ Check it out on Propertify!
       return;
     }
 
-    // Remove any non-numeric characters from phone number
-    final cleanPhone = phoneNumber.replaceAll(RegExp(r'[^0-9]'), '');
-    final whatsappUrl = "https://wa.me/$cleanPhone";
-    final Uri launchUri = Uri.parse(whatsappUrl);
+    SafetyDisclaimerHelper.showSafetyDisclaimer(
+      context: context,
+      actionType: 'WhatsApp',
+      onContinue: () async {
+        // Remove any non-numeric characters from phone number
+        final cleanPhone = phoneNumber.replaceAll(RegExp(r'[^0-9]'), '');
+        final whatsappUrl = "https://wa.me/$cleanPhone";
+        final Uri launchUri = Uri.parse(whatsappUrl);
 
-    try {
-      if (await canLaunchUrl(launchUri)) {
-        await launchUrl(launchUri, mode: LaunchMode.externalApplication);
-      } else {
-        CustomToast.showErrorToast(msg: 'Could not launch WhatsApp');
-      }
-    } catch (e) {
-      CustomToast.showErrorToast(msg: 'Error launching WhatsApp');
-    }
+        try {
+          if (await canLaunchUrl(launchUri)) {
+            await launchUrl(launchUri, mode: LaunchMode.externalApplication);
+          } else {
+            CustomToast.showErrorToast(msg: 'Could not launch WhatsApp');
+          }
+        } catch (e) {
+          CustomToast.showErrorToast(msg: 'Error launching WhatsApp');
+        }
+      },
+    );
   }
 }

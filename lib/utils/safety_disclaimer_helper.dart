@@ -4,6 +4,7 @@ class SafetyDisclaimerHelper {
   static void showSafetyDisclaimer({
     required BuildContext context,
     required String actionType, // 'Call' or 'WhatsApp'
+    String? buttonText,
     required VoidCallback onContinue,
   }) {
     showDialog(
@@ -11,6 +12,7 @@ class SafetyDisclaimerHelper {
       builder: (dialogContext) {
         return _SafetyDisclaimerDialog(
           actionType: actionType,
+          buttonText: buttonText,
           onContinue: onContinue,
         );
       },
@@ -20,10 +22,12 @@ class SafetyDisclaimerHelper {
 
 class _SafetyDisclaimerDialog extends StatefulWidget {
   final String actionType;
+  final String? buttonText;
   final VoidCallback onContinue;
 
   const _SafetyDisclaimerDialog({
     required this.actionType,
+    this.buttonText,
     required this.onContinue,
   });
 
@@ -158,7 +162,7 @@ class _SafetyDisclaimerDialogState extends State<_SafetyDisclaimerDialog> {
             Navigator.pop(context);
             widget.onContinue();
           },
-          child: Text('Continue to ${widget.actionType}'),
+          child: Text(widget.buttonText ?? 'Continue to ${widget.actionType}'),
         ),
       ],
     );
