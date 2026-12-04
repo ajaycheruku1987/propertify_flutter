@@ -436,28 +436,115 @@ Check it out on Propertify!
 
                       // Agent Info Section
                       AgentInfo(
-                        agentName: () {
+                        agentName: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          if (isServiceOwner && currentUserProfile != null) {
+                            final firstName =
+                                currentUserProfile.firstName?.trim() ?? '';
+                            final lastName =
+                                currentUserProfile.lastName?.trim() ?? '';
+                            if (firstName.isNotEmpty || lastName.isNotEmpty) {
+                              return '$firstName $lastName'
+                                  .trim()
+                                  .toTitleCase();
+                            }
+                            return (currentUserProfile.username ??
+                                    'Propertify User')
+                                .toTitleCase();
+                          }
                           final owner = service.owner;
-                          if (owner == null) return '-';
+                          if (owner == null) return 'Propertify User';
                           final firstName = owner.firstName?.trim() ?? '';
                           final lastName = owner.lastName?.trim() ?? '';
                           if (firstName.isNotEmpty || lastName.isNotEmpty) {
-                            return '$firstName $lastName'.trim();
+                            return '$firstName $lastName'
+                                .trim()
+                                .toTitleCase();
                           }
-                          return owner.username ?? '-';
-                        }(),
+                          return (owner.username ?? 'Propertify User')
+                              .toTitleCase();
+                        }()).translate(context),
                         agentRole: '',
-                        agentImage: service.owner?.profilepic ?? '',
+                        agentImage: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          if (isServiceOwner &&
+                              currentUserProfile?.profilepic != null &&
+                              currentUserProfile!.profilepic!.isNotEmpty) {
+                            return currentUserProfile.profilepic!;
+                          }
+                          return service.owner?.profilepic ?? '';
+                        })(),
                         rating: service.rating?.toString() ?? '-',
-                        userId: service.owner?.id,
+                        userId: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          return isServiceOwner
+                              ? (currentUserProfile?.id ?? service.owner?.id ?? service.userId)
+                              : (service.owner?.id ?? service.userId);
+                        })(),
+                        memberSince: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          return isServiceOwner && currentUserProfile?.memberSince != null
+                              ? currentUserProfile!.memberSince
+                              : service.owner?.memberSince;
+                        })(),
+                        itemsListed: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          return isServiceOwner && currentUserProfile?.postsCount != null
+                              ? currentUserProfile!.postsCount
+                              : service.owner?.postsCount;
+                        })(),
+                        callCount: service.callCount ?? service.owner?.callCount,
+                        whatsappCount: service.whatsappCount ?? service.owner?.whatsappCount,
+                        averageRating: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          return isServiceOwner
+                              ? currentUserProfile?.averageRating
+                              : service.owner?.averageRating;
+                        })(),
+                        totalReviews: (() {
+                          final currentUserProfile =
+                              context.read<ProfileBloc>().state.userProfile;
+                          final currentUserId = currentUserProfile?.id;
+                          final isServiceOwner =
+                              currentUserId != null && currentUserId == service.userId;
+                          return isServiceOwner
+                              ? currentUserProfile?.totalReviews
+                              : service.owner?.totalReviews;
+                        })(),
                         onCallPressed: isOwner
                             ? null
                             : () => _makePhoneCall(
-                                service.owner?.phoneNumber ?? '',
+                                service.owner?.phoneNumber ?? service.phoneNumber ?? '',
                               ),
                         onWhatsAppPressed: isOwner
                             ? null
-                            : () => _openWhatsApp(service.phoneNumber ?? ''),
+                            : () => _openWhatsApp(
+                                service.owner?.phoneNumber ?? service.phoneNumber ?? '',
+                              ),
                       ),
 
                       const SizedBox(height: 12),
@@ -633,6 +720,11 @@ Check it out on Propertify!
     if (desc.trim().isEmpty) {
       return const SizedBox.shrink();
     }
+    final rawDesc = desc.translate(context);
+    final formattedDesc = rawDesc.isNotEmpty
+        ? rawDesc[0].toUpperCase() + rawDesc.substring(1)
+        : rawDesc;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -650,9 +742,7 @@ Check it out on Propertify!
           const SizedBox(height: 12),
 
           Text(
-            (service.description ?? 'No description available')
-                .toString()
-                .translate(context),
+            formattedDesc,
             style: const TextStyle(
               fontSize: 14,
               color: Color(0xFF666666),
@@ -686,6 +776,10 @@ Check it out on Propertify!
 
   Widget _buildAddressSection(ServicesResponseModel service) {
     final l10n = AppLocalizations.of(context)!;
+    final address = service.address?.toString() ?? '';
+    if (address.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -702,13 +796,26 @@ Check it out on Propertify!
 
           const SizedBox(height: 12),
 
-          Text(
-            '${service.address ?? ''}',
-            style: const TextStyle(
-              fontSize: 14,
-              color: Color(0xFF666666),
-              height: 1.5,
-            ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.location_on_outlined,
+                size: 18,
+                color: Color(0xFF666666),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  address,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF666666),
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

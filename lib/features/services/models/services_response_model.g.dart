@@ -45,6 +45,8 @@ _$ServicesResponseModelImpl _$$ServicesResponseModelImplFromJson(
       myReview: json['my_review'] == null
           ? null
           : MyReview.fromJson(json['my_review'] as Map<String, dynamic>),
+      callCount: (json['call_count'] as num?)?.toInt(),
+      whatsappCount: (json['whatsapp_count'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$ServicesResponseModelImplToJson(
@@ -78,6 +80,8 @@ Map<String, dynamic> _$$ServicesResponseModelImplToJson(
       'aadhar_verification_status': instance.aadharVerificationStatus,
       'owner': instance.owner,
       'my_review': instance.myReview,
+      'call_count': instance.callCount,
+      'whatsapp_count': instance.whatsappCount,
     };
 
 _$MyReviewImpl _$$MyReviewImplFromJson(Map<String, dynamic> json) =>
@@ -109,6 +113,12 @@ _$OwnerImpl _$$OwnerImplFromJson(Map<String, dynamic> json) => _$OwnerImpl(
       dateOfBirth: json['date_of_birth'] as String?,
       username: json['username'] as String?,
       profilepic: json['profilepic'] as String?,
+      memberSince: json['member_since'] as String?,
+      postsCount: (json['posts_count'] as num?)?.toInt(),
+      averageRating: _toDouble(json['average_rating']),
+      totalReviews: (json['total_reviews'] as num?)?.toInt(),
+      callCount: (json['call_count'] as num?)?.toInt(),
+      whatsappCount: (json['whatsapp_count'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$OwnerImplToJson(_$OwnerImpl instance) =>
@@ -121,4 +131,10 @@ Map<String, dynamic> _$$OwnerImplToJson(_$OwnerImpl instance) =>
       'date_of_birth': instance.dateOfBirth,
       'username': instance.username,
       'profilepic': instance.profilepic,
+      'member_since': instance.memberSince,
+      'posts_count': instance.postsCount,
+      'average_rating': instance.averageRating,
+      'total_reviews': instance.totalReviews,
+      'call_count': instance.callCount,
+      'whatsapp_count': instance.whatsappCount,
     };

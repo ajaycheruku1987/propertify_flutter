@@ -17,6 +17,12 @@ List<ServicesResponseModel> servicesResponseModelFromJson(String str) =>
 String servicesResponseModelToJson(List<ServicesResponseModel> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
+double? _toDouble(dynamic value) {
+  if (value is num) return value.toDouble();
+  if (value is String) return double.tryParse(value);
+  return null;
+}
+
 @freezed
 class ServicesResponseModel with _$ServicesResponseModel {
   const ServicesResponseModel._();
@@ -51,6 +57,8 @@ class ServicesResponseModel with _$ServicesResponseModel {
     String? aadharVerificationStatus,
     @JsonKey(name: "owner") Owner? owner,
     @JsonKey(name: "my_review") MyReview? myReview,
+    @JsonKey(name: "call_count") int? callCount,
+    @JsonKey(name: "whatsapp_count") int? whatsappCount,
   }) = _ServicesResponseModel;
 
   bool get isCurrentlyPromoted {
@@ -122,6 +130,12 @@ class Owner with _$Owner {
     @JsonKey(name: "date_of_birth") String? dateOfBirth,
     @JsonKey(name: "username") String? username,
     @JsonKey(name: "profilepic") String? profilepic,
+    @JsonKey(name: "member_since") String? memberSince,
+    @JsonKey(name: "posts_count") int? postsCount,
+    @JsonKey(name: "average_rating", fromJson: _toDouble) double? averageRating,
+    @JsonKey(name: "total_reviews") int? totalReviews,
+    @JsonKey(name: "call_count") int? callCount,
+    @JsonKey(name: "whatsapp_count") int? whatsappCount,
   }) = _Owner;
 
   factory Owner.fromJson(Map<String, dynamic> json) => _$OwnerFromJson(json);

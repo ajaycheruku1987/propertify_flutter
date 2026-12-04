@@ -77,6 +77,10 @@ mixin _$ServicesResponseModel {
   Owner? get owner => throw _privateConstructorUsedError;
   @JsonKey(name: "my_review")
   MyReview? get myReview => throw _privateConstructorUsedError;
+  @JsonKey(name: "call_count")
+  int? get callCount => throw _privateConstructorUsedError;
+  @JsonKey(name: "whatsapp_count")
+  int? get whatsappCount => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -119,7 +123,9 @@ abstract class $ServicesResponseModelCopyWith<$Res> {
       @JsonKey(name: "aadhar_verification_status")
       String? aadharVerificationStatus,
       @JsonKey(name: "owner") Owner? owner,
-      @JsonKey(name: "my_review") MyReview? myReview});
+      @JsonKey(name: "my_review") MyReview? myReview,
+      @JsonKey(name: "call_count") int? callCount,
+      @JsonKey(name: "whatsapp_count") int? whatsappCount});
 
   $OwnerCopyWith<$Res>? get owner;
   $MyReviewCopyWith<$Res>? get myReview;
@@ -167,6 +173,8 @@ class _$ServicesResponseModelCopyWithImpl<$Res,
     Object? aadharVerificationStatus = freezed,
     Object? owner = freezed,
     Object? myReview = freezed,
+    Object? callCount = freezed,
+    Object? whatsappCount = freezed,
   }) {
     return _then(_value.copyWith(
       agentName: freezed == agentName
@@ -281,6 +289,14 @@ class _$ServicesResponseModelCopyWithImpl<$Res,
           ? _value.myReview
           : myReview // ignore: cast_nullable_to_non_nullable
               as MyReview?,
+      callCount: freezed == callCount
+          ? _value.callCount
+          : callCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      whatsappCount: freezed == whatsappCount
+          ? _value.whatsappCount
+          : whatsappCount // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 
@@ -347,7 +363,9 @@ abstract class _$$ServicesResponseModelImplCopyWith<$Res>
       @JsonKey(name: "aadhar_verification_status")
       String? aadharVerificationStatus,
       @JsonKey(name: "owner") Owner? owner,
-      @JsonKey(name: "my_review") MyReview? myReview});
+      @JsonKey(name: "my_review") MyReview? myReview,
+      @JsonKey(name: "call_count") int? callCount,
+      @JsonKey(name: "whatsapp_count") int? whatsappCount});
 
   @override
   $OwnerCopyWith<$Res>? get owner;
@@ -395,6 +413,8 @@ class __$$ServicesResponseModelImplCopyWithImpl<$Res>
     Object? aadharVerificationStatus = freezed,
     Object? owner = freezed,
     Object? myReview = freezed,
+    Object? callCount = freezed,
+    Object? whatsappCount = freezed,
   }) {
     return _then(_$ServicesResponseModelImpl(
       agentName: freezed == agentName
@@ -509,6 +529,14 @@ class __$$ServicesResponseModelImplCopyWithImpl<$Res>
           ? _value.myReview
           : myReview // ignore: cast_nullable_to_non_nullable
               as MyReview?,
+      callCount: freezed == callCount
+          ? _value.callCount
+          : callCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      whatsappCount: freezed == whatsappCount
+          ? _value.whatsappCount
+          : whatsappCount // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -545,7 +573,9 @@ class _$ServicesResponseModelImpl extends _ServicesResponseModel {
       @JsonKey(name: "aadhar_verification_status")
       this.aadharVerificationStatus,
       @JsonKey(name: "owner") this.owner,
-      @JsonKey(name: "my_review") this.myReview})
+      @JsonKey(name: "my_review") this.myReview,
+      @JsonKey(name: "call_count") this.callCount,
+      @JsonKey(name: "whatsapp_count") this.whatsappCount})
       : _imageUrls = imageUrls,
         _category = category,
         super._();
@@ -653,10 +683,16 @@ class _$ServicesResponseModelImpl extends _ServicesResponseModel {
   @override
   @JsonKey(name: "my_review")
   final MyReview? myReview;
+  @override
+  @JsonKey(name: "call_count")
+  final int? callCount;
+  @override
+  @JsonKey(name: "whatsapp_count")
+  final int? whatsappCount;
 
   @override
   String toString() {
-    return 'ServicesResponseModel(agentName: $agentName, description: $description, email: $email, phoneNumber: $phoneNumber, address: $address, city: $city, state: $state, pincode: $pincode, latitude: $latitude, longitude: $longitude, socialFacebook: $socialFacebook, socialInstagram: $socialInstagram, socialLinkedin: $socialLinkedin, imageUrls: $imageUrls, id: $id, userId: $userId, category: $category, isVerified: $isVerified, rating: $rating, ratingCount: $ratingCount, isPromoted: $isPromoted, promotedAt: $promotedAt, promotedUntil: $promotedUntil, createdAt: $createdAt, aadharCardImageUrl: $aadharCardImageUrl, aadharVerificationStatus: $aadharVerificationStatus, owner: $owner, myReview: $myReview)';
+    return 'ServicesResponseModel(agentName: $agentName, description: $description, email: $email, phoneNumber: $phoneNumber, address: $address, city: $city, state: $state, pincode: $pincode, latitude: $latitude, longitude: $longitude, socialFacebook: $socialFacebook, socialInstagram: $socialInstagram, socialLinkedin: $socialLinkedin, imageUrls: $imageUrls, id: $id, userId: $userId, category: $category, isVerified: $isVerified, rating: $rating, ratingCount: $ratingCount, isPromoted: $isPromoted, promotedAt: $promotedAt, promotedUntil: $promotedUntil, createdAt: $createdAt, aadharCardImageUrl: $aadharCardImageUrl, aadharVerificationStatus: $aadharVerificationStatus, owner: $owner, myReview: $myReview, callCount: $callCount, whatsappCount: $whatsappCount)';
   }
 
   @override
@@ -710,7 +746,11 @@ class _$ServicesResponseModelImpl extends _ServicesResponseModel {
                 other.aadharVerificationStatus == aadharVerificationStatus) &&
             (identical(other.owner, owner) || other.owner == owner) &&
             (identical(other.myReview, myReview) ||
-                other.myReview == myReview));
+                other.myReview == myReview) &&
+            (identical(other.callCount, callCount) ||
+                other.callCount == callCount) &&
+            (identical(other.whatsappCount, whatsappCount) ||
+                other.whatsappCount == whatsappCount));
   }
 
   @JsonKey(ignore: true)
@@ -744,7 +784,9 @@ class _$ServicesResponseModelImpl extends _ServicesResponseModel {
         aadharCardImageUrl,
         aadharVerificationStatus,
         owner,
-        myReview
+        myReview,
+        callCount,
+        whatsappCount
       ]);
 
   @JsonKey(ignore: true)
@@ -792,8 +834,10 @@ abstract class _ServicesResponseModel extends ServicesResponseModel {
       @JsonKey(name: "aadhar_verification_status")
       final String? aadharVerificationStatus,
       @JsonKey(name: "owner") final Owner? owner,
-      @JsonKey(name: "my_review")
-      final MyReview? myReview}) = _$ServicesResponseModelImpl;
+      @JsonKey(name: "my_review") final MyReview? myReview,
+      @JsonKey(name: "call_count") final int? callCount,
+      @JsonKey(name: "whatsapp_count")
+      final int? whatsappCount}) = _$ServicesResponseModelImpl;
   const _ServicesResponseModel._() : super._();
 
   factory _ServicesResponseModel.fromJson(Map<String, dynamic> json) =
@@ -883,6 +927,12 @@ abstract class _ServicesResponseModel extends ServicesResponseModel {
   @override
   @JsonKey(name: "my_review")
   MyReview? get myReview;
+  @override
+  @JsonKey(name: "call_count")
+  int? get callCount;
+  @override
+  @JsonKey(name: "whatsapp_count")
+  int? get whatsappCount;
   @override
   @JsonKey(ignore: true)
   _$$ServicesResponseModelImplCopyWith<_$ServicesResponseModelImpl>
@@ -1171,6 +1221,18 @@ mixin _$Owner {
   String? get username => throw _privateConstructorUsedError;
   @JsonKey(name: "profilepic")
   String? get profilepic => throw _privateConstructorUsedError;
+  @JsonKey(name: "member_since")
+  String? get memberSince => throw _privateConstructorUsedError;
+  @JsonKey(name: "posts_count")
+  int? get postsCount => throw _privateConstructorUsedError;
+  @JsonKey(name: "average_rating", fromJson: _toDouble)
+  double? get averageRating => throw _privateConstructorUsedError;
+  @JsonKey(name: "total_reviews")
+  int? get totalReviews => throw _privateConstructorUsedError;
+  @JsonKey(name: "call_count")
+  int? get callCount => throw _privateConstructorUsedError;
+  @JsonKey(name: "whatsapp_count")
+  int? get whatsappCount => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1190,7 +1252,14 @@ abstract class $OwnerCopyWith<$Res> {
       @JsonKey(name: "phone_number") String? phoneNumber,
       @JsonKey(name: "date_of_birth") String? dateOfBirth,
       @JsonKey(name: "username") String? username,
-      @JsonKey(name: "profilepic") String? profilepic});
+      @JsonKey(name: "profilepic") String? profilepic,
+      @JsonKey(name: "member_since") String? memberSince,
+      @JsonKey(name: "posts_count") int? postsCount,
+      @JsonKey(name: "average_rating", fromJson: _toDouble)
+      double? averageRating,
+      @JsonKey(name: "total_reviews") int? totalReviews,
+      @JsonKey(name: "call_count") int? callCount,
+      @JsonKey(name: "whatsapp_count") int? whatsappCount});
 }
 
 /// @nodoc
@@ -1214,6 +1283,12 @@ class _$OwnerCopyWithImpl<$Res, $Val extends Owner>
     Object? dateOfBirth = freezed,
     Object? username = freezed,
     Object? profilepic = freezed,
+    Object? memberSince = freezed,
+    Object? postsCount = freezed,
+    Object? averageRating = freezed,
+    Object? totalReviews = freezed,
+    Object? callCount = freezed,
+    Object? whatsappCount = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -1248,6 +1323,30 @@ class _$OwnerCopyWithImpl<$Res, $Val extends Owner>
           ? _value.profilepic
           : profilepic // ignore: cast_nullable_to_non_nullable
               as String?,
+      memberSince: freezed == memberSince
+          ? _value.memberSince
+          : memberSince // ignore: cast_nullable_to_non_nullable
+              as String?,
+      postsCount: freezed == postsCount
+          ? _value.postsCount
+          : postsCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      averageRating: freezed == averageRating
+          ? _value.averageRating
+          : averageRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      totalReviews: freezed == totalReviews
+          ? _value.totalReviews
+          : totalReviews // ignore: cast_nullable_to_non_nullable
+              as int?,
+      callCount: freezed == callCount
+          ? _value.callCount
+          : callCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      whatsappCount: freezed == whatsappCount
+          ? _value.whatsappCount
+          : whatsappCount // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -1267,7 +1366,14 @@ abstract class _$$OwnerImplCopyWith<$Res> implements $OwnerCopyWith<$Res> {
       @JsonKey(name: "phone_number") String? phoneNumber,
       @JsonKey(name: "date_of_birth") String? dateOfBirth,
       @JsonKey(name: "username") String? username,
-      @JsonKey(name: "profilepic") String? profilepic});
+      @JsonKey(name: "profilepic") String? profilepic,
+      @JsonKey(name: "member_since") String? memberSince,
+      @JsonKey(name: "posts_count") int? postsCount,
+      @JsonKey(name: "average_rating", fromJson: _toDouble)
+      double? averageRating,
+      @JsonKey(name: "total_reviews") int? totalReviews,
+      @JsonKey(name: "call_count") int? callCount,
+      @JsonKey(name: "whatsapp_count") int? whatsappCount});
 }
 
 /// @nodoc
@@ -1289,6 +1395,12 @@ class __$$OwnerImplCopyWithImpl<$Res>
     Object? dateOfBirth = freezed,
     Object? username = freezed,
     Object? profilepic = freezed,
+    Object? memberSince = freezed,
+    Object? postsCount = freezed,
+    Object? averageRating = freezed,
+    Object? totalReviews = freezed,
+    Object? callCount = freezed,
+    Object? whatsappCount = freezed,
   }) {
     return _then(_$OwnerImpl(
       id: freezed == id
@@ -1323,6 +1435,30 @@ class __$$OwnerImplCopyWithImpl<$Res>
           ? _value.profilepic
           : profilepic // ignore: cast_nullable_to_non_nullable
               as String?,
+      memberSince: freezed == memberSince
+          ? _value.memberSince
+          : memberSince // ignore: cast_nullable_to_non_nullable
+              as String?,
+      postsCount: freezed == postsCount
+          ? _value.postsCount
+          : postsCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      averageRating: freezed == averageRating
+          ? _value.averageRating
+          : averageRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      totalReviews: freezed == totalReviews
+          ? _value.totalReviews
+          : totalReviews // ignore: cast_nullable_to_non_nullable
+              as int?,
+      callCount: freezed == callCount
+          ? _value.callCount
+          : callCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      whatsappCount: freezed == whatsappCount
+          ? _value.whatsappCount
+          : whatsappCount // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -1338,7 +1474,13 @@ class _$OwnerImpl implements _Owner {
       @JsonKey(name: "phone_number") this.phoneNumber,
       @JsonKey(name: "date_of_birth") this.dateOfBirth,
       @JsonKey(name: "username") this.username,
-      @JsonKey(name: "profilepic") this.profilepic});
+      @JsonKey(name: "profilepic") this.profilepic,
+      @JsonKey(name: "member_since") this.memberSince,
+      @JsonKey(name: "posts_count") this.postsCount,
+      @JsonKey(name: "average_rating", fromJson: _toDouble) this.averageRating,
+      @JsonKey(name: "total_reviews") this.totalReviews,
+      @JsonKey(name: "call_count") this.callCount,
+      @JsonKey(name: "whatsapp_count") this.whatsappCount});
 
   factory _$OwnerImpl.fromJson(Map<String, dynamic> json) =>
       _$$OwnerImplFromJson(json);
@@ -1367,10 +1509,28 @@ class _$OwnerImpl implements _Owner {
   @override
   @JsonKey(name: "profilepic")
   final String? profilepic;
+  @override
+  @JsonKey(name: "member_since")
+  final String? memberSince;
+  @override
+  @JsonKey(name: "posts_count")
+  final int? postsCount;
+  @override
+  @JsonKey(name: "average_rating", fromJson: _toDouble)
+  final double? averageRating;
+  @override
+  @JsonKey(name: "total_reviews")
+  final int? totalReviews;
+  @override
+  @JsonKey(name: "call_count")
+  final int? callCount;
+  @override
+  @JsonKey(name: "whatsapp_count")
+  final int? whatsappCount;
 
   @override
   String toString() {
-    return 'Owner(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, username: $username, profilepic: $profilepic)';
+    return 'Owner(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, username: $username, profilepic: $profilepic, memberSince: $memberSince, postsCount: $postsCount, averageRating: $averageRating, totalReviews: $totalReviews, callCount: $callCount, whatsappCount: $whatsappCount)';
   }
 
   @override
@@ -1391,13 +1551,39 @@ class _$OwnerImpl implements _Owner {
             (identical(other.username, username) ||
                 other.username == username) &&
             (identical(other.profilepic, profilepic) ||
-                other.profilepic == profilepic));
+                other.profilepic == profilepic) &&
+            (identical(other.memberSince, memberSince) ||
+                other.memberSince == memberSince) &&
+            (identical(other.postsCount, postsCount) ||
+                other.postsCount == postsCount) &&
+            (identical(other.averageRating, averageRating) ||
+                other.averageRating == averageRating) &&
+            (identical(other.totalReviews, totalReviews) ||
+                other.totalReviews == totalReviews) &&
+            (identical(other.callCount, callCount) ||
+                other.callCount == callCount) &&
+            (identical(other.whatsappCount, whatsappCount) ||
+                other.whatsappCount == whatsappCount));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, firstName, lastName, email,
-      phoneNumber, dateOfBirth, username, profilepic);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      firstName,
+      lastName,
+      email,
+      phoneNumber,
+      dateOfBirth,
+      username,
+      profilepic,
+      memberSince,
+      postsCount,
+      averageRating,
+      totalReviews,
+      callCount,
+      whatsappCount);
 
   @JsonKey(ignore: true)
   @override
@@ -1422,7 +1608,14 @@ abstract class _Owner implements Owner {
       @JsonKey(name: "phone_number") final String? phoneNumber,
       @JsonKey(name: "date_of_birth") final String? dateOfBirth,
       @JsonKey(name: "username") final String? username,
-      @JsonKey(name: "profilepic") final String? profilepic}) = _$OwnerImpl;
+      @JsonKey(name: "profilepic") final String? profilepic,
+      @JsonKey(name: "member_since") final String? memberSince,
+      @JsonKey(name: "posts_count") final int? postsCount,
+      @JsonKey(name: "average_rating", fromJson: _toDouble)
+      final double? averageRating,
+      @JsonKey(name: "total_reviews") final int? totalReviews,
+      @JsonKey(name: "call_count") final int? callCount,
+      @JsonKey(name: "whatsapp_count") final int? whatsappCount}) = _$OwnerImpl;
 
   factory _Owner.fromJson(Map<String, dynamic> json) = _$OwnerImpl.fromJson;
 
@@ -1450,6 +1643,24 @@ abstract class _Owner implements Owner {
   @override
   @JsonKey(name: "profilepic")
   String? get profilepic;
+  @override
+  @JsonKey(name: "member_since")
+  String? get memberSince;
+  @override
+  @JsonKey(name: "posts_count")
+  int? get postsCount;
+  @override
+  @JsonKey(name: "average_rating", fromJson: _toDouble)
+  double? get averageRating;
+  @override
+  @JsonKey(name: "total_reviews")
+  int? get totalReviews;
+  @override
+  @JsonKey(name: "call_count")
+  int? get callCount;
+  @override
+  @JsonKey(name: "whatsapp_count")
+  int? get whatsappCount;
   @override
   @JsonKey(ignore: true)
   _$$OwnerImplCopyWith<_$OwnerImpl> get copyWith =>
