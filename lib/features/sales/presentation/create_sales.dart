@@ -204,9 +204,7 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                 CommonTextFormField(
                   label: l10n.reraNumber,
                   controller: _reraController,
-                  isRequired: true,
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? l10n.required : null,
+                  isRequired: false,
                 ),
                 const SizedBox(height: 16),
                 const PropertyTypeSelector(),
