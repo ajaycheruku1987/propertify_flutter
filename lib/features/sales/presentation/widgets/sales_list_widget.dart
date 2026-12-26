@@ -24,6 +24,15 @@ class SalesListWidget extends StatefulWidget {
 class _SalesListWidgetState extends State<SalesListWidget> {
   ScrollController? _scrollController;
 
+  List<Widget> _tryGetOverlapInjector(BuildContext context) {
+    try {
+      final handle = NestedScrollView.sliverOverlapAbsorberHandleFor(context);
+      return [SliverOverlapInjector(handle: handle)];
+    } catch (_) {
+      return [];
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -135,11 +144,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
               content = CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverOverlapInjector(
-                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                      context,
-                    ),
-                  ),
+                  ..._tryGetOverlapInjector(context),
                   if (homeState.activeSalesFilter != null)
                     SliverPersistentHeader(
                       pinned: true,
@@ -162,11 +167,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
               content = CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverOverlapInjector(
-                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                      context,
-                    ),
-                  ),
+                  ..._tryGetOverlapInjector(context),
                   if (homeState.activeSalesFilter != null)
                     SliverPersistentHeader(
                       pinned: true,
@@ -192,11 +193,7 @@ class _SalesListWidgetState extends State<SalesListWidget> {
               content = CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverOverlapInjector(
-                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                      context,
-                    ),
-                  ),
+                  ..._tryGetOverlapInjector(context),
                   if (homeState.activeSalesFilter != null)
                     SliverPersistentHeader(
                       pinned: true,

@@ -48,9 +48,9 @@ class BottomNavigationWidget extends StatelessWidget {
               const SizedBox(width: 60), // Space for FAB
               _buildNavItem(
                 index: 2,
-                icon: Icons.notifications_outlined,
-                activeIcon: Icons.notifications,
-                label: l10n.notifications,
+                icon: Icons.apartment_outlined,
+                activeIcon: Icons.apartment,
+                label: l10n.projects,
               ),
               _buildNavItem(
                 index: 3,

@@ -153,10 +153,10 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final List<String> tabs = [
-      l10n.feeds,
       l10n.projects,
-      l10n.requests,
-      l10n.services,
+      // l10n.feeds,
+      // l10n.requests,
+      // l10n.services,
     ];
 
     return BlocConsumer<HomeBloc, HomeState>(
@@ -239,61 +239,61 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
           ),
           const SizedBox(width: 8),
           _buildAddListingButton(),
-          // const SizedBox(width: 8),
-          // BlocBuilder<NotificationsBloc, NotificationsState>(
-          //   builder: (context, state) {
-          //     final unreadCount = state.unreadNotifications.length;
-          //     return GestureDetector(
-          //       onTap: () {
-          //         context.push(NotificationsScreen.routeName);
-          //       },
-          //       child: Stack(
-          //         children: [
-          //           Container(
-          //             height: 42,
-          //             width: 42,
-          //             alignment: Alignment.center,
-          //             decoration: BoxDecoration(
-          //               color: Colors.white,
-          //               borderRadius: BorderRadius.circular(50),
-          //               border: Border.all(color: Colors.grey.shade300),
-          //             ),
-          //             child: const Icon(
-          //               Icons.notifications_outlined,
-          //               size: 24,
-          //               color: Colors.black54,
-          //             ),
-          //           ),
-          //           if (unreadCount > 0)
-          //             Positioned(
-          //               right: 3,
-          //               top: 3,
-          //               child: Container(
-          //                 padding: const EdgeInsets.all(4),
-          //                 decoration: const BoxDecoration(
-          //                   color: Colors.red,
-          //                   shape: BoxShape.circle,
-          //                 ),
-          //                 constraints: const BoxConstraints(
-          //                   minWidth: 16,
-          //                   minHeight: 16,
-          //                 ),
-          //                 child: Text(
-          //                   '$unreadCount',
-          //                   style: const TextStyle(
-          //                     color: Colors.white,
-          //                     fontSize: 8,
-          //                     fontWeight: FontWeight.bold,
-          //                   ),
-          //                   textAlign: TextAlign.center,
-          //                 ),
-          //               ),
-          //             ),
-          //         ],
-          //       ),
-          //     );
-          //   },
-          // ),
+          const SizedBox(width: 8),
+          BlocBuilder<NotificationsBloc, NotificationsState>(
+            builder: (context, state) {
+              final unreadCount = state.unreadNotifications.length;
+              return GestureDetector(
+                onTap: () {
+                  context.push(MyPostCommentsScreen.routeName);
+                },
+                child: Stack(
+                  children: [
+                    Container(
+                      height: 42,
+                      width: 42,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(50),
+                        border: Border.all(color: Colors.grey.shade300),
+                      ),
+                      child: const Icon(
+                        Icons.notifications_outlined,
+                        size: 24,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    if (unreadCount > 0)
+                      Positioned(
+                        right: 3,
+                        top: 3,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 16,
+                            minHeight: 16,
+                          ),
+                          child: Text(
+                            '$unreadCount',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -1027,7 +1027,7 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
       hasActiveFilter = state.activeServicesFilter != null;
     }
 
-    final maxHeight = 295.0;
+    final maxHeight = 200.0;
 
     return NestedScrollView(
       headerSliverBuilder: (context, innerBoxIsScrolled) {
@@ -1105,29 +1105,29 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
                               ),
                             ),
 
-                          // Navigation Tabs - fades out
-                          if (fadeOpacity > 0)
-                            SizedBox(
-                              height: 95.0 * fadeOpacity,
-                              child: Opacity(
-                                opacity: fadeOpacity,
-                                child: ClipRect(
-                                  child: OverflowBox(
-                                    maxHeight: 109.0,
-                                    alignment: Alignment.topCenter,
-                                    child: NavigationTabs(
-                                      tabs: tabs,
-                                      selectedIndex: state.homeIndex,
-                                      onTabSelected: (index) {
-                                        context.read<HomeBloc>().add(
-                                          HomeEvent.setHomeIndex(index),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                          // Navigation Tabs - removed
+                          // if (fadeOpacity > 0)
+                          //   SizedBox(
+                          //     height: 95.0 * fadeOpacity,
+                          //     child: Opacity(
+                          //       opacity: fadeOpacity,
+                          //       child: ClipRect(
+                          //         child: OverflowBox(
+                          //           maxHeight: 109.0,
+                          //           alignment: Alignment.topCenter,
+                          //           child: NavigationTabs(
+                          //             tabs: tabs,
+                          //             selectedIndex: state.homeIndex,
+                          //             onTabSelected: (index) {
+                          //               context.read<HomeBloc>().add(
+                          //                 HomeEvent.setHomeIndex(index),
+                          //               );
+                          //             },
+                          //           ),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ),
                           Padding(
                             padding: const EdgeInsets.only(
                               left: 16,
@@ -1449,11 +1449,11 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
       case 1:
         return ReelsScreen();
       case 2:
-        return const MyPostCommentsScreen();
+        return _buildSalesContent();
       case 3:
         return ProfileScreen();
       default:
-        return _buildFeedsContent();
+        return _buildSalesContent();
     }
   }
 }
