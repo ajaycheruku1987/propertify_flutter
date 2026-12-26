@@ -182,10 +182,20 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
           FloatingActionButtonLocation.centerDocked,
           floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
           bottomNavigationBar: BottomNavigationWidget(
-            selectedIndex: context.watch<HomeBloc>().state.bottomNavIndex,
+            selectedIndex: (state.bottomNavIndex == 0 && state.homeIndex == 1)
+                ? 2
+                : state.bottomNavIndex,
             isLoggedIn: state.showAddButton,
             onItemTapped: (index) {
-              context.read<HomeBloc>().add(HomeEvent.setBottomNavIndex(index));
+              if (index == 2) {
+                context.read<HomeBloc>().add(const HomeEvent.setBottomNavIndex(0));
+                context.read<HomeBloc>().add(const HomeEvent.setHomeIndex(1));
+              } else {
+                context.read<HomeBloc>().add(HomeEvent.setBottomNavIndex(index));
+                if (index == 0) {
+                  context.read<HomeBloc>().add(const HomeEvent.setHomeIndex(0));
+                }
+              }
             },
           ),
         );
@@ -1449,11 +1459,12 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
       case 1:
         return ReelsScreen();
       case 2:
-        return _buildSalesContent();
+        final homeState = context.watch<HomeBloc>().state;
+        return mainContent(homeState.copyWith(homeIndex: 1), tabs);
       case 3:
         return ProfileScreen();
       default:
-        return _buildSalesContent();
+        return _buildFeedsContent();
     }
   }
 }
