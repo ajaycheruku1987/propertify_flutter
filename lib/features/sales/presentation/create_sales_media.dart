@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:propertify/core/notify_message.dart';
-import 'package:propertify/features/home/bloc/home_bloc.dart';
 import 'package:propertify/features/home/presentation/home_screen.dart';
 
 import '../../sales/bloc/sales_bloc.dart';

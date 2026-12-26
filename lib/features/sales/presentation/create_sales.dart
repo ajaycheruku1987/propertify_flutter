@@ -48,6 +48,8 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
   final TextEditingController _maxPriceController = TextEditingController();
   final TextEditingController _possessionDateController =
       TextEditingController();
+  final TextEditingController _launchDateController =
+      TextEditingController();
 
   String _selectedAreaUnit = 'SqFts';
 
@@ -55,6 +57,10 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
   double? _selectedLongitude;
   String? _selectedCity;
   String? _selectedAddress;
+
+  String? _selectedProjectStatus;
+  String? _selectedApprovalAuthority;
+  final List<String> _selectedConfigurations = [];
 
   @override
   void initState() {
@@ -139,7 +145,24 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
     _minPriceController.dispose();
     _maxPriceController.dispose();
     _possessionDateController.dispose();
+    _launchDateController.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectLaunchDate() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null) {
+      setState(() {
+        _launchDateController.text = DateFormat(
+          'dd-MM-yyyy',
+        ).format(picked);
+      });
+    }
   }
 
   Future<void> _selectPossessionDate() async {
@@ -310,6 +333,8 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                             });
                           },
                         ),
+                        const SizedBox(height: 16),
+                        _buildCategorySpecificFields(state.selectedPropertyType, l10n),
                       ],
                     );
                   },
@@ -348,8 +373,15 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                           ),
                         ],
                         isRequired: true,
-                        validator: (v) =>
-                            v == null || v.trim().isEmpty ? l10n.required : null,
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) return l10n.required;
+                          final minP = double.tryParse(_minPriceController.text.trim()) ?? 0;
+                          final maxP = double.tryParse(v.trim()) ?? 0;
+                          if (minP > 0 && maxP < minP) {
+                            return 'Max price must be ≥ min price';
+                          }
+                          return null;
+                        },
                       ),
                     ),
                   ],
@@ -367,16 +399,30 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                 ),
                 const SizedBox(height: 16),
                 GestureDetector(
-                  onTap: _selectPossessionDate,
+                  onTap: _selectLaunchDate,
                   child: AbsorbPointer(
                     child: CommonTextFormField(
-                      label: l10n.possessionDate,
-                      controller: _possessionDateController,
+                      label: 'Project Launch Date',
+                      controller: _launchDateController,
                       suffixIcon: const Icon(Icons.calendar_month),
-                      hintText: l10n.selectPossessionDate,
+                      hintText: 'Select Project Launch Date',
                     ),
                   ),
                 ),
+                if (_selectedProjectStatus == 'Under Construction') ...[
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: _selectPossessionDate,
+                    child: AbsorbPointer(
+                      child: CommonTextFormField(
+                        label: l10n.possessionDate,
+                        controller: _possessionDateController,
+                        suffixIcon: const Icon(Icons.calendar_month),
+                        hintText: l10n.selectPossessionDate,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 // Address (reused from Create Post)
                 AddressInput(
@@ -396,7 +442,7 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                     // Store locally for sales creation
                     _selectedAddress = address;
                     _addressController.text = address;
-                    _selectedCity = (village != null && village.trim().isNotEmpty)
+                    _selectedCity = village.trim().isNotEmpty
                         ? '$village, $city'
                         : city;
                     _cityController.text = _selectedCity ?? city;
@@ -413,7 +459,7 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                     );
                     context.read<CreatePostBloc>().add(
                       CreatePostEvent.locationChanged(
-                        location: (village != null && village.trim().isNotEmpty)
+                        location: village.trim().isNotEmpty
                             ? '$city, $village'
                             : city,
                       ),
@@ -567,14 +613,31 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
                           );
 
                           final String? possessionDate =
-                              _possessionDateController.text.trim().isEmpty
-                              ? null
-                              : _possessionDateController.text.trim();
+                              (_selectedProjectStatus == 'Under Construction' &&
+                                      _possessionDateController.text.trim().isNotEmpty)
+                                  ? _possessionDateController.text.trim()
+                                  : (_launchDateController.text.trim().isNotEmpty
+                                      ? _launchDateController.text.trim()
+                                      : null);
 
+                          final List<String> specParts = [];
+                          if (_selectedProjectStatus != null && _selectedProjectStatus!.isNotEmpty) {
+                            specParts.add(_selectedProjectStatus!);
+                          }
+                          if (_selectedApprovalAuthority != null && _selectedApprovalAuthority!.isNotEmpty) {
+                            specParts.add(_selectedApprovalAuthority!);
+                          }
+                          if (_selectedConfigurations.isNotEmpty) {
+                            specParts.add(_selectedConfigurations.join(', '));
+                          }
+                          if (_launchDateController.text.trim().isNotEmpty) {
+                            specParts.add('Launched: ${_launchDateController.text.trim()}');
+                          }
+                          if (_saleSpecificationController.text.trim().isNotEmpty) {
+                            specParts.add(_saleSpecificationController.text.trim());
+                          }
                           final String? saleSpecification =
-                              _saleSpecificationController.text.trim().isEmpty
-                              ? null
-                              : _saleSpecificationController.text.trim();
+                              specParts.isNotEmpty ? specParts.join(' | ') : null;
 
                           final existingDraft = context.read<SalesBloc>().state.createSalesDataModel;
                           final draft = CreateSalesDataModel(
@@ -618,6 +681,105 @@ class _CreateSalesScreenState extends State<CreateSalesScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildCategorySpecificFields(String type, AppLocalizations l10n) {
+    final lowerType = type.toLowerCase().trim();
+    final bool isApartment = lowerType.contains('apartment');
+    final bool isVilla = lowerType.contains('villa');
+    final bool isPlot = lowerType.contains('plot') || lowerType.contains('land') || lowerType.contains('properties');
+    final bool isCommercial = lowerType.contains('commercial');
+
+    List<String> availableConfigs = [];
+    if (isApartment) {
+      availableConfigs = ['1 BHK', '2 BHK', '3 BHK', '4 BHK', '5+ BHK'];
+    } else if (isVilla) {
+      availableConfigs = ['2 BHK Villa', '3 BHK Villa', '4 BHK Villa', '5+ BHK Villa'];
+    } else if (isCommercial) {
+      availableConfigs = ['Office Space', 'Retail Shop', 'Showroom', 'Warehouse'];
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (isPlot) ...[
+          CommonDropdownFormField<String>(
+            label: 'Approval Authority',
+            value: _selectedApprovalAuthority,
+            items: const [
+              DropdownMenuItem(value: 'HMDA Approved', child: Text('HMDA Approved')),
+              DropdownMenuItem(value: 'DTCP Approved', child: Text('DTCP Approved')),
+              DropdownMenuItem(value: 'RERA Approved', child: Text('RERA Approved')),
+              DropdownMenuItem(value: 'Municipal Approved', child: Text('Municipal Approved')),
+              DropdownMenuItem(value: 'Gram Panchayat Approved', child: Text('Gram Panchayat Approved')),
+              DropdownMenuItem(value: 'Others', child: Text('Others')),
+            ],
+            onChanged: (val) {
+              setState(() {
+                _selectedApprovalAuthority = val;
+              });
+            },
+          ),
+          const SizedBox(height: 16),
+        ] else if (isApartment || isVilla || isCommercial) ...[
+          CommonDropdownFormField<String>(
+            label: 'Construction / Project Status',
+            value: _selectedProjectStatus,
+            items: const [
+              DropdownMenuItem(value: 'Under Construction', child: Text('Under Construction')),
+              DropdownMenuItem(value: 'Ready to Move', child: Text('Ready to Move')),
+              DropdownMenuItem(value: 'Pre-launch', child: Text('Pre-launch')),
+              DropdownMenuItem(value: 'Newly Launched', child: Text('Newly Launched')),
+            ],
+            onChanged: (val) {
+              setState(() {
+                _selectedProjectStatus = val;
+              });
+            },
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (availableConfigs.isNotEmpty) ...[
+          Text(
+            isCommercial ? 'Available Commercial Unit Types' : 'Available Configurations',
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: availableConfigs.map((config) {
+              final isSelected = _selectedConfigurations.contains(config);
+              return FilterChip(
+                label: Text(config),
+                selected: isSelected,
+                selectedColor: Theme.of(context).primaryColor,
+                backgroundColor: Colors.grey.shade100,
+                labelStyle: TextStyle(
+                  color: isSelected ? Colors.white : Colors.black87,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                  fontSize: 13,
+                ),
+                onSelected: (selected) {
+                  setState(() {
+                    if (selected) {
+                      _selectedConfigurations.add(config);
+                    } else {
+                      _selectedConfigurations.remove(config);
+                    }
+                  });
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 16),
+        ],
+      ],
     );
   }
 }
