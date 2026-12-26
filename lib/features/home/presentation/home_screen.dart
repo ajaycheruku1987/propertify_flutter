@@ -453,6 +453,7 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
                   context
                       .read<HomeBloc>()
                       .add(const HomeEvent.updateSearchQuery(''));
+                  _searchController.clear();
                   context.read<FeedBloc>().add(
                     FeedEvent.getFeedsEvent(
                       latitude: context.read<HomeBloc>().state.currentLat,
@@ -546,18 +547,30 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
               selected: isSelected,
               onSelected: (selected) {
                 if (!selected) return;
+                if (catName == 'All') {
+                  context.read<HomeBloc>().add(const HomeEvent.updateSalesFilter(null));
+                  context.read<HomeBloc>().add(const HomeEvent.updateSearchQuery(''));
+                  _searchController.clear();
+                  context.read<SalesBloc>().add(
+                    SalesEvent.getSalesEvent(
+                      latitude: homeState.currentLat,
+                      longitude: homeState.currentLng,
+                      radiusKm: 15,
+                    ),
+                  );
+                  return;
+                }
                 final currentFilter = homeState.activeSalesFilter ?? {};
                 final newFilter = Map<String, dynamic>.from(currentFilter);
-                if (catName == 'All') {
-                  newFilter.remove('propertyTypes');
-                } else {
-                  newFilter['propertyTypes'] = [catName];
-                }
+                newFilter['propertyTypes'] = [catName];
                 context.read<HomeBloc>().add(HomeEvent.updateSalesFilter(newFilter));
                 context.read<SalesBloc>().add(
                   SalesEvent.getSalesEvent(
                     search: homeState.searchQuery,
-                    propertyTypes: catName == 'All' ? null : [catName],
+                    propertyTypes: [catName],
+                    latitude: homeState.currentLat,
+                    longitude: homeState.currentLng,
+                    radiusKm: 15,
                   ),
                 );
               },
@@ -608,13 +621,22 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
               selected: isSelected,
               onSelected: (selected) {
                 if (!selected) return;
+                if (catName == 'All') {
+                  context.read<HomeBloc>().add(const HomeEvent.updateRequestsFilter(null));
+                  context.read<HomeBloc>().add(const HomeEvent.updateSearchQuery(''));
+                  _searchController.clear();
+                  context.read<RequestsBloc>().add(
+                    RequestsEvent.getRequests(
+                      latitude: homeState.currentLat,
+                      longitude: homeState.currentLng,
+                      radiusKm: 5,
+                    ),
+                  );
+                  return;
+                }
                 final currentFilter = homeState.activeRequestsFilter ?? {};
                 final newFilter = Map<String, dynamic>.from(currentFilter);
-                if (catName == 'All') {
-                  newFilter.remove('categoryType');
-                } else {
-                  newFilter['categoryType'] = catName;
-                }
+                newFilter['categoryType'] = catName;
                 context.read<HomeBloc>().add(HomeEvent.updateRequestsFilter(newFilter));
                 context.read<RequestsBloc>().add(
                   RequestsEvent.getRequests(
@@ -674,18 +696,27 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
               selected: isSelected,
               onSelected: (selected) {
                 if (!selected) return;
+                if (catName == 'All') {
+                  context.read<HomeBloc>().add(const HomeEvent.updateServicesFilter(null));
+                  context.read<HomeBloc>().add(const HomeEvent.updateSearchQuery(''));
+                  _searchController.clear();
+                  context.read<ServicesBloc>().add(
+                    ServicesEvent.getServicesEvent(
+                      latitude: homeState.currentLat,
+                      longitude: homeState.currentLng,
+                      radiusKm: 5,
+                    ),
+                  );
+                  return;
+                }
                 final currentFilter = homeState.activeServicesFilter ?? {};
                 final newFilter = Map<String, dynamic>.from(currentFilter);
-                if (catName == 'All') {
-                  newFilter.remove('categories');
-                } else {
-                  newFilter['categories'] = [catName];
-                }
+                newFilter['categories'] = [catName];
                 context.read<HomeBloc>().add(HomeEvent.updateServicesFilter(newFilter));
                 context.read<ServicesBloc>().add(
                   ServicesEvent.getServicesEvent(
                     search: homeState.searchQuery,
-                    categoryNames: catName == 'All' ? null : [catName],
+                    categoryNames: [catName],
                     latitude: homeState.currentLat,
                     longitude: homeState.currentLng,
                     radiusKm: 15,
@@ -1170,6 +1201,9 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
                                   context.read<SalesBloc>().add(
                                     SalesEvent.getSalesEvent(
                                       search: searchQuery,
+                                      latitude: homeState.currentLat,
+                                      longitude: homeState.currentLng,
+                                      radiusKm: 15,
                                     ),
                                   );
                                 } else if (currentTabIndex == 2) {
@@ -1278,7 +1312,11 @@ class _HomeScreenContentState extends State<_HomeScreenContent>
                                         const HomeEvent.updateSearchQuery(''),
                                       );
                                       context.read<SalesBloc>().add(
-                                        const SalesEvent.getSalesEvent(),
+                                        SalesEvent.getSalesEvent(
+                                          latitude: homeState.currentLat,
+                                          longitude: homeState.currentLng,
+                                          radiusKm: 15,
+                                        ),
                                       );
                                     },
                                   );

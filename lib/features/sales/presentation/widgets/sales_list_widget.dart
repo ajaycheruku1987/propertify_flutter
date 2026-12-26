@@ -473,13 +473,27 @@ class _SalesListWidgetState extends State<SalesListWidget> {
                       ],
                     ),
                   ),
-                  if ((state.salesList?.salerecords ?? []).isEmpty)
-                    if (companyState.myCompany == null)
-                      SliverFillRemaining(
-                        child: Center(child: Text(l10n.noSalesAvailable)),
-                      )
-                    else
-                      const SliverToBoxAdapter(child: SizedBox.shrink())
+                  if ((state.salesList?.salerecords ?? []).isEmpty && !state.isLoading)
+                    SliverFillRemaining(
+                      child: Center(
+                        child: Text(
+                          () {
+                            final propertyTypes = homeState.activeSalesFilter?['propertyTypes'] as List?;
+                            if (propertyTypes != null && propertyTypes.isNotEmpty && !propertyTypes.contains('All')) {
+                              return 'No ${propertyTypes.first.toString().toLowerCase()} available';
+                            }
+                            return l10n.noSalesAvailable;
+                          }(),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                    )
+                  else if ((state.salesList?.salerecords ?? []).isEmpty)
+                    const SliverToBoxAdapter(child: SizedBox.shrink())
                   else
                     SliverPadding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),

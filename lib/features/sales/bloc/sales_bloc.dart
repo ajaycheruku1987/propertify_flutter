@@ -76,40 +76,47 @@ class SalesBloc extends Bloc<SalesEvent, SalesState> {
         _lastSearch = search;
       }
 
-      // Local search: fetch pages recursively and filter client-side
-      if (search != null && search.trim().isNotEmpty) {
-        final query = search.trim();
+      final bool hasActiveFilter = (search != null && search.trim().isNotEmpty) ||
+          (propertyTypes != null && propertyTypes.isNotEmpty && !propertyTypes.contains('All'));
+
+      // Local search & filtering: fetch pages recursively and filter client-side
+      if (hasActiveFilter) {
+        final query = search?.trim() ?? '';
         _currentSearchQuery = query;
 
-        int currentOffset = 0;
-        final List<SaleRecord> accumulatedMatched = [];
+        int currentOffset = offset;
+        final List<SaleRecord> accumulatedMatched = offset > 0 ? List.from(state.salesList?.salerecords ?? []) : [];
         SalesModel? lastModel;
 
-        emit(
-          state.copyWith(
-            isLoading: true,
-            salesList: SalesModel(salerecords: []),
-            currentOffset: 0,
-            hasMoreData: true,
-          ),
-        );
+        if (offset == 0) {
+          emit(
+            state.copyWith(
+              isLoading: true,
+              salesList: SalesModel(salerecords: []),
+              currentOffset: 0,
+              hasMoreData: true,
+            ),
+          );
+        } else {
+          emit(state.copyWith(isLoading: true));
+        }
 
         while (true) {
-          if (_currentSearchQuery != query) return;
+          if (search != null && search.trim().isNotEmpty && _currentSearchQuery != query) return;
 
           final Either<Failure, SalesModel> salesResponseEither =
               await _salesRepo.getSales(
-                propertyTypes: propertyTypes,
+                propertyTypes: null, // filter client-side for 100% reliability
                 city: city,
                 latitude: latitude,
                 longitude: longitude,
                 radiusKm: radiusKm,
-                search: null, // local filtering only
+                search: null,
                 limit: limit,
                 offset: currentOffset,
               );
 
-          if (_currentSearchQuery != query) return;
+          if (search != null && search.trim().isNotEmpty && _currentSearchQuery != query) return;
 
           bool shouldBreak = false;
           salesResponseEither.fold(
@@ -130,13 +137,24 @@ class SalesBloc extends Bloc<SalesEvent, SalesState> {
               } else {
                 final lowercaseQuery = query.toLowerCase();
                 final matched = records.where((sale) {
-                  final nameMatch = sale.projectName?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  final descMatch = sale.description?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  final typeMatch = sale.propertyType?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  final cityMatch = sale.city?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  final addressMatch = sale.address?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  final locationMatch = sale.location?.toLowerCase().contains(lowercaseQuery) ?? false;
-                  return nameMatch || descMatch || typeMatch || cityMatch || addressMatch || locationMatch;
+                  // Check propertyType filter
+                  if (propertyTypes != null && propertyTypes.isNotEmpty && !propertyTypes.contains('All')) {
+                    final matchesType = propertyTypes.any((t) => _matchesPropertyType(sale.propertyType, t));
+                    if (!matchesType) return false;
+                  }
+                  // Check search query filter
+                  if (query.isNotEmpty) {
+                    final nameMatch = sale.projectName?.toLowerCase().contains(lowercaseQuery) ?? false;
+                    final descMatch = sale.description?.toLowerCase().contains(lowercaseQuery) ?? false;
+                    final typeMatch = _matchesPropertyType(sale.propertyType, query);
+                    final cityMatch = sale.city?.toLowerCase().contains(lowercaseQuery) ?? false;
+                    final addressMatch = sale.address?.toLowerCase().contains(lowercaseQuery) ?? false;
+                    final locationMatch = sale.location?.toLowerCase().contains(lowercaseQuery) ?? false;
+                    if (!(nameMatch || descMatch || typeMatch || cityMatch || addressMatch || locationMatch)) {
+                      return false;
+                    }
+                  }
+                  return true;
                 }).toList();
 
                 accumulatedMatched.addAll(matched);
@@ -153,6 +171,8 @@ class SalesBloc extends Bloc<SalesEvent, SalesState> {
 
                 if (records.length < limit) {
                   shouldBreak = true;
+                } else if (accumulatedMatched.length >= limit) {
+                  shouldBreak = true;
                 }
               }
             },
@@ -162,13 +182,13 @@ class SalesBloc extends Bloc<SalesEvent, SalesState> {
           currentOffset += limit;
         }
 
-        if (_currentSearchQuery == query) {
+        if (search == null || search.trim().isEmpty || _currentSearchQuery == query) {
           emit(state.copyWith(isLoading: false, hasMoreData: false));
         }
         return;
       }
 
-      // Search cleared — reset and load normally
+      // Search and filters cleared — reset and load normally
       if (_currentSearchQuery != null) {
         _currentSearchQuery = null;
       }
@@ -880,5 +900,19 @@ class SalesBloc extends Bloc<SalesEvent, SalesState> {
       ));
     }
   }
+
+  bool _matchesPropertyType(String? saleTypeStr, String filterTypeStr) {
+    if (saleTypeStr == null) return false;
+    final saleType = saleTypeStr.toLowerCase().replaceAll(RegExp(r'[\s_]+'), '');
+    final filterType = filterTypeStr.toLowerCase().replaceAll(RegExp(r'[\s_]+'), '');
+
+    if (saleType == filterType) return true;
+    if (saleType + 's' == filterType || filterType + 's' == saleType) return true;
+    if (saleType + 'es' == filterType || filterType + 'es' == saleType) return true;
+    if ((saleType.contains('plot') && filterType.contains('plot'))) return true;
+    if (saleType.contains(filterType) || filterType.contains(saleType)) return true;
+
+    return false;
   }
+}
 
