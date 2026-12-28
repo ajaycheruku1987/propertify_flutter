@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:blurry_modal_progress_hud/blurry_modal_progress_hud.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +11,7 @@ import 'package:propertify/features/create_post/presentation/widgets/address_inp
 import 'package:propertify/l10n/app_localizations.dart';
 import 'package:propertify/utils/common_widgets/common_textfield.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import '../../../core/services/iap_service.dart';
 import '../../../core/services/razorpay_service.dart';
 import '../../../utils/image_picker_util.dart';
 import '../../../utils/custom_toast.dart';
@@ -33,6 +35,7 @@ class _CreateBannerAdScreenState extends State<CreateBannerAdScreen> {
   String? _selectedPlanId;
   bool _termsAccepted = false;
   late RazorpayService _razorpayService;
+  late IapService _iapService;
   bool _isProcessingPayment = false;
 
   // Location details
@@ -68,6 +71,27 @@ class _CreateBannerAdScreenState extends State<CreateBannerAdScreen> {
   void initState() {
     super.initState();
     _razorpayService = RazorpayService();
+    _iapService = IapService();
+
+    if (!kIsWeb && Platform.isIOS) {
+      _iapService.initialize();
+      _fetchAppleProducts();
+    }
+  }
+
+  Future<void> _fetchAppleProducts() async {
+    final products = await _iapService.fetchProducts({'15days', '30days'});
+    if (!mounted) return;
+    if (products.isNotEmpty) {
+      setState(() {
+        for (var plan in _plans) {
+          final productId = plan['days'] == '30' ? '30days' : '15days';
+          if (products.containsKey(productId)) {
+            plan['display_price'] = products[productId]!.price;
+          }
+        }
+      });
+    }
   }
 
   @override
@@ -76,6 +100,7 @@ class _CreateBannerAdScreenState extends State<CreateBannerAdScreen> {
     _addressController.dispose();
     _cityController.dispose();
     _razorpayService.dispose();
+    _iapService.dispose();
     super.dispose();
   }
 
@@ -615,6 +640,50 @@ class _CreateBannerAdScreenState extends State<CreateBannerAdScreen> {
       final amount = bannerAd.amount!;
       final planTitle = bannerAd.planName ?? 'Unknown';
       final days = bannerAd.planDays!;
+
+      if (!kIsWeb && Platform.isIOS) {
+        final productId = days == 30 ? '30days' : '15days';
+
+        final started = await _iapService.buyProduct(
+          productId: productId,
+          entityId: bannerAd.id!,
+          contentType: ContentType.BANNER_AD.value,
+          durationDays: days,
+          onSuccess: (purchaseDetails, verifyResponse) {
+            if (mounted) {
+              setState(() {
+                _isProcessingPayment = false;
+              });
+              CustomToast.showSuccessToast(
+                msg: 'Banner Ad Promoted Successfully!',
+              ).then((value) => context.pop());
+              context.read<ProfileBloc>().add(const ProfileEvent.loadBannerAds());
+            }
+          },
+          onFailure: (message) {
+            if (mounted) {
+              setState(() {
+                _isProcessingPayment = false;
+              });
+              CustomToast.showErrorToast(msg: message);
+            }
+          },
+          onPending: () {
+            if (mounted) {
+              setState(() {
+                _isProcessingPayment = true;
+              });
+            }
+          },
+        );
+
+        if (!started && mounted) {
+          setState(() {
+            _isProcessingPayment = false;
+          });
+        }
+        return;
+      }
 
       // Create order
       final orderResponse = await _razorpayService.createOrder(

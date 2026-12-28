@@ -1,9 +1,12 @@
+import 'dart:io';
 import 'package:blurry_modal_progress_hud/blurry_modal_progress_hud.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:propertify/core/app_theme.dart';
 import 'package:propertify/core/content_type.dart';
+import 'package:propertify/core/services/iap_service.dart';
 import 'package:propertify/core/services/razorpay_service.dart';
 import 'package:propertify/features/profile/bloc/profile_bloc.dart';
 import 'package:propertify/utils/common_widgets/payment_failed_screen.dart';
@@ -33,6 +36,7 @@ class SelectPlanScreen extends StatefulWidget {
 class _SelectPlanScreenState extends State<SelectPlanScreen> {
   String _selectedPlan = '15_days';
   late RazorpayService _razorpayService;
+  late IapService _iapService;
   bool _isProcessingPayment = false;
   late List<Map<String, dynamic>> _plans;
 
@@ -44,9 +48,63 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
   void initState() {
     super.initState();
     _razorpayService = RazorpayService();
+    _iapService = IapService();
     _plans = _getPlansForContentType(widget.contentType);
     if (_plans.isNotEmpty && !_plans.any((p) => p['id'] == _selectedPlan)) {
       _selectedPlan = _plans.first['id'];
+    }
+
+    if (!kIsWeb && Platform.isIOS) {
+      _iapService.initialize(
+        onSuccess: (purchaseDetails, verifyResponse) {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = false;
+            });
+            final selectedPlan = _plans.firstWhere(
+              (p) => p['id'] == _selectedPlan,
+              orElse: () => _plans.first,
+            );
+            context.pushReplacement(
+              '${PaymentSuccessScreen.routeName}?contentType=${widget.contentType.value}&planTitle=${selectedPlan['title']}',
+            );
+          }
+        },
+        onFailure: (message) {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = false;
+            });
+            context.push(
+              '${PaymentFailedScreen.routeName}?errorMessage=${Uri.encodeComponent(message)}',
+            );
+          }
+        },
+        onPending: () {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = true;
+            });
+          }
+        },
+      );
+      _fetchAppleProducts();
+    }
+  }
+
+  /// Fetch localized product prices from StoreKit for iOS
+  Future<void> _fetchAppleProducts() async {
+    final products = await _iapService.fetchProducts({'15days', '30days'});
+    if (!mounted) return;
+    if (products.isNotEmpty) {
+      setState(() {
+        for (var plan in _plans) {
+          final productId = IapService.mapPlanIdToProductId(plan['id']);
+          if (products.containsKey(productId)) {
+            plan['display_price'] = products[productId]!.price;
+          }
+        }
+      });
     }
   }
 
@@ -106,6 +164,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
   @override
   void dispose() {
     _razorpayService.dispose();
+    _iapService.dispose();
     super.dispose();
   }
 
@@ -373,7 +432,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      '₹${plan['price']}/-',
+                      plan['display_price'] ?? '₹${plan['price']}/-',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -527,6 +586,55 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
       selectedPlan['days_in_days'] ?? selectedPlan['days'],
     );
 
+    // If running on iOS, use Apple In-App Purchase (StoreKit)
+    if (!kIsWeb && Platform.isIOS) {
+      final productId = IapService.mapPlanIdToProductId(selectedPlan['id']);
+
+      final started = await _iapService.buyProduct(
+        productId: productId,
+        entityId: widget.contentId,
+        contentType: widget.contentType.value,
+        durationDays: days,
+        onSuccess: (purchaseDetails, verifyResponse) {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = false;
+            });
+            context.pushReplacement(
+              '${PaymentSuccessScreen.routeName}?contentType=${widget.contentType.value}&planTitle=${selectedPlan['title']}',
+            );
+          }
+        },
+        onFailure: (message) {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = false;
+            });
+            context.push(
+              '${PaymentFailedScreen.routeName}?errorMessage=${Uri.encodeComponent(message)}',
+            );
+          }
+        },
+        onPending: () {
+          if (mounted) {
+            setState(() {
+              _isProcessingPayment = true;
+            });
+          }
+        },
+      );
+
+      if (!started) {
+        if (mounted) {
+          setState(() {
+            _isProcessingPayment = false;
+          });
+        }
+      }
+      return;
+    }
+
+    // Android / Default: Use Razorpay payment flow
     // Create order first
     final orderResponse = await _razorpayService.createOrder(
       amount: amount,
