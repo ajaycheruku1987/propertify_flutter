@@ -8,8 +8,6 @@ import 'package:propertify/features/auth/presentation/auth_screen.dart';
 import 'package:propertify/features/company/bloc/company_bloc.dart';
 import 'package:propertify/features/company/presentation/gst_verification_screen.dart';
 import 'package:propertify/features/home/bloc/home_bloc.dart';
-import 'package:propertify/features/requests/presentation/create_request_details.dart';
-import 'package:propertify/features/services/presentation/create_service_details.dart';
 import '../../../feed/bloc/feed_bloc.dart';
 import '../../../create_post/presentation/create_post_screen.dart';
 import '../../../profile/presentation/create_banner_ad.dart';
@@ -167,10 +165,12 @@ class _CreateOrAddBottomSheetState extends State<CreateOrAddBottomSheet> {
           cards.add(_buildProjectOrCompanyCard(context, l10n));
           break;
         case 2: // Requests tab
-          cards.add(_buildRequestCard(context, l10n));
+          // Commented out: Create Request
+          // cards.add(_buildRequestCard(context, l10n));
           break;
         case 3: // Services tab
-          cards.add(_buildServiceCard(context, l10n));
+          // Commented out: Create Service
+          // cards.add(_buildServiceCard(context, l10n));
           break;
         default:
           return _buildAllRows(context, l10n);
@@ -214,20 +214,20 @@ class _CreateOrAddBottomSheetState extends State<CreateOrAddBottomSheet> {
       // Second Row
       Row(
         children: [
-          Expanded(child: _buildServiceCard(context, l10n)),
-          const SizedBox(width: 12),
           Expanded(child: _buildBannerAdCard(context, l10n)),
-        ],
-      ),
-      const SizedBox(height: 12),
-      // Third Row
-      Row(
-        children: [
-          Expanded(child: _buildRequestCard(context, l10n)),
           const SizedBox(width: 12),
           Expanded(child: _buildProjectOrCompanyCard(context, l10n)),
         ],
       ),
+      // // Commented out: Create Service and Create Request options
+      // const SizedBox(height: 12),
+      // Row(
+      //   children: [
+      //     Expanded(child: _buildServiceCard(context, l10n)),
+      //     const SizedBox(width: 12),
+      //     Expanded(child: _buildRequestCard(context, l10n)),
+      //   ],
+      // ),
     ];
   }
 
@@ -262,19 +262,20 @@ class _CreateOrAddBottomSheetState extends State<CreateOrAddBottomSheet> {
     );
   }
 
-  Widget _buildServiceCard(BuildContext context, AppLocalizations l10n) {
-    return _buildOptionCard(
-      context: context,
-      icon: 'assets/icons/agent.svg',
-      title: l10n.registerAsAgent,
-      subtitle: l10n.offerProfessionalServices,
-      color: Theme.of(context).primaryColor,
-      onTap: () async {
-        Navigator.pop(context);
-        await context.push(CreateServiceDetails.routeName);
-      },
-    );
-  }
+  // Commented out: Create Service
+  // Widget _buildServiceCard(BuildContext context, AppLocalizations l10n) {
+  //   return _buildOptionCard(
+  //     context: context,
+  //     icon: 'assets/icons/agent.svg',
+  //     title: l10n.registerAsAgent,
+  //     subtitle: l10n.offerProfessionalServices,
+  //     color: Theme.of(context).primaryColor,
+  //     onTap: () async {
+  //       Navigator.pop(context);
+  //       await context.push(CreateServiceDetails.routeName);
+  //     },
+  //   );
+  // }
 
   Widget _buildBannerAdCard(BuildContext context, AppLocalizations l10n) {
     return _buildOptionCard(
@@ -290,19 +291,20 @@ class _CreateOrAddBottomSheetState extends State<CreateOrAddBottomSheet> {
     );
   }
 
-  Widget _buildRequestCard(BuildContext context, AppLocalizations l10n) {
-    return _buildOptionCard(
-      context: context,
-      icon: 'assets/icons/request.svg',
-      title: l10n.createRequest,
-      subtitle: l10n.findMatchNeeds,
-      color: Theme.of(context).primaryColor,
-      onTap: () {
-        Navigator.pop(context);
-        context.push(CreateRequestDetails.routeName);
-      },
-    );
-  }
+  // Commented out: Create Request
+  // Widget _buildRequestCard(BuildContext context, AppLocalizations l10n) {
+  //   return _buildOptionCard(
+  //     context: context,
+  //     icon: 'assets/icons/request.svg',
+  //     title: l10n.createRequest,
+  //     subtitle: l10n.findMatchNeeds,
+  //     color: Theme.of(context).primaryColor,
+  //     onTap: () {
+  //       Navigator.pop(context);
+  //       context.push(CreateRequestDetails.routeName);
+  //     },
+  //   );
+  // }
 
   Widget _buildProjectOrCompanyCard(BuildContext context, AppLocalizations l10n) {
     return Builder(

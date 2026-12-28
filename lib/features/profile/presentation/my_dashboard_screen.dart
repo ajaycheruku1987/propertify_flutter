@@ -6,13 +6,13 @@ import 'package:propertify/features/company/bloc/company_bloc.dart';
 import 'package:propertify/features/profile/presentation/my_banner_ads_screen.dart';
 import 'package:propertify/features/profile/presentation/my_posts_screen.dart';
 import 'package:propertify/features/reels/presentation/my_reels_screen.dart';
-import 'package:propertify/features/requests/presentation/my_requests_screen.dart';
+// import 'package:propertify/features/requests/presentation/my_requests_screen.dart';
 import 'package:propertify/features/profile/presentation/feedback_list_screen.dart';
 import 'package:propertify/utils/custom_toast.dart';
 import '../bloc/profile_bloc.dart';
 import '../../feed/presentation/favorites_screen.dart';
 import '../../feed/presentation/my_post_comments_screen.dart';
-import '../../services/presentation/my_services_screen.dart';
+// import '../../services/presentation/my_services_screen.dart';
 import 'blocked_accounts_screen.dart';
 import 'deactivate_account_screen.dart';
 
@@ -62,16 +62,16 @@ class MyDashboardScreen extends StatelessWidget {
                   'icon': Icons.comment_outlined,
                   'onTap': () => context.push(MyPostCommentsScreen.routeName),
                 },
-                {
-                  'title': l10n.myRequests,
-                  'icon': Icons.description_outlined,
-                  'onTap': () => context.push(MyRequestsScreen.routeName),
-                },
-                {
-                  'title': l10n.myServices,
-                  'icon': Icons.home_repair_service_outlined,
-                  'onTap': () => context.push(MyServicesScreen.routeName),
-                },
+                // {
+                //   'title': l10n.myRequests,
+                //   'icon': Icons.description_outlined,
+                //   'onTap': () => context.push(MyRequestsScreen.routeName),
+                // },
+                // {
+                //   'title': l10n.myServices,
+                //   'icon': Icons.home_repair_service_outlined,
+                //   'onTap': () => context.push(MyServicesScreen.routeName),
+                // },
                 {
                   'title': l10n.bannerPromotions,
                   'icon': Icons.campaign_outlined,
